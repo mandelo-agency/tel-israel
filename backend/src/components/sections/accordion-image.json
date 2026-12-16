@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_accordion_images",
+  "info": {
+    "displayName": "Uitklaplijst met afbeelding",
+    "icon": "bulletList",
+    "description": "Heading, a large image (optionally with the review score) and an accordion next to it."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "showReviewScore": { "type": "boolean", "default": true },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.accordion-item"
+    }
+  }
+}

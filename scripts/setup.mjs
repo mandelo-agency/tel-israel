@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `npm run setup` — the green button for a fresh clone.
+ * `pnpm run setup` — the green button for a fresh clone.
  *
  * What it does:
  *   1. Generates fresh per-project Strapi secrets (crypto.randomBytes — never reused across projects)
@@ -10,9 +10,9 @@
  *   5. Prints the generated REVALIDATE_SECRET and a "what's left for you" checklist
  *
  * What it does NOT do (deliberately — these are platform clicks, no script can do them safely):
- *   - Install dependencies (npm install)
+ *   - Install dependencies (pnpm install)
  *   - Create the Strapi admin user
- *   - Add locales / grant Public role permissions
+ *   - Add locales / copy API tokens
  *   - Touch any cloud account (DO, Vercel, Spaces)
  *   - Run the dev server
  *
@@ -138,14 +138,14 @@ function printChecklist(frontendResult) {
   }
 
   log("");
-  log(`${c.bold}1. Install deps${c.reset}        — cd backend && npm install   /   cd frontend && npm install`);
-  log(`${c.bold}2. 🔧 Boot Strapi${c.reset}      — cd backend && npm run develop  (then open http://localhost:1337/admin)`);
+  log(`${c.bold}1. Install deps${c.reset}        — cd backend && pnpm install   /   cd frontend && pnpm install`);
+  log(`${c.bold}2. 🔧 Boot Strapi${c.reset}      — cd backend && pnpm develop  (then open http://localhost:1337/admin)`);
   log(`${c.bold}3. 🔧 In Strapi admin${c.reset}  — create admin user → Settings → Internationalization → add 'en'`);
-  log(`${c.bold}4. 🔧 Public role${c.reset}      — Settings → Users & Permissions → Public → tick find + findOne on Page + Global → Save`);
+  log(`${c.bold}4. 🔧 Read token${c.reset}       — Settings → API Tokens → Read Only → View token → paste into STRAPI_API_TOKEN in frontend/.env.local`);
   log(`${c.bold}5. 🔧 Webhook${c.reset}          — Settings → Webhooks → New → URL: http://localhost:3333/api/revalidate`);
   log(`                       Header: key "secret", value = the REVALIDATE_SECRET above`);
   log(`                       Events: all five Entry events  ·  Media: off`);
-  log(`${c.bold}6. ⚙️  Boot frontend${c.reset}   — cd frontend && npm run dev   (http://localhost:3333)`);
+  log(`${c.bold}6. ⚙️  Boot frontend${c.reset}   — cd frontend && pnpm dev   (http://localhost:3333)`);
   log("");
   log(`${c.dim}Full walkthrough lives in the runbook (see docs at repo root).${c.reset}`);
   log(sep);

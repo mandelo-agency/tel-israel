@@ -1,5 +1,5 @@
 import { BadgeCheck } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,6 @@ interface Feature271Props {
 }
 
 const features = [
-  "i18n — next-intl, nl + en",
   "Smooth scroll — Lenis + ScrollTrigger",
   "Scroll animations — useScrollAnimations",
   "Page transitions — auto fade per link",

@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_footer_link_columns",
+  "info": {
+    "displayName": "Link column",
+    "icon": "bulletList",
+    "description": "A column of links with a heading, e.g. \"Ontdek\" or \"Installaties\"."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
+    }
+  }
+}

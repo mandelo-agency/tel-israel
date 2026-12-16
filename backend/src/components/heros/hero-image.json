@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_heros_hero_images",
+  "info": {
+    "displayName": "Hero met afbeelding",
+    "icon": "picture",
+    "description": "Full-width photo with a large heading, short text, up to 2 buttons and optionally the review score."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "text", "required": true },
+    "text": { "type": "text" },
+    "buttons": {
+      "type": "component",
+      "repeatable": true,
+      "max": 2,
+      "component": "shared.link"
+    },
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "showReviewScore": { "type": "boolean", "default": true }
+  }
+}

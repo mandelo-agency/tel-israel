@@ -1,34 +1,10 @@
-import localFont from "next/font/local";
-import { Public_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
-// PP Mori — Regular + Italic (HEADINGS, often italic)
-export const mori = localFont({
-    src: [
-        { path: "./PPMori-Regular.woff2", weight: "400", style: "normal" },
-        { path: "./PPMori-Regular.woff", weight: "400", style: "normal" },
-        { path: "./PPMori-Italic.woff2", weight: "400", style: "italic" },
-        { path: "./PPMori-Italic.woff", weight: "400", style: "italic" },
-    ],
-    variable: "--font-mori",
-    display: "swap",
-    fallback: ["system-ui", "sans-serif"],
-});
-
-// PP Fraktion Mono — Bold (EYEBROWS / side labels)
-export const fraktionMono = localFont({
-    src: [
-        { path: "./PPFraktionMono-Bold.woff2", weight: "700", style: "normal" },
-        { path: "./PPFraktionMono-Bold.woff", weight: "700", style: "normal" },
-    ],
-    variable: "--font-fraktion-mono",
-    display: "swap",
-    fallback: ["ui-monospace", "monospace"],
-});
-
-// Public Sans — variable (BODY copy), self-hosted via next/font/google
-export const publicSans = Public_Sans({
-    subsets: ["latin"],
-    style: ["normal", "italic"],
-    variable: "--font-public-sans",
+// Plus Jakarta Sans — the only typeface in the Samen Duurzaam design.
+// Headings 600/700, body 500, labels/buttons 600, tags 700. Self-hosted via next/font.
+export const jakarta = Plus_Jakarta_Sans({
+    subsets: ["latin", "latin-ext"],
+    weight: ["500", "600", "700", "800"],
+    variable: "--font-jakarta",
     display: "swap",
 });

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * frontend/scripts/dev.mjs — `npm run dev` wrapper.
+ * frontend/scripts/dev.mjs — `pnpm dev` wrapper.
  *
  * Reads the port from frontend/.env.local's NEXT_PUBLIC_SITE_URL so port +
  * env var can never drift apart (the bug behind the "Next bumped to :3001
@@ -45,7 +45,7 @@ function parsePortFromEnvLocal() {
 
 const port = parsePortFromEnvLocal() ?? DEFAULT_PORT;
 
-// One command, both surfaces. `npm run dev` always binds 0.0.0.0 so you can
+// One command, both surfaces. `pnpm dev` always binds 0.0.0.0 so you can
 // open the site on your phone over the LAN, AND keeps localhost hot-reload
 // pristine. The thing that used to make the phone reload-loop was a blocked
 // cross-origin HMR socket: Next's allowedDevOrigins matches EXACT origins (a
@@ -75,7 +75,7 @@ if (lanIps.length) {
   console.log(`\x1b[35m◆\x1b[0m   phone:  ${hint}`);
 }
 
-const child = spawn("npx", ["next", "dev", "--turbopack", "--hostname", "0.0.0.0", "--port", String(port)], {
+const child = spawn("pnpm", ["exec", "next", "dev", "--turbopack", "--hostname", "0.0.0.0", "--port", String(port)], {
   cwd: frontendDir,
   stdio: "inherit",
   shell: process.platform === "win32",

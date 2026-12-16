@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_text_image_panels",
+  "info": {
+    "displayName": "Tekst en afbeelding in vlak",
+    "icon": "layout",
+    "description": "Text on a dark panel next to an image. Image left or right, optional logo, rich text and buttons."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "content": { "type": "blocks" },
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "imagePosition": {
+      "type": "enumeration",
+      "enum": ["left", "right"],
+      "default": "right",
+      "required": true
+    },
+    "logo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "buttons": {
+      "type": "component",
+      "repeatable": true,
+      "max": 2,
+      "component": "shared.link"
+    }
+  }
+}

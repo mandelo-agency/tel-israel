@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_usps",
+  "info": {
+    "displayName": "USP",
+    "icon": "check",
+    "description": "One short selling point, shown after a fixed check icon."
+  },
+  "options": {},
+  "attributes": {
+    "text": { "type": "string", "required": true }
+  }
+}

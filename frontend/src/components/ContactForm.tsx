@@ -3,7 +3,6 @@
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { makeContactSchema, type ContactValues } from "@/lib/contact-schema";
 import { submitContact } from "@/actions/contact";
@@ -20,13 +19,12 @@ import {
 } from "@/components/ui/form";
 
 export function ContactForm() {
-  const t = useTranslations("ContactForm");
   const [isPending, startTransition] = useTransition();
 
   const schema = makeContactSchema({
-    nameRequired: t("validation.nameRequired"),
-    emailInvalid: t("validation.emailInvalid"),
-    messageRequired: t("validation.messageRequired"),
+    nameRequired: "Naam is verplicht.",
+    emailInvalid: "Ongeldig e-mailadres.",
+    messageRequired: "Bericht is verplicht.",
   });
 
   const form = useForm<ContactValues>({
@@ -38,10 +36,10 @@ export function ContactForm() {
     startTransition(async () => {
       const result = await submitContact(values);
       if (result.ok) {
-        toast.success(t("success"));
+        toast.success("Bedankt! Je bericht is verzonden.");
         form.reset();
       } else {
-        toast.error(t("error"));
+        toast.error("Er ging iets mis. Probeer het opnieuw.");
       }
     });
   }
@@ -64,9 +62,9 @@ export function ContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("nameLabel")}</FormLabel>
+              <FormLabel>Naam</FormLabel>
               <FormControl>
-                <Input placeholder={t("namePlaceholder")} {...field} />
+                <Input placeholder="Je naam" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -78,9 +76,9 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("emailLabel")}</FormLabel>
+              <FormLabel>E-mail</FormLabel>
               <FormControl>
-                <Input type="email" placeholder={t("emailPlaceholder")} {...field} />
+                <Input type="email" placeholder="jij@voorbeeld.nl" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -92,9 +90,9 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("messageLabel")}</FormLabel>
+              <FormLabel>Bericht</FormLabel>
               <FormControl>
-                <Textarea rows={5} placeholder={t("messagePlaceholder")} {...field} />
+                <Textarea rows={5} placeholder="Je bericht" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -102,7 +100,7 @@ export function ContactForm() {
         />
 
         <Button type="submit" disabled={isPending}>
-          {isPending ? t("sending") : t("submit")}
+          {isPending ? "Versturen..." : "Versturen"}
         </Button>
       </form>
     </Form>

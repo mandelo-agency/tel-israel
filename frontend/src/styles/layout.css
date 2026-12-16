@@ -21,23 +21,32 @@ body:not(.body-wordpress):before {
 */
 
 :root {
+    /* Gutter = side padding; section = vertical rhythm. Design (1440): 64 / 160. */
     --padding-container: 16px;
-    --padding-section: 60px;
+    --padding-section: 64px;
     --parallax-height: 100%;
     --nav-height: 80px;
+    /* Page grid. Mobile: 2 cols / 24. Tablet: 12 / 24. Desktop (design 1440): 12 / 32 → 80px columns in 1312. */
+    --grid-cols: 2;
+    --grid-gutter: 24px;
+}
+@media (width >= 768px) {
+    :root { --grid-cols: 12; }
 }
 @media (width >= 640px) {
-    :root { --padding-container: 30px; --padding-section: 80px; }
+    :root { --padding-container: 32px; --padding-section: 96px; }
 }
 @media (width >= 1024px) {
-    :root { --padding-container: 56px; --padding-section: 140px; --nav-height: 100px; }
+    :root { --padding-container: 48px; --padding-section: 120px; --nav-height: 100px; }
 }
-@media (width >= 1536px) {
-    :root { --padding-container: 64px; --padding-section: 180px; }
+@media (width >= 1280px) {
+    :root { --padding-container: 64px; --padding-section: 160px; --grid-gutter: 32px; }
 }
 
+/* Content is 1312px wide at most (design), centred, with the gutter outside it. */
 .container {
-    max-width: 100% !important;
+    max-width: calc(var(--container-content) + var(--padding-container) * 2) !important;
+    margin-inline: auto;
     padding-left: var(--padding-container);
     padding-right: var(--padding-container);
 }
@@ -65,4 +74,13 @@ section:not([aria-live]),
 .breakout-end {
     margin-right: calc(var(--padding-container) * -1);
     width: calc(100% + var(--padding-container));
+}
+
+/* Page grid: every block lays out on this. 2 columns below md, 12 from md.
+   Children span with Tailwind, mobile first: col-span-2 md:col-span-6 lg:col-span-3.
+   Never col-span-12 without md: (it would add columns on mobile); use col-span-full. */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
 }

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_accordion_items",
+  "info": {
+    "displayName": "Uitklapitem",
+    "icon": "arrowDown",
+    "description": "One item of an accordion: title, text that shows when it opens, optional link."
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "text": { "type": "text", "required": true },
+    "link": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.link"
+    }
+  }
+}

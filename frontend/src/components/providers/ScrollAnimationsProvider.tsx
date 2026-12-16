@@ -12,7 +12,7 @@ import { buildFromProps, runScrollAnimation, runMaskedReveal, buildEnterTween } 
 /**
  * Global scroll-animation provider — data-attribute driven.
  *
- * Mount ONCE in [locale]/layout.tsx (inside <PageTransition>, since it reads
+ * Mount ONCE in app/layout.tsx (inside <PageTransition>, since it reads
  * settledKey from usePageTransition). Scopes to document.body, so EVERY element
  * with data-scroll-animate on EVERY page is picked up automatically — no
  * per-page hook calls, no refs. Rebuilds on each settledKey bump (i.e. after

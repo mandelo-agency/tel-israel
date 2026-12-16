@@ -1,4 +1,5 @@
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
+import type { StrapiMedia } from "@/lib/strapi";
 
 /**
  * Frontend Strapi types.
@@ -19,18 +20,8 @@ export interface StrapiEntry {
   createdAt: string;
   updatedAt: string;
   publishedAt: string | null;
-  locale?: string;
 }
 
-/** A Strapi media/upload object (flattened v5 shape, trimmed to common fields). */
-export interface StrapiMedia extends StrapiEntry {
-  url: string;
-  alternativeText: string | null;
-  width: number | null;
-  height: number | null;
-  mime: string;
-  formats?: Record<string, { url: string; width: number; height: number }> | null;
-}
 
 /** The shared.seo component (non-repeatable) embedded in page content types. */
 export interface Seo {

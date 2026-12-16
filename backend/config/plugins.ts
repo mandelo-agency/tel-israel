@@ -7,7 +7,7 @@ import type { Core } from "@strapi/strapi";
  *   - DO_SPACE_BUCKET set  → DigitalOcean Spaces (S3-compatible) for prod media
  *   - DO_SPACE_BUCKET unset → Strapi's default local-disk provider (dev)
  *
- * A fresh clone with no Spaces vars just uses local disk — `npm run develop`
+ * A fresh clone with no Spaces vars just uses local disk — `pnpm develop`
  * works immediately, no install or config needed. Set the six DO_SPACE_* vars
  * (see .env.example) on the live backend to flip to Spaces in prod.
  *

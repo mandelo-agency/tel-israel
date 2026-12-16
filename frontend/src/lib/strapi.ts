@@ -9,6 +9,21 @@ export function getStrapiURL(path = ""): string {
     return `${STRAPI_URL}${path}`;
 }
 
+/** A Strapi media/upload file, as the frontend uses it (Strapi 5, flattened). */
+export type StrapiMedia = {
+    url: string;
+    alternativeText: string | null;
+    width: number | null;
+    height: number | null;
+    mime?: string;
+    formats?: Record<string, { url: string; width: number; height: number }> | null;
+};
+
+/** Strapi returns local uploads as "/uploads/…" and CDN files as full URLs: make both absolute. */
+export function getStrapiMediaUrl(url: string): string {
+    return url.startsWith("http") ? url : getStrapiURL(url);
+}
+
 /** Standard Strapi 5 REST response shapes (flattened — no `attributes` wrapper). */
 export interface StrapiResponse<T> {
     data: T;
@@ -36,7 +51,7 @@ type FetchOptions = {
      * needs no webhook targeting (it still gets the base `strapi` nuke-all tag).
      */
     type: string;
-    /** Locale to request (e.g. "nl" | "en"). Maps to Strapi's ?locale= param. */
+    /** Ignored: the site is NL-only. Kept so the template tour demo still compiles. */
     locale?: string;
     /** Strapi populate param — string, array, or nested object (serialized via qs). */
     populate?: string | string[] | Record<string, unknown>;
@@ -88,7 +103,6 @@ function deriveStrapiTags(type: string, extra?: string[]): string[] {
  * Usage (once you have a content type, e.g. an `Article` type):
  *   const res = await strapiFetch<Article[]>("/articles", {
  *     type: "article",            // = the schema.json singularName
- *     locale,
  *     populate: "*",
  *   });
  *   res.data // typed Article[]
@@ -104,9 +118,9 @@ function deriveStrapiTags(type: string, extra?: string[]): string[] {
  * - Throws a typed error on non-OK responses.
  */
 export async function strapiFetch<T>(path: string, options: FetchOptions): Promise<StrapiResponse<T>> {
-    const { type, locale, populate, fields, filters, sort, pagination, status, revalidate, tags } = options;
+    const { type, populate, fields, filters, sort, pagination, status, revalidate, tags } = options;
 
-    const query = qs.stringify({ locale, populate, fields, filters, sort, pagination, status }, { encodeValuesOnly: true, skipNulls: true });
+    const query = qs.stringify({ populate, fields, filters, sort, pagination, status }, { encodeValuesOnly: true, skipNulls: true });
 
     const url = getStrapiURL(`/api${path}${query ? `?${query}` : ""}`);
 

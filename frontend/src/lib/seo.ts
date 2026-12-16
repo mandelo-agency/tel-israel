@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import type { Seo, Global } from "@/types/strapi";
-import { strapiFetch } from "@/lib/strapi";
-import { routing } from "@/i18n/routing";
-import { getPathname } from "@/i18n/navigation";
+import { getStrapiMediaUrl, strapiFetch } from "@/lib/strapi";
 
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? "http://localhost:1337";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 function mediaUrl(url?: string | null): string | undefined {
-  if (!url) return undefined;
-  return url.startsWith("http") ? url : `${STRAPI_URL}${url}`;
+  return url ? getStrapiMediaUrl(url) : undefined;
 }
 
 function absoluteUrl(path: string): string {
@@ -17,13 +13,12 @@ function absoluteUrl(path: string): string {
 }
 
 /**
- * Fetch the Global single type for a locale (site-wide SEO defaults).
+ * Fetch the Global single type (site-wide SEO defaults).
  * Returns null on failure so metadata still builds.
  */
-export async function getGlobal(locale: string): Promise<Global | null> {
+export async function getGlobal(): Promise<Global | null> {
   try {
     const res = await strapiFetch<Global>("/global", {
-      locale,
       type: "global",
       populate: { defaultOgImage: true },
     });
@@ -40,11 +35,11 @@ export async function getGlobal(locale: string): Promise<Global | null> {
  *  - description: seo.metaDescription -> global.defaultMetaDescription
  *  - OG image:    seo.ogImage         -> global.defaultOgImage
  *  - siteName feeds openGraph.siteName.
- * canonical + hreflang are computed from href per locale (localePrefix-aware).
+ * canonical is SITE_URL + href unless the page sets canonicalURL. Dutch only:
+ * no hreflang alternates.
  */
 export function buildPageMetadata(
   seo: Seo | null | undefined,
-  locale: string,
   href: string = "/",
   global?: Global | null,
 ): Metadata {
@@ -79,15 +74,7 @@ export function buildPageMetadata(
 
   const canonical = seo?.canonicalURL
     ? seo.canonicalURL
-    : absoluteUrl(getPathname({ href, locale }));
-
-  const languages: Record<string, string> = {};
-  for (const l of routing.locales) {
-    languages[l] = absoluteUrl(getPathname({ href, locale: l }));
-  }
-  languages["x-default"] = absoluteUrl(
-    getPathname({ href, locale: routing.defaultLocale }),
-  );
+    : absoluteUrl(href);
 
   // Wireframe-stage indexing gate: the WHOLE site is noindex unless
   // NEXT_PUBLIC_ALLOW_INDEXING === "true". Default-blocked so a forgotten/empty
@@ -104,12 +91,12 @@ export function buildPageMetadata(
     title,
     description,
     robots,
-    alternates: { canonical, languages },
+    alternates: { canonical },
     openGraph: {
       title: socialTitle,
       description,
       type: "website",
-      locale,
+      locale: "nl_NL",
       url: canonical,
       ...(siteName ? { siteName } : {}),
       ...(ogImage ? { images: [{ url: ogImage }] } : {}),

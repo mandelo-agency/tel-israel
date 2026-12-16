@@ -1,5 +1,13 @@
 import type { Core } from '@strapi/strapi';
 import { registerRedirectTransfer } from './redirects/register';
+import { setEditorHints } from './utils/editor-hints';
+import { callButtonHints } from './api/call-button/editor-hints';
+import { navigationHints } from './api/navigation/editor-hints';
+import { footerHints } from './api/footer/editor-hints';
+import { pageHints } from './api/page/editor-hints';
+import { globalHints } from './api/global/editor-hints';
+import { brandHints } from './api/brand/editor-hints';
+import { projectHints } from './api/project/editor-hints';
 
 export default {
   /**
@@ -17,7 +25,14 @@ export default {
    * This gives you an opportunity to set up your data model,
    * run jobs, or perform some special logic.
    */
-  bootstrap({ strapi }: { strapi: Core.Strapi }) {
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     registerRedirectTransfer(strapi);
+    await setEditorHints(strapi, callButtonHints);
+    await setEditorHints(strapi, navigationHints);
+    await setEditorHints(strapi, footerHints);
+    await setEditorHints(strapi, pageHints);
+    await setEditorHints(strapi, globalHints);
+    await setEditorHints(strapi, brandHints);
+    await setEditorHints(strapi, projectHints);
   },
 };

@@ -1,7 +1,4 @@
 import type { NextConfig } from "next";
-import createNextIntlPlugin from "next-intl/plugin";
-
-const withNextIntl = createNextIntlPlugin();
 
 // Remote image hosts for next/image. Strapi media lives on localhost in dev and
 // on the DigitalOcean Spaces CDN in prod. The CDN host is env-driven so clones
@@ -59,4 +56,4 @@ const nextConfig: NextConfig = {
     },
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;
