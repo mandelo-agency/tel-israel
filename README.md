@@ -24,19 +24,21 @@ Run these from the repo root.
 **macOS / Linux:**
 
 ```bash
-cd backend && npm install && cd ../frontend && npm install && cd ..
-npm run setup
+cd backend && pnpm install && cd ../frontend && pnpm install && cd ..
+pnpm run setup
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-cd backend; npm install; cd ../frontend; npm install; cd ..; npm run setup
+cd backend; pnpm install; cd ../frontend; pnpm install; cd ..; pnpm run setup
 ```
 
-`npm run setup` writes `backend/.env` and `frontend/.env.local` with fresh secrets. It's safe to re-run; it won't overwrite existing env files.
+`pnpm run setup` writes `backend/.env` and `frontend/.env.local` with fresh secrets. It's safe to re-run; it won't overwrite existing env files.
 
-> Ignore npm vulnerability warnings on Strapi/Next — normal noise. **Never** run `npm audit fix --force`.
+> This repo uses **pnpm** (`corepack enable` once if you don't have it). Don't use npm or yarn: they'd create a second lockfile.
+>
+> Ignore vulnerability warnings on Strapi/Next — normal noise. **Never** force-upgrade dependencies to silence them.
 
 ### Boot both apps
 
@@ -45,13 +47,13 @@ Two terminals, leave both running.
 ```bash
 # Terminal 1 — Strapi backend
 cd backend
-npm run develop      # → http://localhost:1337/admin
+pnpm develop         # → http://localhost:1337/admin
 ```
 
 ```bash
 # Terminal 2 — Next.js frontend
 cd frontend
-npm run dev
+pnpm dev
 ```
 
 When Strapi finishes booting (~30s first time), open its admin and create your local admin user. Then open the frontend.
@@ -71,7 +73,7 @@ Click **Set up your project** and follow it phase by phase. Your progress is sav
 
 ## Stack
 
-Strapi 5 · Next.js 16 · React 19 · Tailwind v4 · GSAP · next-intl (nl + en).
+Strapi 5 · Next.js 16 · React 19 · Tailwind v4 · GSAP. Dutch only (no i18n).
 
 Reference notes and conventions live in the in-app guide at **`/setup/reference`**.
 
@@ -89,5 +91,5 @@ publish and unpublish so published redirects refresh. Protected Vercel previews 
 automation bypass secret. An empty Redirect collection is ready for each project's own rules.
 
 Run `node frontend/scripts/test-cms-redirects.mjs` from the repository root to check routing and access.
-In `backend`, compile with `npx tsc` and run `node scripts/test-redirect-csv.cjs` to check the importer
+In `backend`, compile with `pnpm exec tsc` and run `node scripts/test-redirect-csv.cjs` to check the importer
 against a temporary local database.

@@ -6,13 +6,13 @@
  *
  * `page` is NOT listed here — root-level pages (home → "/", else "/<slug>") are
  * handled by the webhook's generic root rule, and rendered by
- * app/[locale]/[slug]/page.tsx.
+ * app/[slug]/page.tsx.
  *
  * ── Adding a routed collection (3 steps, ~5 min) ───────────────────────────────
  *   1. Add ONE line here:  "case-study": { prefix: "/case-studies" }
  *      (key = the content type's Strapi `singularName`; prefix = its URL base.)
- *   2. Add a route file:   app/[locale]/case-studies/[slug]/page.tsx
- *      (copy app/[locale]/[slug]/page.tsx, swap type "page" → "case-study" and
+ *   2. Add a route file:   app/case-studies/[slug]/page.tsx
+ *      (copy app/[slug]/page.tsx, swap type "page" → "case-study" and
  *       point the fetch path at the collection, e.g. "/case-studies".)
  *   3. Add the type:        a CaseStudy interface in types/strapi.ts (mirror Page).
  *   The webhook needs ZERO edits — it reads this registry to resolve the path.

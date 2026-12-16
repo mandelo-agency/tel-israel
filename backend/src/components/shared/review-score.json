@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_review_scores",
+  "info": {
+    "displayName": "Reviewscore",
+    "icon": "star",
+    "description": "Average review score and number of reviews, with an optional link to the reviews."
+  },
+  "options": {},
+  "attributes": {
+    "score": { "type": "decimal", "required": true, "min": 0, "max": 10 },
+    "count": { "type": "integer", "required": true, "min": 0 },
+    "link": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.link"
+    }
+  }
+}

@@ -19,12 +19,12 @@
 //
 // `dark` controls the light/dark variant — pass the page's darkness (tour steps
 // vary; setup pages are all dark). Same two colour branches as the Home pill in
-// TourStep, kept identical so Home + the menu + the LocaleSwitcher read as one
+// TourStep, kept identical so Home + the menu read as one
 // set on any background.
 
 import { useState } from "react";
 import { Home, List, Check } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
     DropdownMenu,

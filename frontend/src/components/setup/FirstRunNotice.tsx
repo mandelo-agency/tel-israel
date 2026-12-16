@@ -3,12 +3,12 @@
 // frontend/src/components/setup/FirstRunNotice.tsx
 //
 // Dev-only onboarding callout. Renders ONLY when the home page got no content
-// from Strapi (page === null — i.e. the 403/no-permissions OR no-published-home
+// from Strapi (page === null — i.e. the 403/no-token OR no-published-home
 // state a fresh clone starts in). Points at the Next.js dev badge (bottom-left),
 // explains that the red badge + the terminal 403s are EXPECTED at this point,
 // and links to the exact fix in the setup guide.
 //
-// WHY IT EXISTS: on first `npm run dev`, a developer lands on the homepage, sees
+// WHY IT EXISTS: on first `pnpm dev`, a developer lands on the homepage, sees
 // a red "Issues" badge + scary ❌ 403 lines in the terminal, and nothing tells
 // them that's normal-before-setup. Silence reads as "broken." This turns that
 // anxiety into "ah, expected — here's the next step."
@@ -78,10 +78,10 @@ export function FirstRunNotice() {
                     First run · expected
                 </p>
                 <p className="mb-3 text-white/85">
-                    Seeing the red badge bottom-left and <code className="rounded bg-white/10 px-1 font-mono text-[0.8em]">403</code> lines in your terminal? That&apos;s normal right now — Strapi hasn&apos;t been given read permissions yet, so this page is showing placeholder content.
+                    Seeing the red badge bottom-left and <code className="rounded bg-white/10 px-1 font-mono text-[0.8em]">403</code> lines in your terminal? That&apos;s normal right now — the frontend has no Strapi API token yet, so this page is showing placeholder content.
                 </p>
                 <p className="mb-4 text-white/65">
-                    Grant the Public role <code className="rounded bg-white/10 px-1 font-mono text-[0.8em]">find</code> + <code className="rounded bg-white/10 px-1 font-mono text-[0.8em]">findOne</code> and publish a home page — the badge, the 403s, and this note all clear on their own.
+                    Paste Strapi&apos;s Read Only token into <code className="rounded bg-white/10 px-1 font-mono text-[0.8em]">STRAPI_API_TOKEN</code>, restart the frontend and publish a home page — the badge, the 403s, and this note all clear on their own.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                     <Link

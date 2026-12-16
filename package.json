@@ -5,5 +5,10 @@
   "description": "Strapi 5 + Next 16 monorepo boilerplate. Scripts host only — backend and frontend each have their own package.json and dependencies.",
   "scripts": {
     "setup": "node scripts/setup.mjs"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.0.0 <=24.x.x",
+    "pnpm": ">=10"
   }
 }

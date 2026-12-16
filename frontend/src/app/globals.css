@@ -1,17 +1,70 @@
 @import "tailwindcss";
 @import "../styles/typography.css" layer(base);
 @import "../styles/layout.css" layer(base);
+@import "../styles/components.css" layer(components);
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── Samen Duurzaam design tokens ────────────────────────────────────────
+ * Source: "Website-ontwerp – Design Compleet V01" (1440px canvas).
+ * Static values live here; Tailwind turns each namespace into utilities:
+ * --color-*  → bg-/text-/border-*   (bg-green, text-navy, border-line …)
+ * Radius scale is in @theme inline below: sm 8 · md 12 · lg 16 (cards)
+ *   · xl 24 · 2xl 32 (pills, buttons, menus) · full (circles).
+ * --shadow-* → shadow-*             (shadow-panel, shadow-lift)
+ * --ease-*   → ease-*               (ease-signature, ease-out-expo …)
+ * Showcased on /styleguide. Change a value here, never in a component.
+ * ──────────────────────────────────────────────────────────────────────── */
+@theme static {
+    /* Brand */
+    --color-navy: #011d29;          /* primary text, dark surfaces */
+    --color-navy-700: #022838;      /* link hover, rgba base for text alphas */
+    --color-green: #00b72b;         /* CTA, accents, underlines */
+    --color-green-700: #007a1c;     /* CTA hover */
+    --color-forest: #213c2b;        /* dark-green pills (nav, call) */
+    --color-forest-800: #1a3022;    /* forest hover */
+    --color-forest-500: #345741;    /* forest tints */
+    --color-sun: #ffca12;           /* rating stars */
+    /* Neutrals */
+    --color-white: #ffffff;
+    --color-grey-50: #f4f6f8;       /* surfaces, cards, hover fills */
+    --color-grey-100: #edf0f3;
+    --color-grey-200: #e6eaed;
+    /* Text alphas on light (navy-700 based) */
+    --color-ink-72: rgb(2 40 56 / 0.72);  /* body copy */
+    --color-ink-56: rgb(2 40 56 / 0.56);  /* meta, captions */
+    --color-ink-24: rgb(2 40 56 / 0.24);  /* disabled */
+    /* Lines */
+    --color-line: rgb(2 40 56 / 0.08);        /* default border / divider */
+    --color-line-strong: rgb(2 40 56 / 0.12); /* inputs, chips */
+    --color-line-inverse: rgb(255 255 255 / 0.24);
+
+    /* Shadows */
+    --shadow-panel: 0 8px 56px 0 rgb(1 29 41 / 0.08);
+    --shadow-lift: 0 12px 24px rgb(2 40 56 / 0.1);
+
+    /* Motion (one source; components never invent curves) */
+    --ease-signature: cubic-bezier(0.62, 0, 0.08, 1);   /* slow start, long soft landing: buttons, underlines, menus, accordions */
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);    /* reveals, things that enter */
+    --ease-action: cubic-bezier(0.34, 1.15, 0.64, 1);   /* small pops: icon buttons, badges */
+    --ease-focus: cubic-bezier(0.32, 0.72, 0, 1);       /* focus ring */
+    --duration-fast: 200ms;
+    --duration-base: 400ms;
+    --duration-button: 500ms;
+
+    /* Layout */
+    --container-content: 1312px; /* 1440 canvas − 2 × 64 gutter */
+    --container-text: 720px;     /* long-form copy */
+}
+
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: var(--font-public-sans), system-ui, sans-serif;
-    --font-heading: var(--font-mori), system-ui, sans-serif;
-    --font-mono: var(--font-fraktion-mono), ui-monospace, monospace;
+    --font-sans: var(--font-jakarta), system-ui, sans-serif;
+    --font-heading: var(--font-jakarta), system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,13 +94,11 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-sm: 8px;   /* small images, inputs */
+    --radius-md: 12px;  /* image inside a card */
+    --radius-lg: 16px;  /* cards, tiles */
+    --radius-xl: 24px;  /* large blocks */
+    --radius-2xl: 32px; /* pills: buttons, tags, nav, menu panels */
 }
 
 body {
@@ -55,38 +106,39 @@ body {
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    /* shadcn semantic tokens, mapped onto the brand tokens above */
+    --background: #ffffff;
+    --foreground: #011d29;
+    --card: #ffffff;
+    --card-foreground: #011d29;
+    --popover: #ffffff;
+    --popover-foreground: #011d29;
+    --primary: #00b72b;
+    --primary-foreground: #ffffff;
+    --secondary: #213c2b;
+    --secondary-foreground: #ffffff;
+    --muted: #f4f6f8;
+    --muted-foreground: rgb(2 40 56 / 0.72);
+    --accent: #f4f6f8;
+    --accent-foreground: #011d29;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --border: rgb(2 40 56 / 0.08);
+    --input: rgb(2 40 56 / 0.12);
+    --ring: #00b72b;
+    --chart-1: #00b72b;
+    --chart-2: #213c2b;
+    --chart-3: #345741;
+    --chart-4: #011d29;
+    --chart-5: #ffca12;
+    --radius: 16px;
+    --sidebar: #f4f6f8;
+    --sidebar-foreground: #011d29;
+    --sidebar-primary: #00b72b;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ffffff;
+    --sidebar-accent-foreground: #011d29;
+    --sidebar-border: rgb(2 40 56 / 0.08);
+    --sidebar-ring: #00b72b;
 }
 
 .dark {

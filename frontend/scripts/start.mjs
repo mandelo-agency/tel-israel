@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * frontend/scripts/start.mjs — `npm start` wrapper.
+ * frontend/scripts/start.mjs — `pnpm start` wrapper.
  *
  * Production server binds to port 4444. Dev (`scripts/dev.mjs`) still reads
  * NEXT_PUBLIC_SITE_URL from .env.local — so you can run dev and production
@@ -20,7 +20,7 @@ const PORT = 4444;
 
 console.log(`\x1b[36mℹ\x1b[0m production server → port ${PORT}`);
 
-const child = spawn("npx", ["next", "start", "--port", String(PORT)], {
+const child = spawn("pnpm", ["exec", "next", "start", "--port", String(PORT)], {
   cwd: frontendDir,
   stdio: "inherit",
   shell: process.platform === "win32",

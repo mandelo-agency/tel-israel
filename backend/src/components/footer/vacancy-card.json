@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_footer_vacancy_cards",
+  "info": {
+    "displayName": "Vacancy card",
+    "icon": "picture",
+    "description": "White card on the right of the footer: photo, short title and a link (e.g. to the vacancies page)."
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "link": {
+      "type": "component",
+      "repeatable": false,
+      "required": true,
+      "component": "shared.link"
+    }
+  }
+}

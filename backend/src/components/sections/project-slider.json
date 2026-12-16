@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_sections_project_sliders",
+  "info": {
+    "displayName": "Projecten-slider",
+    "icon": "slideshow",
+    "description": "Heading with a button next to it and a row of project cards, e.g. \"Onze installaties in de praktijk\"."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "button": { "type": "component", "repeatable": false, "component": "shared.link" },
+    "projects": { "type": "relation", "relation": "oneToMany", "target": "api::project.project" }
+  }
+}

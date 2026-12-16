@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_shared_cards",
+  "info": {
+    "displayName": "Kaart",
+    "icon": "picture",
+    "description": "One card: image, title, short text and where the whole card links to."
+  },
+  "options": {},
+  "attributes": {
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "title": { "type": "string", "required": true },
+    "text": { "type": "text" },
+    "url": { "type": "string" }
+  }
+}

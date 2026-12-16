@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_text_backgrounds",
+  "info": {
+    "displayName": "Tekst op achtergrondafbeelding",
+    "icon": "landscape",
+    "description": "Full-width background photo with a white text panel: heading, text and one button."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "text": { "type": "text" },
+    "backgroundImage": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "button": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.link"
+    }
+  }
+}

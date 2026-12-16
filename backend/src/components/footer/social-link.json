@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_footer_social_links",
+  "info": {
+    "displayName": "Social link",
+    "icon": "earth",
+    "description": "A social profile. Pick the platform; the site draws the matching icon."
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": ["facebook", "linkedin", "instagram", "youtube", "x"],
+      "required": true
+    },
+    "url": { "type": "string", "required": true }
+  }
+}

@@ -7,8 +7,8 @@ export type ContactMessages = {
 };
 
 /**
- * Schema factory — pass translated messages from the client (next-intl) or
- * plain messages from the server. One shape, no duplication.
+ * Schema factory — pass the Dutch messages from the client form or the
+ * server action. One shape, no duplication.
  */
 export function makeContactSchema(m: ContactMessages) {
   return z.object({

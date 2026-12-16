@@ -7,9 +7,7 @@ Strapi comes with a full featured [Command Line Interface](https://docs.strapi.i
 Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
 
 ```
-npm run develop
-# or
-yarn develop
+pnpm develop
 ```
 
 ### `start`
@@ -17,9 +15,7 @@ yarn develop
 Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
 
 ```
-npm run start
-# or
-yarn start
+pnpm start
 ```
 
 ### `build`
@@ -27,35 +23,18 @@ yarn start
 Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
 
 ```
-npm run build
-# or
-yarn build
+pnpm build
 ```
 
-## ⚙️ Deployment
+## ⚙️ Deployment (Railway)
 
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
+The CMS runs on [Railway](https://railway.com). All settings are in the Railway dashboard (no `railway.json`: Config as Code is deprecated). Railpack runs `pnpm build` and `pnpm start` from `package.json`.
 
-```
-yarn strapi deploy
-```
+1. New Railway project → **Deploy from GitHub repo** → pick this repo.
+2. Service **Settings**: Root Directory `/backend`, Watch Paths `/backend/**`, Healthcheck Path `/_health` with timeout `300`. Leave build/start commands empty.
+3. Add a **Postgres** database to the project.
+4. Set the service variables listed under "Live: Railway" in `.env.example` (`DATABASE_URL=${{Postgres.DATABASE_URL}}`, fresh Strapi secrets, `PUBLIC_URL`).
+5. Media: Railway's disk is wiped on deploy. Attach a volume at `/app/public/uploads`, or set the S3 bucket vars (see `.env.example`).
+6. **Settings → Networking → Generate Domain**, put that URL in `PUBLIC_URL`, redeploy, and open `<domain>/admin`.
 
-## 📚 Learn more
-
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
-
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
-
-## ✨ Community
-
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
-
----
-
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+Health check: `/_health`.

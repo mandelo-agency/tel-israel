@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_navigation_dropdowns",
+  "info": {
+    "displayName": "Dropdown with cards",
+    "icon": "apps",
+    "description": "A menu item that opens a panel of cards. Product: cut-out image on a grey card. Photo: full photo with a tag."
+  },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "cardStyle": {
+      "type": "enumeration",
+      "enum": ["Product", "Photo"],
+      "default": "Product",
+      "required": true
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "navigation.dropdown-card"
+    }
+  }
+}

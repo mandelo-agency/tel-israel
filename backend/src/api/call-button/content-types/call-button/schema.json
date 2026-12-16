@@ -1,0 +1,38 @@
+{
+  "kind": "singleType",
+  "collectionName": "call_buttons",
+  "info": {
+    "singularName": "call-button",
+    "pluralName": "call-buttons",
+    "displayName": "Call button",
+    "description": "Floating \"call us\" button, bottom right on every page: label, phone number and the face next to it."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "phoneNumber": {
+      "type": "string",
+      "required": true,
+      "regex": "^\\+[0-9]{6,15}$"
+    },
+    "avatar": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

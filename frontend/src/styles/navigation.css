@@ -1,0 +1,48 @@
+/* ── Navigation dropdown panel and mobile menu ─────────────────
+   Imported by OrganismNavigationClient. Motion from the design (Home.dc.html
+   navVals/.sd-panel), on the project tokens only.
+─────────────────────────────────────────────────────────────── */
+
+/* The white panel under the bar. Radix sets its height to the open menu's content,
+   so switching between Installaties (424px) and Voor wie (364px) resizes it. */
+.nav-panel {
+    position: relative;
+    width: 100%;
+    height: var(--radix-navigation-menu-viewport-height);
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: var(--color-white);
+    transform-origin: 50% 0;
+    transition: height var(--duration-button) var(--ease-out-expo);
+}
+.nav-panel[data-state="open"] { animation: nav-panel-in var(--duration-button) var(--ease-out-expo); }
+.nav-panel[data-state="closed"] { animation: nav-panel-out var(--duration-fast) var(--ease-out-expo) forwards; }
+
+.nav-panel__content { position: absolute; inset: 0 0 auto 0; }
+.nav-panel__content[data-state="closed"] { animation: nav-fade-out var(--duration-fast) var(--ease-out-expo) forwards; }
+
+/* Cards rise in one after another (design: 14px, 60/110/160/210ms). */
+.nav-panel__content[data-state="open"] .nav-panel__card {
+    animation: nav-card-in var(--duration-button) var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--duration-fast) * (0.3 + var(--i, 0) * 0.25));
+}
+
+/* Mobile menu: fades in from just above. */
+.mobile-menu[data-state="open"] { animation: nav-menu-in var(--duration-base) var(--ease-out-expo); }
+.mobile-menu[data-state="closed"] { animation: nav-fade-out var(--duration-fast) var(--ease-out-expo) forwards; }
+
+@keyframes nav-panel-in { from { opacity: 0; scale: 0.96; } }
+@keyframes nav-panel-out { to { opacity: 0; scale: 0.96; } }
+@keyframes nav-card-in { from { opacity: 0; translate: 0 14px; } }
+@keyframes nav-menu-in { from { opacity: 0; translate: 0 -8px; } }
+@keyframes nav-fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-panel,
+    .nav-panel__content,
+    .nav-panel__card,
+    .mobile-menu {
+        animation: none !important;
+        transition: none !important;
+    }
+}

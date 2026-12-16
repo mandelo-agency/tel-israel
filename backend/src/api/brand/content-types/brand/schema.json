@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "brands",
+  "info": {
+    "singularName": "brand",
+    "pluralName": "brands",
+    "displayName": "Merk",
+    "description": "A brand Samen Duurzaam works with: card in the brand slider (photo with logo or name) and the popup text. Filled once, picked in blocks."
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true, "unique": true },
+    "logo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "photo": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "title": { "type": "string", "required": true },
+    "text": { "type": "text", "required": true }
+  }
+}

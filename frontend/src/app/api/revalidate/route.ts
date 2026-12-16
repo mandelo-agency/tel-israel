@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { getPathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import { ROUTED_COLLECTIONS } from "@/lib/routed-collections";
 
 /**
@@ -17,9 +15,9 @@ import { ROUTED_COLLECTIONS } from "@/lib/routed-collections";
  *
  *   • ROUTE cache — four behaviors:
  *       1. `page` → resolve the URL (home → "/", else "/<slug>") and nudge that
- *          path per locale. Root-level slugs only. Served by [locale]/[slug].
- *       2. a ROUTED_COLLECTIONS type → resolve `${prefix}/${slug}` and nudge per
- *          locale, GENERICALLY from the registry (e.g. event → /events/<slug>).
+ *          path. Root-level slugs only. Served by app/[slug].
+ *       2. a ROUTED_COLLECTIONS type → resolve `${prefix}/${slug}` and nudge
+ *          it, GENERICALLY from the registry (e.g. event → /events/<slug>).
  *          See touch point 2.
  *       3. a SITEWIDE_MODELS type → regenerate the whole layout (chrome).
  *       4. everything else → TAG-ONLY. No path nudge: revalidateTag already
@@ -61,12 +59,10 @@ const SUPPORTED_EVENTS = new Set(["entry.create", "entry.update", "entry.delete"
  */
 const SITEWIDE_MODELS = new Set(["global"]);
 
-type Locale = (typeof routing.locales)[number];
-
 type WebhookPayload = {
     event?: string;
     model?: string;
-    entry?: { slug?: string; locale?: string };
+    entry?: { slug?: string };
 };
 
 /** `api::page.page` → `page`; `_`→`-`; lowercased. Accepts a short name OR a UID. */
@@ -156,18 +152,11 @@ export async function POST(request: NextRequest) {
 
             const href = slug === "home" ? "/" : `/${slug}`;
 
-            // Slugs are localized, so resolve the path for the EDITED locale only.
-            // If the locale is missing/unknown, fall back to all locales (the tag
-            // above already cleared data for every locale regardless of this).
-            //
-            // Non-home slugs are served by [locale]/[slug]. These revalidatePath
-            // calls nudge the concrete URL; if a future edit shows the dynamic
-            // route needs the pattern form instead, use
-            // revalidatePath("/[locale]/[slug]", "page") — confirm with a real edit.
-            const payloadLocale = (entry.locale ?? "").trim().toLowerCase();
-            const targetLocales: readonly Locale[] = (routing.locales as readonly string[]).includes(payloadLocale) ? [payloadLocale as Locale] : routing.locales;
-
-            const paths = targetLocales.map((locale) => getPathname({ href, locale }));
+            // Non-home slugs are served by app/[slug]. This revalidatePath nudges
+            // the concrete URL; if a future edit shows the dynamic route needs the
+            // pattern form instead, use revalidatePath("/[slug]", "page") —
+            // confirm with a real edit.
+            const paths = [href];
             for (const p of paths) {
                 revalidatePath(p);
                 console.log(`🎯 [Revalidate] Path revalidated: ${p}`);
@@ -205,7 +194,7 @@ export async function POST(request: NextRequest) {
 
         // Registry-driven routed collections (e.g. event → /events/<slug>). The
         // path logic is GENERIC: look the model up in ROUTED_COLLECTIONS, resolve
-        // `${prefix}/${slug}` and nudge it per locale (mirrors the `page` branch).
+        // `${prefix}/${slug}` and nudge it (mirrors the `page` branch).
         // Adding a routed collection = one line in routed-collections.ts, ZERO
         // edits here. The tag invalidation above still stands.
         const routed = ROUTED_COLLECTIONS[model];
@@ -230,13 +219,8 @@ export async function POST(request: NextRequest) {
 
             const href = `${routed.prefix}/${slug}`;
 
-            // Slugs are localized → resolve the EDITED locale only; unknown/missing
-            // locale falls back to all (the tag above cleared data for every locale).
-            const payloadLocale = (entry.locale ?? "").trim().toLowerCase();
-            const targetLocales: readonly Locale[] = (routing.locales as readonly string[]).includes(payloadLocale) ? [payloadLocale as Locale] : routing.locales;
-
             console.log(`🧭 [Revalidate] ${model} — routed collection (prefix='${routed.prefix}', slug='${slug}')`);
-            const paths = targetLocales.map((locale) => getPathname({ href, locale }));
+            const paths = [href];
             for (const p of paths) {
                 revalidatePath(p);
                 console.log(`🎯 [Revalidate] Path revalidated: ${p}`);

@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_sections_card_grids",
+  "info": {
+    "displayName": "Kaarten-grid",
+    "icon": "apps",
+    "description": "Heading with a row of cards (image, title, text), e.g. \"Onze installaties\"."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "cards": { "type": "component", "repeatable": true, "component": "shared.card", "min": 1 }
+  }
+}

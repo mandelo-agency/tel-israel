@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_sections_brand_sliders",
+  "info": {
+    "displayName": "Merken-slider",
+    "icon": "slideshow",
+    "description": "Heading, slider of brand cards (each opens a popup) and a button below, e.g. \"Merken waarmee we werken\"."
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "brands": { "type": "relation", "relation": "oneToMany", "target": "api::brand.brand" },
+    "button": { "type": "component", "repeatable": false, "component": "shared.link" }
+  }
+}

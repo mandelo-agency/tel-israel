@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_navigation_dropdown_cards",
+  "info": {
+    "displayName": "Dropdown card",
+    "icon": "picture",
+    "description": "One card in a dropdown: image, title (a new line in the title is kept), link, and a tag for Photo cards."
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "text", "required": true },
+    "url": { "type": "string", "required": true },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "tag": { "type": "string" }
+  }
+}
