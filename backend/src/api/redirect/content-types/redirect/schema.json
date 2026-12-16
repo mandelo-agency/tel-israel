@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "redirects",
+  "info": {
+    "singularName": "redirect",
+    "pluralName": "redirects",
+    "displayName": "Redirect",
+    "description": "Manage URL redirects for the website"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "from": {
+      "type": "string",
+      "required": true
+    },
+    "to": {
+      "type": "string",
+      "required": true
+    },
+    "statusCode": {
+      "type": "integer",
+      "default": 301,
+      "min": 300,
+      "max": 399,
+      "required": true
+    },
+    "host": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

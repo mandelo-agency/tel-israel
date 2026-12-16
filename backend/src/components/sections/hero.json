@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_sections_heroes",
+  "info": {
+    "displayName": "Hero",
+    "icon": "layout",
+    "description": "Hero section block: heading, optional subheading, optional image, optional rich-text body. Used in the Page blocks dynamic zone."
+  },
+  "options": {},
+  "attributes": {
+    "heading":    { "type": "string", "required": true },
+    "subheading": { "type": "text" },
+    "image":      { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "content":    { "type": "blocks" }
+  }
+}
