@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { boek } from "@/content/tel-israel-boek";
+import { ReviewSlider } from "@/components/tel-israel/ReviewSlider";
 
 export const metadata: Metadata = {
     title: "Tel Israël — Het verhaal van de Joodse staat",
@@ -23,7 +24,7 @@ export default function HomePage() {
                         <span className="w-fit rounded-full bg-sun px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-navy">
                             {boek.scholenactie.label} · nu slechts {boek.scholenactie.price}
                         </span>
-                        <h1 className="font-heading text-6xl font-bold leading-none tracking-tight md:text-8xl">{boek.title}</h1>
+                        <h1 data-on-enter data-split="lines" data-split-mask="true" data-duration="0.9" className="font-heading text-6xl font-bold leading-none tracking-tight md:text-8xl">{boek.title}</h1>
                         <p className="max-w-md text-xl text-white/80">{boek.subtitle}</p>
                         <div className="flex flex-wrap gap-3 pt-2">
                             <a href="#bestellen" className="rounded-full bg-green px-6 py-3 font-semibold text-navy transition-colors hover:bg-green-700 hover:text-white">
@@ -80,22 +81,17 @@ export default function HomePage() {
             <section id="recensies" className="bg-navy py-20 text-white">
                 <div className="container mx-auto px-6">
                     <p className="text-sm font-semibold uppercase tracking-widest text-sun">Recensies</p>
-                    <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Wat anderen ervan vinden</h2>
+                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">Wat anderen ervan vinden</h2>
                 </div>
-                <div className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 [scrollbar-width:thin]">
-                    {boek.reviews.map((review) => (
-                        <figure key={review.by} className="flex w-[min(85vw,380px)] shrink-0 snap-center flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-forest-800 p-7">
-                            <blockquote className="leading-relaxed text-white/90">“{review.quote}”</blockquote>
-                            <figcaption className="text-sm font-semibold text-sun">— {review.by}</figcaption>
-                        </figure>
-                    ))}
+                <div className="mt-10">
+                    <ReviewSlider reviews={boek.reviews} />
                 </div>
             </section>
 
             {/* Voorbeelden */}
             <section id="voorbeelden" className="container mx-auto px-6 py-20">
                 <p className="text-sm font-semibold uppercase tracking-widest text-green-700">Voorbeelden</p>
-                <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Een kijkje in het boek</h2>
+                <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">Een kijkje in het boek</h2>
                 <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
                     {boek.examples.map((ex) => (
                         <a key={ex.full} href={ex.full} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-xl bg-grey-100">
@@ -110,7 +106,7 @@ export default function HomePage() {
             <section id="bestellen" className="bg-grey-50 py-20">
                 <div className="container mx-auto px-6">
                     <p className="text-sm font-semibold uppercase tracking-widest text-green-700">Bestellen</p>
-                    <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Kies je editie</h2>
+                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">Kies je editie</h2>
 
                     <div className="mt-10 grid gap-6 md:grid-cols-3">
                         <div className="flex flex-col gap-4 rounded-2xl bg-white p-8 shadow-sm">
