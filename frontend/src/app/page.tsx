@@ -21,6 +21,7 @@ const btnDark = "inline-flex items-center gap-2 rounded-full bg-tel-night px-6 p
 const btnOrange = "inline-flex items-center gap-2 rounded-full bg-tel-orange px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-tel-orange-700";
 const btnGhost = "inline-flex items-center gap-2 rounded-full border border-tel-night/20 px-6 py-3 text-sm font-semibold text-tel-night transition-colors hover:border-tel-night";
 
+const benefitStyles = ["bg-tel-orange text-white", "bg-tel-blue text-white", "bg-tel-deep text-white", "bg-tel-grey text-tel-night"];
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-tel-blue";
 
 const navLinks = [
@@ -114,11 +115,14 @@ export default function HomePage() {
                 <div className="flex flex-col gap-10 md:col-span-8">
                     <p data-scroll-animate data-toggle-actions="play none none none" data-split="lines" data-split-mask="true" data-duration="0.9" data-stagger="0.12" data-ease="power3.out" className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
                     <p data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="leading-relaxed text-tel-grey-700">{boek.body}</p>
-                    <div className="grid gap-px overflow-hidden rounded-2xl bg-tel-night/10 sm:grid-cols-2">
+                    <div className="grid gap-5 sm:grid-cols-2">
                         {boek.benefits.map((item, i) => (
-                            <div key={item.title} data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 120}ms`} className="flex flex-col gap-3 bg-white p-7">
-                                <h3 className="font-heading text-lg font-semibold">{item.title}</h3>
-                                <p className="text-sm leading-relaxed text-tel-grey-700">{item.text}</p>
+                            <div key={item.title} data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 120}ms`}>
+                                <div className={`flex h-full min-h-60 flex-col items-center gap-3 rounded-3xl p-7 text-center transition duration-300 hover:-translate-y-1 hover:-rotate-1 ${benefitStyles[i % benefitStyles.length]}`}>
+                                    <span className="font-heading text-6xl leading-none opacity-80">{String(i + 1).padStart(2, "0")}</span>
+                                    <h3 className="mt-auto font-heading text-2xl font-semibold leading-tight">{item.title}</h3>
+                                    <p className="text-sm leading-relaxed opacity-90">{item.text}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
