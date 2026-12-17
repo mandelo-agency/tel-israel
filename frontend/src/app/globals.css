@@ -227,3 +227,8 @@ h1, h2, h3, h4 {
 body:has(main[data-landing]) header.fixed {
     display: none;
 }
+
+/* Sliders mogen buiten hun container uitsteken; de pagina zelf mag niet horizontaal scrollen (ook niet bij uitzoomen). clip laat position: sticky werken. */
+body {
+    overflow-x: clip;
+}

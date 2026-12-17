@@ -10,7 +10,7 @@ export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
     return (
         <SliderProvider options={{ align: "start", containScroll: "trimSnaps" }}>
           <div className="tel-wrap">
-            <SliderViewport trackClassName="gap-6">
+            <SliderViewport className="overflow-visible" trackClassName="gap-6">
                 {reviews.map((review) => (
                     <figure
                         key={review.by}

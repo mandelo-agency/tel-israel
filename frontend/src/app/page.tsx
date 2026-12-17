@@ -43,7 +43,7 @@ export default function HomePage() {
     return (
         <main data-bg="#ffffff" data-landing className="bg-white text-tel-night">
             {/* Hero — blauwe header met witte tekst, grote typografie, product in beeld */}
-            <section className="relative h-screen overflow-hidden text-white" style={{ background: heroGradient }}>
+            <section className="sticky top-0 z-0 h-screen overflow-hidden text-white" style={{ background: heroGradient }}>
                 {/* Korrel over het verloop, zoals de referentie */}
                 <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
                 <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">
@@ -75,6 +75,7 @@ export default function HomePage() {
                         <img
                             src="/tel-israel/Tel-Israel_stripboek.png"
                             alt="Voorkant van het stripboek Tel Israël"
+                            data-pointer-parallax data-parallax-depth="0.02" data-parallax-channel="slow" data-parallax-tilt="1"
                             className="relative mx-auto w-full max-w-xl drop-shadow-2xl"
                         />
                     </div>
@@ -102,7 +103,8 @@ export default function HomePage() {
             </nav>
 
             {/* Over het boek — lead-tekst + voordelen-grid (Nivona: Benefits you'll love) */}
-            <section id="over-het-boek" className="scroll-mt-24 tel-wrap grid gap-12 py-24 md:grid-cols-12">
+            <section id="over-het-boek" className="scroll-mt-24 relative z-10 bg-white py-24">
+                <div className="tel-wrap grid gap-12 md:grid-cols-12">
                 <div className="md:col-span-4">
                     <p className={eyebrow}>Over het boek</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">
@@ -121,6 +123,7 @@ export default function HomePage() {
                         ))}
                     </div>
                 </div>
+            </div>
             </section>
 
             {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
@@ -156,7 +159,7 @@ export default function HomePage() {
             </section>
 
             {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
-            <section id="recensies" className="scroll-mt-24 overflow-hidden bg-tel-deep py-24 text-white">
+            <section id="recensies" className="scroll-mt-24 bg-tel-deep py-24 text-white">
                 <div className="tel-wrap flex flex-col gap-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Recensies</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">

@@ -23,7 +23,7 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
     return (
         <SliderProvider options={{ align: "start", containScroll: "trimSnaps" }}>
           <div className="tel-wrap">
-            <SliderViewport trackClassName="gap-6">
+            <SliderViewport className="overflow-visible" trackClassName="gap-6">
                 {slides.map((slide, i) => (
                     <article
                         key={slide.eyebrow}
