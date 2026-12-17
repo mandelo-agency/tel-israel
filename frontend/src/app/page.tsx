@@ -127,7 +127,7 @@ export default function HomePage() {
             </section>
 
             {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
-            <section id="videos" className="scroll-mt-24 bg-tel-grey py-24">
+            <section id="videos" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap">
                     <p className={eyebrow}>Video&apos;s</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
@@ -159,7 +159,7 @@ export default function HomePage() {
             </section>
 
             {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
-            <section id="recensies" className="scroll-mt-24 bg-tel-deep py-24 text-white">
+            <section id="recensies" className="relative z-10 scroll-mt-24 bg-tel-deep py-24 text-white">
                 <div className="tel-wrap flex flex-col gap-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Recensies</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
@@ -172,7 +172,7 @@ export default function HomePage() {
             </section>
 
             {/* Voorbeelden — pagina's in een grid (Avenor: kaarten met foto's) */}
-            <section id="voorbeelden" className="scroll-mt-24 bg-white py-24">
+            <section id="voorbeelden" className="relative z-10 scroll-mt-24 bg-white py-24">
                 <div className="tel-wrap">
                     <p className={eyebrow}>Voorbeelden</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
@@ -191,7 +191,7 @@ export default function HomePage() {
             </section>
 
             {/* Specificaties — tabel (Nivona: Technical Specifications) */}
-            <section id="specificaties" className="scroll-mt-24 bg-tel-night py-24 text-white">
+            <section id="specificaties" className="relative z-10 scroll-mt-24 bg-tel-night py-24 text-white">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
                     <div className="md:col-span-4">
                         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Alles op een rij</p>
@@ -211,7 +211,7 @@ export default function HomePage() {
             </section>
 
             {/* Bestellen — productkaarten (Nivona: product met prijs en knop) */}
-            <section id="bestellen" className="scroll-mt-24 bg-tel-grey py-24">
+            <section id="bestellen" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap">
                     <p className={eyebrow}>Bestellen</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
@@ -251,7 +251,8 @@ export default function HomePage() {
             </section>
 
             {/* Contact — minimaal, met reis-blok (Nivona: rustige footer-zone) */}
-            <section id="contact" className="scroll-mt-24 tel-wrap grid gap-10 py-24 md:grid-cols-2 md:items-center">
+            <section id="contact" className="scroll-mt-24 relative z-10 bg-white py-24">
+                <div className="tel-wrap grid gap-10 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-4">
                     <p className={eyebrow}>Contact</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
@@ -285,6 +286,7 @@ export default function HomePage() {
                     <p className="relative font-heading text-2xl font-semibold">Kijk ook eens op: {boek.travel.name}</p>
                     <span className="relative w-fit rounded-full bg-tel-orange px-5 py-2.5 text-sm font-semibold">Bezoek de website →</span>
                 </a>
+            </div>
             </section>
         </main>
     );
