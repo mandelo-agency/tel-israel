@@ -173,7 +173,7 @@ export default function HomePage() {
 
             {/* Voorbeelden — pagina's in een grid (Avenor: kaarten met foto's) */}
             <section id="voorbeelden" className="relative z-10 scroll-mt-24 bg-white py-24">
-                <div className="tel-wrap">
+                <div className="tel-wrap text-center">
                     <p className={eyebrow}>Voorbeelden</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Een kijkje in het boek
