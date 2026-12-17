@@ -140,8 +140,7 @@ export function StackedCards({ items }: { items: readonly StackItem[] }) {
 
     return (
         <div className="flex w-full flex-col items-center gap-8">
-            <div className="relative w-full max-w-[22rem] select-none">
-                <div style={{ paddingTop: "117.5%" }} />
+            <div className="relative w-full max-w-[22rem] select-none" style={{ aspectRatio: "765 / 1112" }}>
                 {order.map((idx, pos) => {
                     const item = items[idx];
                     const deg = pos === 0 || pos === 2 ? tilt : -tilt;
@@ -161,7 +160,6 @@ export function StackedCards({ items }: { items: readonly StackItem[] }) {
                                 }}
                                 className="absolute inset-0 overflow-hidden border-[0.1875em] border-tel-night bg-white"
                                 style={{
-                                    borderRadius: "1.6em",
                                     boxShadow: active ? "0 0.5em 0 0 rgba(0,0,0,0.15)" : "0 0.5em 0 0 rgba(0,0,0,0)",
                                     transition: "box-shadow 0.25s cubic-bezier(0.625,0.05,0,1)",
                                 }}
@@ -178,7 +176,6 @@ export function StackedCards({ items }: { items: readonly StackItem[] }) {
                                         left: "0.9em",
                                         width: "calc(100% - 1.8em)",
                                         height: "calc(100% - 4.5em)",
-                                        borderRadius: "0.7em",
                                         userSelect: "none",
                                     }}
                                 />
