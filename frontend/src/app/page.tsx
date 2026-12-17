@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { boek } from "@/content/tel-israel-boek";
 import { ReviewSlider } from "@/components/tel-israel/ReviewSlider";
 import { VideoSlider } from "@/components/tel-israel/VideoSlider";
+import { StackedCards } from "@/components/tel-israel/StackedCards";
 
 export const metadata: Metadata = {
     title: "Tel Israël — Het verhaal van de Joodse staat",
@@ -156,13 +157,14 @@ export default function HomePage() {
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Een kijkje in het boek
                     </h2>
-                    <div className="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4">
-                        {boek.examples.map((ex) => (
-                            <a key={ex.full} href={ex.full} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-xl bg-tel-grey">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={ex.thumb} alt="Pagina uit Tel Israël" loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                            </a>
-                        ))}
+                    <div className="mt-12 flex justify-center">
+                        <StackedCards
+                            items={boek.examples.map((ex, i) => ({
+                                id: `pagina-${i + 1}`,
+                                src: ex.full,
+                                alt: `Pagina ${i + 1} uit Tel Israël`,
+                            }))}
+                        />
                     </div>
                 </div>
             </section>
