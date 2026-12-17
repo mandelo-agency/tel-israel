@@ -41,7 +41,7 @@ const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 
 export default function HomePage() {
     return (
-        <main data-bg="#ffffff" className="bg-white text-tel-night">
+        <main data-bg="#ffffff" data-landing className="bg-white text-tel-night">
             {/* Hero — blauwe header met witte tekst, grote typografie, product in beeld */}
             <section className="relative h-screen overflow-hidden text-white" style={{ background: heroGradient }}>
                 {/* Korrel over het verloop, zoals de referentie */}

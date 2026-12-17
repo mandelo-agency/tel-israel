@@ -222,3 +222,8 @@ h1, h2, h3, h4 {
     margin-inline: auto;
     padding-inline: clamp(24px, 4vw, 160px);
 }
+
+/* Landingspagina: de CMS-header van de boilerplate verbergen; de eigen navigatie bovenaan staat op die pagina. */
+body:has(main[data-landing]) header.fixed {
+    display: none;
+}
