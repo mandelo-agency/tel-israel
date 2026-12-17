@@ -34,7 +34,7 @@ export default function HomePage() {
                             </a>
                         </div>
                     </div>
-                    <div className="relative mx-auto w-full max-w-sm -rotate-3 md:mx-0 md:ml-auto">
+                    <div className="relative mx-auto w-full max-w-sm -rotate-3 md:mx-0 md:ml-auto md:mr-10">
                         <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl bg-sun" aria-hidden />
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/tel-israel/thumbnail_1.jpg" alt="Voorbeeldpagina uit Tel Israël" className="relative w-full rounded-2xl shadow-2xl" />
