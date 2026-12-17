@@ -49,7 +49,7 @@ export default function SetupMail() {
                 <div className="flex flex-col gap-4">
                     <h2 className="text-2xl font-medium">1. Log in to Resend</h2>
                     <p className="text-sm leading-relaxed text-white/70">
-                        Log in at <strong className="text-white">resend.com</strong> with <code className="font-mono text-white"><leeg></code> (login is in the password manager). All client domains live on this one account; don&apos;t create an account per client.
+                        Log in at <strong className="text-white">resend.com</strong> with <code className="font-mono text-white">&lt;leeg&gt;</code> (login is in the password manager). All client domains live on this one account; don&apos;t create an account per client.
                     </p>
                     <Checklist
                         storageKey="setup:mail:account"
@@ -60,7 +60,7 @@ export default function SetupMail() {
                 <div className="flex flex-col gap-4">
                     <h2 className="text-2xl font-medium">2. Test setup: no domain needed</h2>
                     <p className="text-sm leading-relaxed text-white/70">
-                        Resend&apos;s test sender <code className="font-mono text-white">onboarding@resend.dev</code> works without DNS, but only sends to the account&apos;s own address, <code className="font-mono text-white"><leeg></code>. That&apos;s exactly what you want before launch: form mail never reaches the client, and no Mandelo domain is involved.
+                        Resend&apos;s test sender <code className="font-mono text-white">onboarding@resend.dev</code> works without DNS, but only sends to the account&apos;s own address, <code className="font-mono text-white">&lt;leeg&gt;</code>. That&apos;s exactly what you want before launch: form mail never reaches the client, and no Mandelo domain is involved.
                     </p>
                     <p className="text-sm leading-relaxed text-white/70">
                         <strong className="text-white">API Keys → Create API Key</strong>, name <code className="font-mono text-white">&lt;client&gt;-test</code>, permission <strong className="text-white">Sending access</strong>. Then in <strong className="text-white">Vercel → Settings → Environment Variables</strong>, give the six SMTP vars these values with <strong className="text-white">Environments = Preview + Development</strong> (not Production). Same values in <code className="font-mono text-white">frontend/.env.local</code> to test locally.
@@ -78,7 +78,7 @@ SMTP_TO=<leeg>`}</CopyCommand>
                         <li><strong className="text-white">Locally:</strong> restart <code className="font-mono text-white">pnpm dev</code> after editing <code className="font-mono text-white">.env.local</code> (env vars are read at startup), then open <code className="font-mono text-white">http://localhost:&lt;port&gt;/contact</code>.</li>
                         <li><strong className="text-white">On Vercel Preview:</strong> push any branch and open <code className="font-mono text-white">&lt;preview-url&gt;/contact</code>.</li>
                         <li>Submit with your own name, email and a message.</li>
-                        <li>Check: the mail &ldquo;New contact form submission from …&rdquo; is in <code className="font-mono text-white"><leeg></code>; Reply goes to the address you filled in; <strong className="text-white">Resend → Emails</strong> shows Delivered; the entry is in Strapi under <strong className="text-white">Content Manager → Submission</strong>.</li>
+                        <li>Check: the mail &ldquo;New contact form submission from …&rdquo; is in <code className="font-mono text-white">&lt;leeg&gt;</code>; Reply goes to the address you filled in; <strong className="text-white">Resend → Emails</strong> shows Delivered; the entry is in Strapi under <strong className="text-white">Content Manager → Submission</strong>.</li>
                     </ol>
                     <Checklist
                         storageKey="setup:mail:test-setup"

@@ -80,7 +80,7 @@ export default function SetupContent() {
                 <div className="flex flex-col gap-4">
                     <h2 className="text-2xl font-medium">3. Shared admin account</h2>
                     <p className="text-sm leading-relaxed text-white/70">
-                        <strong className="text-white">Live Strapi → Settings → Administration Panel → Users → Invite new user</strong>. Invite <code className="font-mono text-white"><leeg></code> as Super Admin and save the password in the shared password manager, so anyone on the team can get in after launch.
+                        <strong className="text-white">Live Strapi → Settings → Administration Panel → Users → Invite new user</strong>. Invite <code className="font-mono text-white">&lt;leeg&gt;</code> as Super Admin and save the password in the shared password manager, so anyone on the team can get in after launch.
                     </p>
                     <Checklist
                         storageKey="setup:live:admin"
