@@ -214,3 +214,11 @@ body {
 h1, h2, h3, h4 {
     font-weight: 400 !important;
 }
+
+/* Gutter voor elke sectie: 4vw links en rechts, nooit minder dan 24px. */
+@utility tel-wrap {
+    width: 100%;
+    max-width: 1312px;
+    margin-inline: auto;
+    padding-inline: clamp(24px, 4vw, 160px);
+}

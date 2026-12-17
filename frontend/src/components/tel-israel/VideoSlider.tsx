@@ -16,7 +16,7 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
         <SliderProvider options={{ loop: true, align: "start" }}>
             <SliderReveal stacked />
 
-            <div className="container mx-auto flex w-full select-none flex-col gap-10 px-6">
+            <div className="tel-wrap flex select-none flex-col gap-10">
                 <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_1.5fr]">
                     {/* Tekst-kolom: per slide eyebrow, kop en onderschrift */}
                     <div className="relative min-h-56">

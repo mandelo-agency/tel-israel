@@ -35,7 +35,7 @@ export default function HomePage() {
             <section className="relative h-screen overflow-hidden text-white" style={{ background: heroGradient }}>
                 {/* Korrel over het verloop, zoals de referentie */}
                 <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
-                <div className="container relative mx-auto grid h-full items-center gap-10 px-6 pt-16 md:grid-cols-12">
+                <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">
                     <div className="flex flex-col gap-6 md:col-span-5">
                         <h1
                             data-on-enter
@@ -72,7 +72,7 @@ export default function HomePage() {
 
             {/* Vaste navigatie bovenaan, boven de site-header (Nivona: Features · Reviews · Specs) */}
             <nav className="fixed inset-x-0 top-0 z-[60] h-16 border-b border-white/15 bg-tel-blue-700/95 text-white/80 backdrop-blur">
-                <div className="container mx-auto flex h-full items-center gap-x-8 overflow-x-auto whitespace-nowrap px-6 text-sm">
+                <div className="tel-wrap flex h-full items-center gap-x-8 overflow-x-auto whitespace-nowrap text-sm">
                     <a href="#over-het-boek" className="hover:text-white">Over het boek</a>
                     <a href="#videos" className="hover:text-white">Video&apos;s</a>
                     <a href="#recensies" className="hover:text-white">Recensies</a>
@@ -84,7 +84,7 @@ export default function HomePage() {
             </nav>
 
             {/* Over het boek — lead-tekst + voordelen-grid (Nivona: Benefits you'll love) */}
-            <section id="over-het-boek" className="scroll-mt-24 container mx-auto grid gap-12 px-6 py-24 md:grid-cols-12">
+            <section id="over-het-boek" className="scroll-mt-24 tel-wrap grid gap-12 py-24 md:grid-cols-12">
                 <div className="md:col-span-4">
                     <p className={eyebrow}>Over het boek</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">
@@ -107,7 +107,7 @@ export default function HomePage() {
 
             {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
             <section id="videos" className="scroll-mt-24 bg-tel-grey py-24">
-                <div className="container mx-auto px-6">
+                <div className="tel-wrap">
                     <p className={eyebrow}>Video&apos;s</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Zie het verhaal in beweging
@@ -138,7 +138,7 @@ export default function HomePage() {
 
             {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
             <section id="recensies" className="scroll-mt-24 overflow-hidden bg-tel-deep py-24 text-white">
-                <div className="container mx-auto flex flex-col gap-3 px-6">
+                <div className="tel-wrap flex flex-col gap-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Recensies</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
                         Wat anderen ervan vinden
@@ -151,7 +151,7 @@ export default function HomePage() {
 
             {/* Voorbeelden — pagina's in een grid (Avenor: kaarten met foto's) */}
             <section id="voorbeelden" className="scroll-mt-24 bg-white py-24">
-                <div className="container mx-auto px-6">
+                <div className="tel-wrap">
                     <p className={eyebrow}>Voorbeelden</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Een kijkje in het boek
@@ -169,7 +169,7 @@ export default function HomePage() {
 
             {/* Specificaties — tabel (Nivona: Technical Specifications) */}
             <section id="specificaties" className="scroll-mt-24 bg-tel-night py-24 text-white">
-                <div className="container mx-auto grid gap-12 px-6 md:grid-cols-12">
+                <div className="tel-wrap grid gap-12 md:grid-cols-12">
                     <div className="md:col-span-4">
                         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Alles op een rij</p>
                         <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold md:text-4xl">
@@ -189,7 +189,7 @@ export default function HomePage() {
 
             {/* Bestellen — productkaarten (Nivona: product met prijs en knop) */}
             <section id="bestellen" className="scroll-mt-24 bg-tel-grey py-24">
-                <div className="container mx-auto px-6">
+                <div className="tel-wrap">
                     <p className={eyebrow}>Bestellen</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Kies je editie
@@ -228,7 +228,7 @@ export default function HomePage() {
             </section>
 
             {/* Contact — minimaal, met reis-blok (Nivona: rustige footer-zone) */}
-            <section id="contact" className="scroll-mt-24 container mx-auto grid gap-10 px-6 py-24 md:grid-cols-2 md:items-center">
+            <section id="contact" className="scroll-mt-24 tel-wrap grid gap-10 py-24 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-4">
                     <p className={eyebrow}>Contact</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
