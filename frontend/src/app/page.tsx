@@ -8,37 +8,63 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Tel Israël — Het verhaal van de Joodse staat",
         description: boek.intro,
-        images: ["/tel-israel/thumbnail_1.jpg"],
+        images: ["/tel-israel/Tel-Israel_stripboek.png"],
     },
 };
 
 const mail = (subject: string) => `mailto:${boek.contact.email}?subject=${encodeURIComponent(subject)}`;
 
+const btnPrimary =
+    "rounded-full bg-tel-orange px-6 py-3 font-semibold text-white transition-colors hover:bg-tel-orange-700";
+const btnOutline = "rounded-full border-2 border-white/80 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-tel-night";
+
 export default function HomePage() {
     return (
-        <main data-bg="#ffffff" className="bg-white text-navy">
+        <main data-bg="#ffffff" className="bg-white text-tel-night">
             {/* Hero */}
-            <section className="relative overflow-hidden bg-forest text-white">
-                <div className="container mx-auto grid items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+            <section className="relative overflow-hidden bg-tel-deep text-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/tel-israel/Tekening_bg.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-25" />
+                <div className="relative container mx-auto grid items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
                     <div className="flex flex-col gap-6">
-                        <span className="w-fit rounded-full bg-sun px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-navy">
-                            {boek.scholenactie.label} · nu slechts {boek.scholenactie.price}
-                        </span>
-                        <h1 data-on-enter data-split="lines" data-split-mask="true" data-duration="0.9" className="font-heading text-6xl font-bold leading-none tracking-tight md:text-8xl">{boek.title}</h1>
-                        <p className="max-w-md text-xl text-white/80">{boek.subtitle}</p>
+                        <h1
+                            data-on-enter
+                            data-split="lines"
+                            data-split-mask="true"
+                            data-duration="0.9"
+                            className="font-heading text-6xl font-extrabold uppercase leading-none tracking-tight md:text-8xl"
+                        >
+                            {boek.title}
+                        </h1>
+                        <p className="max-w-md text-2xl font-semibold text-tel-blue">{boek.subtitle}</p>
+
+                        <div className="w-fit rounded-2xl bg-tel-red px-6 py-5 shadow-xl">
+                            <p className="font-heading text-3xl font-bold">{boek.scholenactie.label}!</p>
+                            <p className="text-lg">
+                                nu slechts <span className="font-bold">{boek.scholenactie.price}</span>
+                            </p>
+                            <a href="#bestellen" data-magnetic data-magnetic-strength="0.3" className={`${btnPrimary} mt-3 inline-block`}>
+                                Bestel nu
+                            </a>
+                        </div>
+
                         <div className="flex flex-wrap gap-3 pt-2">
-                            <a href="#bestellen" data-magnetic data-magnetic-strength="0.4" className="rounded-full bg-green px-6 py-3 font-semibold text-navy transition-colors hover:bg-green-700 hover:text-white">
+                            <a href="#bestellen" data-magnetic data-magnetic-strength="0.4" className={btnPrimary}>
                                 Bestel het boek
                             </a>
-                            <a href="#voorbeelden" data-magnetic data-magnetic-strength="0.4" className="rounded-full border border-white/30 px-6 py-3 font-medium text-white transition-colors hover:border-white">
+                            <a href="#voorbeelden" data-magnetic data-magnetic-strength="0.4" className={btnOutline}>
                                 Bekijk voorbeelden
                             </a>
                         </div>
                     </div>
-                    <div className="relative mx-auto w-full max-w-sm -rotate-3 md:mx-0 md:ml-auto md:mr-10">
-                        <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl bg-sun" aria-hidden />
+
+                    <div className="relative mx-auto w-full max-w-sm md:mx-0 md:ml-auto md:mr-10">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/tel-israel/thumbnail_1.jpg" alt="Voorbeeldpagina uit Tel Israël" className="relative w-full rounded-2xl shadow-2xl" />
+                        <img
+                            src="/tel-israel/Tel-Israel_stripboek.png"
+                            alt="Voorkant van het stripboek Tel Israël"
+                            className="relative w-full rotate-6 drop-shadow-2xl transition-transform duration-500 hover:rotate-3"
+                        />
                     </div>
                 </div>
             </section>
@@ -47,12 +73,14 @@ export default function HomePage() {
             <section id="over-het-boek" className="container mx-auto px-6 py-20">
                 <div className="grid gap-12 md:grid-cols-2">
                     <div className="flex flex-col gap-6">
-                        <p className="text-sm font-semibold uppercase tracking-widest text-green-700">Over het boek</p>
-                        <h2 className="font-heading text-3xl font-bold leading-tight md:text-4xl">{boek.intro}</h2>
-                        <p className="leading-relaxed text-ink-72">{boek.body}</p>
+                        <p className="text-sm font-bold uppercase tracking-widest text-tel-blue">Over het boek</p>
+                        <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-bold leading-tight text-tel-night md:text-4xl">
+                            {boek.intro}
+                        </h2>
+                        <p className="leading-relaxed text-tel-grey-700">{boek.body}</p>
                     </div>
                     <div className="flex flex-col gap-6">
-                        <div className="overflow-hidden rounded-2xl bg-navy shadow-xl">
+                        <div className="overflow-hidden rounded-2xl bg-tel-night shadow-xl">
                             <div className="relative aspect-video w-full">
                                 <iframe
                                     className="absolute inset-0 h-full w-full"
@@ -62,14 +90,14 @@ export default function HomePage() {
                                     allowFullScreen
                                 />
                             </div>
-                            <p className="px-5 py-3 text-sm text-white/70">{boek.video.caption}</p>
+                            <p className="px-5 py-3 text-sm text-white/80">{boek.video.caption}</p>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {boek.parts.map((part) => (
                                 <a key={part.href} href={part.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-3">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={part.image} alt={part.label} className="aspect-square w-full rounded-xl object-cover transition-transform group-hover:-translate-y-1" />
-                                    <span className="font-medium text-green-700 group-hover:underline">{part.label} →</span>
+                                    <span className="font-semibold text-tel-blue group-hover:underline">{part.label} →</span>
                                 </a>
                             ))}
                         </div>
@@ -78,10 +106,12 @@ export default function HomePage() {
             </section>
 
             {/* Recensies */}
-            <section id="recensies" className="bg-navy py-20 text-white">
+            <section id="recensies" className="bg-tel-deep py-20 text-white">
                 <div className="container mx-auto px-6">
-                    <p className="text-sm font-semibold uppercase tracking-widest text-sun">Recensies</p>
-                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">Wat anderen ervan vinden</h2>
+                    <p className="text-sm font-bold uppercase tracking-widest text-tel-blue">Recensies</p>
+                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+                        Wat anderen ervan vinden
+                    </h2>
                 </div>
                 <div className="mt-10">
                     <ReviewSlider reviews={boek.reviews} />
@@ -89,58 +119,59 @@ export default function HomePage() {
             </section>
 
             {/* Voorbeelden */}
-            <section id="voorbeelden" className="container mx-auto px-6 py-20">
-                <p className="text-sm font-semibold uppercase tracking-widest text-green-700">Voorbeelden</p>
-                <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">Een kijkje in het boek</h2>
-                <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-                    {boek.examples.map((ex) => (
-                        <a key={ex.full} href={ex.full} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-xl bg-grey-100">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={ex.thumb} alt="Pagina uit Tel Israël" loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                        </a>
-                    ))}
+            <section id="voorbeelden" className="bg-tel-night py-20 text-white">
+                <div className="container mx-auto px-6">
+                    <p className="text-sm font-bold uppercase tracking-widest text-tel-orange">Voorbeelden</p>
+                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+                        Een kijkje in het boek
+                    </h2>
+                    <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+                        {boek.examples.map((ex) => (
+                            <a key={ex.full} href={ex.full} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-xl bg-white">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={ex.thumb} alt="Pagina uit Tel Israël" loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                            </a>
+                        ))}
+                    </div>
                 </div>
             </section>
 
             {/* Bestellen */}
-            <section id="bestellen" className="bg-grey-50 py-20">
+            <section id="bestellen" className="bg-tel-grey py-20">
                 <div className="container mx-auto px-6">
-                    <p className="text-sm font-semibold uppercase tracking-widest text-green-700">Bestellen</p>
-                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold md:text-4xl">Kies je editie</h2>
+                    <p className="text-sm font-bold uppercase tracking-widest text-tel-blue">Bestellen</p>
+                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-bold text-tel-night md:text-4xl">
+                        Kies je editie
+                    </h2>
 
                     <div className="mt-10 grid gap-6 md:grid-cols-3">
                         <div className="flex flex-col gap-4 rounded-2xl bg-white p-8 shadow-sm">
-                            <p className="text-sm font-semibold uppercase tracking-widest text-ink-56">Hardcover</p>
-                            <p className="font-heading text-5xl font-bold">{boek.prices.hardcover}</p>
-                            <p className="text-sm text-ink-56">{boek.prices.shipping}</p>
+                            <p className="text-sm font-bold uppercase tracking-widest text-tel-grey-700">Hardcover</p>
+                            <p className="font-heading text-5xl font-bold text-tel-blue">{boek.prices.hardcover}</p>
+                            <p className="text-sm text-tel-grey-700">{boek.prices.shipping}</p>
                         </div>
                         <div className="flex flex-col gap-4 rounded-2xl bg-white p-8 shadow-sm">
-                            <p className="text-sm font-semibold uppercase tracking-widest text-ink-56">Softcover</p>
-                            <p className="font-heading text-5xl font-bold">{boek.prices.softcover}</p>
-                            <p className="text-sm text-ink-56">{boek.prices.shipping}</p>
+                            <p className="text-sm font-bold uppercase tracking-widest text-tel-grey-700">Softcover</p>
+                            <p className="font-heading text-5xl font-bold text-tel-blue">{boek.prices.softcover}</p>
+                            <p className="text-sm text-tel-grey-700">{boek.prices.shipping}</p>
                         </div>
-                        <div className="flex flex-col gap-4 rounded-2xl bg-forest p-8 text-white shadow-sm">
-                            <p className="text-sm font-semibold uppercase tracking-widest text-sun">{boek.scholenactie.label}</p>
+                        <div className="flex flex-col gap-4 rounded-2xl bg-tel-red p-8 text-white shadow-sm">
+                            <p className="text-sm font-bold uppercase tracking-widest">{boek.scholenactie.label}</p>
                             <p className="font-heading text-5xl font-bold">{boek.scholenactie.price}</p>
-                            <p className="text-sm text-white/70">Voor scholen.</p>
+                            <p className="text-sm text-white/90">Voor scholen.</p>
                         </div>
                     </div>
 
                     <div className="mt-10 flex flex-wrap items-center gap-3">
                         {boek.contact.email && (
-                            <a href={mail(boek.contact.mailSubject)} className="rounded-full bg-green px-6 py-3 font-semibold text-navy transition-colors hover:bg-green-700 hover:text-white">
-                                Bestel per e-mail
+                            <a href={mail(boek.contact.mailSubject)} className={btnPrimary}>
+                                Stuur email
                             </a>
                         )}
-                        <a
-                            href={boek.orderChannels.bol}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-full border border-navy/20 px-6 py-3 font-medium transition-colors hover:border-navy"
-                        >
+                        <a href={boek.orderChannels.bol} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
                             Bol.com
                         </a>
-                        <span className="rounded-full border border-navy/20 px-6 py-3 font-medium text-ink-56">Bij uw boekhandel</span>
+                        <span className="rounded-full bg-white px-6 py-3 font-semibold text-tel-night">Bij uw boekhandel</span>
                     </div>
                 </div>
             </section>
@@ -149,26 +180,37 @@ export default function HomePage() {
             <section id="contact" className="container mx-auto px-6 py-20">
                 <div className="grid gap-10 md:grid-cols-2 md:items-center">
                     <div className="flex flex-col gap-4">
-                        <p className="text-sm font-semibold uppercase tracking-widest text-green-700">Contact</p>
-                        <h2 className="font-heading text-3xl font-bold md:text-4xl">Heeft u vragen? Neem contact op.</h2>
+                        <p className="text-sm font-bold uppercase tracking-widest text-tel-blue">Contact</p>
+                        <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-bold text-tel-night md:text-4xl">
+                            Heeft u vragen? Neem contact op.
+                        </h2>
                         {(boek.contact.email || boek.contact.phone) && (
-                            <div className="flex flex-wrap gap-3 pt-2">
+                            <div className="flex flex-wrap items-center gap-3 pt-2">
                                 {boek.contact.email && (
-                                    <a href={mail(boek.contact.mailSubject)} className="rounded-full bg-navy px-6 py-3 font-semibold text-white transition-colors hover:bg-forest">
-                                        Stuur een e-mail
+                                    <a href={mail(boek.contact.mailSubject)} className={btnPrimary}>
+                                        Stuur een email
                                     </a>
                                 )}
                                 {boek.contact.phone && (
-                                    <a href={boek.contact.phoneHref} className="rounded-full border border-navy/20 px-6 py-3 font-medium transition-colors hover:border-navy">
+                                    <a href={boek.contact.phoneHref} className="font-semibold text-tel-blue hover:underline">
                                         {boek.contact.phone}
                                     </a>
                                 )}
                             </div>
                         )}
                     </div>
-                    <a href={boek.travel.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-2 rounded-2xl bg-grey-50 p-8 transition-colors hover:bg-grey-100">
-                        <p className="text-sm text-ink-56">Kijk ook eens op</p>
-                        <p className="font-heading text-2xl font-bold">{boek.travel.name} →</p>
+
+                    <a
+                        href={boek.travel.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative flex min-h-64 flex-col justify-end gap-4 overflow-hidden rounded-2xl p-8 text-white"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/tel-israel/travel.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-tel-night/90 via-tel-night/40 to-transparent" aria-hidden />
+                        <p className="relative font-heading text-2xl font-bold">Kijk ook eens op: {boek.travel.name}</p>
+                        <span className="relative w-fit rounded-full bg-tel-orange px-5 py-2.5 font-semibold">Bezoek de website →</span>
                     </a>
                 </div>
             </section>

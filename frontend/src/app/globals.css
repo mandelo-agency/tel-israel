@@ -27,6 +27,16 @@
     --color-forest-800: #1a3022;    /* forest hover */
     --color-forest-500: #345741;    /* forest tints */
     --color-sun: #ffca12;           /* rating stars */
+    /* Tel Israël (telisrael.nl palette) */
+    --color-tel-blue: #0397ff;      /* accenten, koppen, links */
+    --color-tel-blue-700: #0082f3;  /* hover */
+    --color-tel-deep: #254172;      /* hero-vlak */
+    --color-tel-night: #152541;     /* donkere vlakken, tekst op wit */
+    --color-tel-orange: #ff7c03;    /* knoppen */
+    --color-tel-orange-700: #e56c00;
+    --color-tel-red: #e43d3d;       /* scholenactie */
+    --color-tel-grey: #e4e4e4;      /* achtergrond sectie */
+    --color-tel-grey-700: #5d6c7b;  /* bijschriften */
     /* Neutrals */
     --color-white: #ffffff;
     --color-grey-50: #f4f6f8;       /* surfaces, cards, hover fills */

@@ -12,10 +12,10 @@ export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
                 {reviews.map((review) => (
                     <figure
                         key={review.by}
-                        className="flex min-w-0 shrink-0 grow-0 basis-[85%] flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-forest-800 p-7 md:basis-[40%]"
+                        className="flex min-w-0 shrink-0 grow-0 basis-[85%] flex-col justify-between gap-6 rounded-2xl bg-white p-7 text-tel-night shadow-xl md:basis-[40%]"
                     >
-                        <blockquote className="leading-relaxed text-white/90">“{review.quote}”</blockquote>
-                        <figcaption className="text-sm font-semibold text-sun">— {review.by}</figcaption>
+                        <blockquote className="leading-relaxed">“{review.quote}”</blockquote>
+                        <figcaption className="text-sm font-bold text-tel-blue">— {review.by}</figcaption>
                     </figure>
                 ))}
             </SliderViewport>
