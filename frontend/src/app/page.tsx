@@ -19,14 +19,15 @@ const mail = (subject: string) => `mailto:${boek.contact.email}?subject=${encode
 const btnDark = "inline-flex items-center gap-2 rounded-full bg-tel-night px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-tel-deep";
 const btnOrange = "inline-flex items-center gap-2 rounded-full bg-tel-orange px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-tel-orange-700";
 const btnGhost = "inline-flex items-center gap-2 rounded-full border border-tel-night/20 px-6 py-3 text-sm font-semibold text-tel-night transition-colors hover:border-tel-night";
+const btnLight = "inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-tel-blue-700 transition-colors hover:bg-tel-grey";
 
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-tel-blue";
 
 export default function HomePage() {
     return (
         <main data-bg="#ffffff" className="bg-white text-tel-night">
-            {/* Hero — lichtgrijs, grote typografie, product in beeld (Nivona) */}
-            <section className="relative overflow-hidden bg-tel-grey">
+            {/* Hero — blauwe header met witte tekst, grote typografie, product in beeld */}
+            <section className="relative overflow-hidden bg-tel-blue-700 text-white">
                 <div className="container mx-auto grid min-h-[88svh] items-center gap-10 px-6 py-20 md:grid-cols-12 md:py-24">
                     <div className="flex flex-col gap-6 md:col-span-5">
                         <h1
@@ -36,17 +37,17 @@ export default function HomePage() {
                             data-duration="0.8"
                             data-stagger="0.045"
                             data-ease="back.out(2)"
-                            className="font-heading text-6xl font-semibold leading-[0.95] tracking-tight md:text-8xl"
+                            className="font-heading text-6xl font-semibold leading-[0.95] tracking-tight text-white md:text-8xl"
                         >
                             {boek.title}
                         </h1>
-                        <p className="max-w-sm text-lg leading-relaxed text-tel-grey-700">{boek.subtitle}. Een stripboek voor jongeren, door Danker Jan Oreel en André Diepenbroek.</p>
+                        <p className="max-w-sm text-lg leading-relaxed text-white/85">{boek.subtitle}. Een stripboek voor jongeren, door Danker Jan Oreel en André Diepenbroek.</p>
                         <div className="flex flex-wrap items-center gap-4 pt-2">
-                            <a href="#bestellen" data-magnetic data-magnetic-strength="0.3" className={btnDark}>
+                            <a href="#bestellen" data-magnetic data-magnetic-strength="0.3" className={btnLight}>
                                 Bestel het boek
                             </a>
-                            <span className="text-sm text-tel-grey-700">
-                                vanaf <span className="font-semibold text-tel-night">{boek.prices.softcover}</span>
+                            <span className="text-sm text-white/85">
+                                vanaf <span className="font-semibold text-white">{boek.prices.softcover}</span>
                             </span>
                         </div>
                     </div>
@@ -60,22 +61,23 @@ export default function HomePage() {
                         />
                     </div>
                 </div>
-
-                {/* Onderbalk met snelle links (Nivona: Features · Reviews · Specs) */}
-                <nav className="border-t border-tel-night/10 bg-white/60 backdrop-blur">
-                    <div className="container mx-auto flex flex-wrap gap-x-8 gap-y-2 px-6 py-4 text-sm text-tel-grey-700">
-                        <a href="#over-het-boek" className="hover:text-tel-night">Over het boek</a>
-                        <a href="#recensies" className="hover:text-tel-night">Recensies</a>
-                        <a href="#voorbeelden" className="hover:text-tel-night">Voorbeelden</a>
-                        <a href="#specificaties" className="hover:text-tel-night">Specificaties</a>
-                        <a href="#bestellen" className="hover:text-tel-night">Bestellen</a>
-                        <a href="#contact" className="hover:text-tel-night">Contact</a>
-                    </div>
-                </nav>
             </section>
 
+            {/* Sticky onderbalk met snelle links (Nivona: Features · Reviews · Specs) — blijft onder de site-header plakken */}
+            <nav className="sticky top-20 z-40 border-y border-white/15 bg-tel-blue-700/95 text-white/80 backdrop-blur xl:top-24">
+                <div className="container mx-auto flex flex-wrap gap-x-8 gap-y-2 px-6 py-4 text-sm">
+                    <a href="#over-het-boek" className="hover:text-white">Over het boek</a>
+                    <a href="#videos" className="hover:text-white">Video&apos;s</a>
+                    <a href="#recensies" className="hover:text-white">Recensies</a>
+                    <a href="#voorbeelden" className="hover:text-white">Voorbeelden</a>
+                    <a href="#specificaties" className="hover:text-white">Specificaties</a>
+                    <a href="#bestellen" className="hover:text-white">Bestellen</a>
+                    <a href="#contact" className="hover:text-white">Contact</a>
+                </div>
+            </nav>
+
             {/* Over het boek — lead-tekst + voordelen-grid (Nivona: Benefits you'll love) */}
-            <section id="over-het-boek" className="container mx-auto grid gap-12 px-6 py-24 md:grid-cols-12">
+            <section id="over-het-boek" className="scroll-mt-40 container mx-auto grid gap-12 px-6 py-24 md:grid-cols-12">
                 <div className="md:col-span-4">
                     <p className={eyebrow}>Over het boek</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">
@@ -97,7 +99,7 @@ export default function HomePage() {
             </section>
 
             {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
-            <section id="videos" className="bg-tel-grey py-24">
+            <section id="videos" className="scroll-mt-40 bg-tel-grey py-24">
                 <div className="container mx-auto px-6">
                     <p className={eyebrow}>Video&apos;s</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
@@ -107,34 +109,41 @@ export default function HomePage() {
                 <div className="mt-12">
                     <VideoSlider
                         slides={[
-                            { kind: "vimeo", vimeoId: boek.video.vimeoId, title: "Deel 1", caption: boek.video.caption },
+                            {
+                                kind: "vimeo",
+                                vimeoId: boek.video.vimeoId,
+                                eyebrow: "Deel 1",
+                                headline: "Van idee tot stripboek",
+                                caption: "Het begin van het verhaal, in de video.",
+                            },
                             ...boek.parts.map((part, i) => ({
                                 kind: "link" as const,
                                 href: part.href,
                                 image: part.image,
-                                title: `Deel ${i + 2}`,
-                                caption: "Bekijk op Facebook",
+                                eyebrow: `Deel ${i + 2}`,
+                                headline: `Het verhaal, deel ${i + 2}`,
+                                caption: "Bekijk deze video op Facebook.",
                             })),
                         ]}
                     />
                 </div>
             </section>
 
-            {/* Recensies — slider (Nivona: slider met pijlen) */}
-            <section id="recensies" className="container mx-auto px-6 py-24">
-                <div className="flex flex-col gap-3">
-                    <p className={eyebrow}>Recensies</p>
+            {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
+            <section id="recensies" className="scroll-mt-40 overflow-hidden bg-tel-deep py-24 text-white">
+                <div className="container mx-auto flex flex-col gap-3 px-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Recensies</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
                         Wat anderen ervan vinden
                     </h2>
                 </div>
-                <div className="-mx-6 mt-12 bg-tel-deep py-16">
+                <div className="mt-12">
                     <ReviewSlider reviews={boek.reviews} />
                 </div>
             </section>
 
             {/* Voorbeelden — pagina's in een grid (Avenor: kaarten met foto's) */}
-            <section id="voorbeelden" className="bg-white py-24">
+            <section id="voorbeelden" className="scroll-mt-40 bg-white py-24">
                 <div className="container mx-auto px-6">
                     <p className={eyebrow}>Voorbeelden</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
@@ -152,7 +161,7 @@ export default function HomePage() {
             </section>
 
             {/* Specificaties — tabel (Nivona: Technical Specifications) */}
-            <section id="specificaties" className="bg-tel-night py-24 text-white">
+            <section id="specificaties" className="scroll-mt-40 bg-tel-night py-24 text-white">
                 <div className="container mx-auto grid gap-12 px-6 md:grid-cols-12">
                     <div className="md:col-span-4">
                         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Alles op een rij</p>
@@ -172,7 +181,7 @@ export default function HomePage() {
             </section>
 
             {/* Bestellen — productkaarten (Nivona: product met prijs en knop) */}
-            <section id="bestellen" className="bg-tel-grey py-24">
+            <section id="bestellen" className="scroll-mt-40 bg-tel-grey py-24">
                 <div className="container mx-auto px-6">
                     <p className={eyebrow}>Bestellen</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
@@ -212,7 +221,7 @@ export default function HomePage() {
             </section>
 
             {/* Contact — minimaal, met reis-blok (Nivona: rustige footer-zone) */}
-            <section id="contact" className="container mx-auto grid gap-10 px-6 py-24 md:grid-cols-2 md:items-center">
+            <section id="contact" className="scroll-mt-40 container mx-auto grid gap-10 px-6 py-24 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-4">
                     <p className={eyebrow}>Contact</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
