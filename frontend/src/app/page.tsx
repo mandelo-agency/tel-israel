@@ -125,7 +125,7 @@ export default function HomePage() {
                 </div>
                 <figure data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="-mb-[1vw] col-span-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/tel-israel/personages.webp" alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-4xl" />
+                    <img src="/tel-israel/personages.webp" alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-4xl" style={{ filter: "drop-shadow(11px 16px 10px var(--color-tel-grey))" }} />
                 </figure>
             </div>
             </section>
