@@ -103,7 +103,7 @@ export default function HomePage() {
             </nav>
 
             {/* Over het boek — lead-tekst + voordelen-grid (Nivona: Benefits you'll love) */}
-            <section id="over-het-boek" className="scroll-mt-24 relative z-10 bg-white py-24">
+            <section id="over-het-boek" className="scroll-mt-24 relative z-20 bg-white pt-24 pb-0">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
                 <div className="md:col-span-4">
                     <p data-scroll-animate data-toggle-actions="play none none none" data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Over het boek</p>
@@ -123,7 +123,7 @@ export default function HomePage() {
                         ))}
                     </div>
                 </div>
-                <figure data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="col-span-full">
+                <figure data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="-mb-[1vw] col-span-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/tel-israel/personages.webp" alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-4xl" />
                 </figure>
