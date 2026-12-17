@@ -23,12 +23,20 @@ const btnLight = "inline-flex items-center gap-2 rounded-full bg-white px-6 py-3
 
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-tel-blue";
 
+// Hero: donkerblauw links (tekst), via blauw naar licht blauw en wit rechts (zoals de referentie).
+const heroGradient = "linear-gradient(115deg, #152541 0%, #254172 30%, #0397ff 66%, #eef8ff 100%)";
+
+// Korrel als SVG-ruis, ingebed als data-URI.
+const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")";
+
 export default function HomePage() {
     return (
         <main data-bg="#ffffff" className="bg-white text-tel-night">
             {/* Hero — blauwe header met witte tekst, grote typografie, product in beeld */}
-            <section className="relative overflow-hidden bg-tel-blue-700 text-white">
-                <div className="container mx-auto grid min-h-[88svh] items-center gap-10 px-6 py-20 md:grid-cols-12 md:py-24">
+            <section className="relative overflow-hidden text-white" style={{ background: heroGradient }}>
+                {/* Korrel over het verloop, zoals de referentie */}
+                <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
+                <div className="container relative mx-auto grid min-h-[88svh] items-center gap-10 px-6 py-20 md:grid-cols-12 md:py-24">
                     <div className="flex flex-col gap-6 md:col-span-5">
                         <h1
                             data-on-enter
