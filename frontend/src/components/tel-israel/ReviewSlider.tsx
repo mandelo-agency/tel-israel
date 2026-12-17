@@ -9,7 +9,8 @@ type Review = { quote: string; by: string };
 export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
     return (
         <SliderProvider options={{ align: "start", containScroll: "trimSnaps" }}>
-            <SliderViewport trackClassName="gap-6 px-[clamp(24px,4vw,160px)]">
+          <div className="tel-wrap">
+            <SliderViewport trackClassName="gap-6">
                 {reviews.map((review) => (
                     <figure
                         key={review.by}
@@ -24,13 +25,14 @@ export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
                     </figure>
                 ))}
             </SliderViewport>
-            <div className="tel-wrap mt-10 flex items-center justify-between gap-6">
+            <div className="mt-10 flex items-center justify-between gap-6">
                 <div className="flex items-center gap-3">
                     <SliderPrev className="rounded-full border border-white/30 p-3 text-white hover:border-white" />
                     <SliderNext className="rounded-full border border-white/30 p-3 text-white hover:border-white" />
                 </div>
                 <SliderCounter className="font-mono text-sm text-white/70" />
             </div>
+          </div>
         </SliderProvider>
     );
 }

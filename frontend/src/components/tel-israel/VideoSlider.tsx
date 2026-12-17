@@ -22,7 +22,8 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
 
     return (
         <SliderProvider options={{ align: "start", containScroll: "trimSnaps" }}>
-            <SliderViewport trackClassName="gap-6 px-[clamp(24px,4vw,160px)]">
+          <div className="tel-wrap">
+            <SliderViewport trackClassName="gap-6">
                 {slides.map((slide, i) => (
                     <article
                         key={slide.eyebrow}
@@ -74,13 +75,14 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
                 ))}
             </SliderViewport>
 
-            <div className="tel-wrap mt-8 flex items-center justify-between gap-6">
+            <div className="mt-8 flex items-center justify-between gap-6">
                 <SliderCounter className="font-mono text-sm text-tel-grey-700" />
                 <div className="flex items-center gap-3">
                     <SliderPrev className="rounded-full border border-tel-night/20 p-3 text-tel-night hover:border-tel-night" />
                     <SliderNext className="rounded-full border border-tel-night/20 p-3 text-tel-night hover:border-tel-night" />
                 </div>
             </div>
+          </div>
         </SliderProvider>
     );
 }
