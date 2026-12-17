@@ -11,6 +11,24 @@ export const boek = {
     body:
         "In Israël ontmoeten ze de archeoloog David Horowitz. Hij is hun gids op een bijzondere reis; een tocht door het land en door de tijd. De vier jongeren maken kennis met koningen als David en Hizkia. Ze ontmoeten politieke leiders als Theodor Herzl en David Ben-Goerion, maar vooral ook gewone mensen. De belevenissen tijdens de reis worden verteld aan de hand van prachtige striptekeningen die Danker Jan Oreel maakte. André Diepenbroek schreef een boeiend scenario. Fraai ontworpen tijdlijnen geven een goed historisch overzicht.",
 
+    benefits: [
+        { title: "Vier jongeren, één reis", text: "Julia, Noa, Aron en Frank winnen een midweek naar Israël als prijs voor hun schoolproject." },
+        { title: "Een gids met verhaal", text: "Archeoloog David Horowitz neemt hen mee door het land en door de tijd." },
+        { title: "Striptekeningen die blijven hangen", text: "Danker Jan Oreel tekende de belevenissen; André Diepenbroek schreef het scenario." },
+        { title: "Historische tijdlijnen", text: "Van koningen als David en Hizkia tot Herzl en Ben-Goerion, met een helder historisch overzicht." },
+    ],
+
+    specs: [
+        { label: "Scenario", value: "André Diepenbroek" },
+        { label: "Tekeningen", value: "Danker Jan Oreel" },
+        { label: "Gids in het verhaal", value: "Archeoloog David Horowitz" },
+        { label: "Doelgroep", value: "Middelbare scholieren" },
+        { label: "Hardcover", value: "€ 14,95" },
+        { label: "Softcover", value: "€ 9,95" },
+        { label: "Verzendkosten", value: "€ 2,45" },
+        { label: "Scholenactie", value: "€ 5,65" },
+    ],
+
     video: {
         vimeoId: "312742072",
         caption: "Van idee tot stripboek — deel 1",
