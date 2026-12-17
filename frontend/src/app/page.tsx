@@ -126,14 +126,16 @@ export default function HomePage() {
                         <div className="flex flex-col gap-4 rounded-2xl bg-forest p-8 text-white shadow-sm">
                             <p className="text-sm font-semibold uppercase tracking-widest text-sun">{boek.scholenactie.label}</p>
                             <p className="font-heading text-5xl font-bold">{boek.scholenactie.price}</p>
-                            <p className="text-sm text-white/70">Voor scholen. Stuur ons een e-mail om te bestellen.</p>
+                            <p className="text-sm text-white/70">Voor scholen.</p>
                         </div>
                     </div>
 
                     <div className="mt-10 flex flex-wrap items-center gap-3">
-                        <a href={mail(boek.contact.mailSubject)} className="rounded-full bg-green px-6 py-3 font-semibold text-navy transition-colors hover:bg-green-700 hover:text-white">
-                            Bestel per e-mail
-                        </a>
+                        {boek.contact.email && (
+                            <a href={mail(boek.contact.mailSubject)} className="rounded-full bg-green px-6 py-3 font-semibold text-navy transition-colors hover:bg-green-700 hover:text-white">
+                                Bestel per e-mail
+                            </a>
+                        )}
                         <a
                             href={boek.orderChannels.bol}
                             target="_blank"
@@ -153,14 +155,20 @@ export default function HomePage() {
                     <div className="flex flex-col gap-4">
                         <p className="text-sm font-semibold uppercase tracking-widest text-green-700">Contact</p>
                         <h2 className="font-heading text-3xl font-bold md:text-4xl">Heeft u vragen? Neem contact op.</h2>
-                        <div className="flex flex-wrap gap-3 pt-2">
-                            <a href={mail(boek.contact.mailSubject)} className="rounded-full bg-navy px-6 py-3 font-semibold text-white transition-colors hover:bg-forest">
-                                Stuur een e-mail
-                            </a>
-                            <a href={boek.contact.phoneHref} className="rounded-full border border-navy/20 px-6 py-3 font-medium transition-colors hover:border-navy">
-                                {boek.contact.phone}
-                            </a>
-                        </div>
+                        {(boek.contact.email || boek.contact.phone) && (
+                            <div className="flex flex-wrap gap-3 pt-2">
+                                {boek.contact.email && (
+                                    <a href={mail(boek.contact.mailSubject)} className="rounded-full bg-navy px-6 py-3 font-semibold text-white transition-colors hover:bg-forest">
+                                        Stuur een e-mail
+                                    </a>
+                                )}
+                                {boek.contact.phone && (
+                                    <a href={boek.contact.phoneHref} className="rounded-full border border-navy/20 px-6 py-3 font-medium transition-colors hover:border-navy">
+                                        {boek.contact.phone}
+                                    </a>
+                                )}
+                            </div>
+                        )}
                     </div>
                     <a href={boek.travel.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-2 rounded-2xl bg-grey-50 p-8 transition-colors hover:bg-grey-100">
                         <p className="text-sm text-ink-56">Kijk ook eens op</p>

@@ -46,10 +46,11 @@ export const boek = {
         bol: "https://www.bol.com/nl/p/tel-israel-brochure/9200000095619593/",
     },
 
+    // Leave email/phone empty to hide those buttons on the page.
     contact: {
-        email: "<leeg>",
-        phone: "<leeg>",
-        phoneHref: "tel:<leeg>",
+        email: "",
+        phone: "",
+        phoneHref: "",
         mailSubject: "Tel Israel Stripboek",
     },
     travel: {
