@@ -72,8 +72,8 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: var(--font-jakarta), system-ui, sans-serif;
-    --font-heading: var(--font-jakarta), system-ui, sans-serif;
+    --font-sans: var(--font-ubuntu), Helvetica, sans-serif;
+    --font-heading: var(--font-acme), Helvetica, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -207,4 +207,10 @@ body {
     [data-motion-only] {
         display: none !important;
     }
+}
+
+/* Acme has one weight (400). Keep headings at 400 so the browser does not fake bold. */
+.font-heading,
+h1, h2, h3, h4 {
+    font-weight: 400 !important;
 }

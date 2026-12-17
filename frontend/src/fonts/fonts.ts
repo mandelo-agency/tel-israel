@@ -1,10 +1,23 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
-// Plus Jakarta Sans — the only typeface in the Samen Duurzaam design.
-// Headings 600/700, body 500, labels/buttons 600, tags 700. Self-hosted via next/font.
-export const jakarta = Plus_Jakarta_Sans({
-    subsets: ["latin", "latin-ext"],
-    weight: ["500", "600", "700", "800"],
-    variable: "--font-jakarta",
+// Tel Israël typografie (telisrael.nl): Acme voor koppen, Ubuntu voor lopende tekst.
+// Bestanden staan in src/fonts/acme en src/fonts/ubuntu, self-hosted via next/font.
+
+export const acme = localFont({
+    src: [{ path: "./acme/Acme-Regular.ttf", weight: "400", style: "normal" }],
+    variable: "--font-acme",
+    display: "swap",
+});
+
+export const ubuntu = localFont({
+    src: [
+        { path: "./ubuntu/Ubuntu-Light.ttf", weight: "300", style: "normal" },
+        { path: "./ubuntu/Ubuntu-Regular.ttf", weight: "400", style: "normal" },
+        { path: "./ubuntu/Ubuntu-Medium.ttf", weight: "500", style: "normal" },
+        { path: "./ubuntu/Ubuntu-Bold.ttf", weight: "700", style: "normal" },
+        { path: "./ubuntu/Ubuntu-Italic.ttf", weight: "400", style: "italic" },
+        { path: "./ubuntu/Ubuntu-BoldItalic.ttf", weight: "700", style: "italic" },
+    ],
+    variable: "--font-ubuntu",
     display: "swap",
 });

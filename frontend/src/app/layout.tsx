@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { jakarta } from "@/fonts/fonts";
+import { acme, ubuntu } from "@/fonts/fonts";
 import { OrganismFooter } from "@/components/organisms/Footer/OrganismFooter";
 import { OrganismNavigation } from "@/components/organisms/Navigation/OrganismNavigation";
 import { Preloader } from "@/components/Preloader";
@@ -34,7 +34,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="nl" className={`${jakarta.variable} h-full antialiased`}>
+        <html lang="nl" className={`${ubuntu.variable} ${acme.variable} h-full antialiased`}>
             <head>
                 <noscript>
                     {/* No-JS fallback: data-scroll-animate elements that ship with
