@@ -23,6 +23,16 @@ const btnGhost = "inline-flex items-center gap-2 rounded-full border border-tel-
 
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-tel-blue";
 
+const navLinks = [
+    { label: "Over het boek", href: "#over-het-boek" },
+    { label: "Video's", href: "#videos" },
+    { label: "Recensies", href: "#recensies" },
+    { label: "Voorbeelden", href: "#voorbeelden" },
+    { label: "Specificaties", href: "#specificaties" },
+    { label: "Bestellen", href: "#bestellen" },
+    { label: "Contact", href: "#contact" },
+];
+
 // Hero: donkerblauw links (tekst), via blauw naar licht blauw en wit rechts (zoals de referentie).
 const heroGradient = "linear-gradient(115deg, #152541 0%, #254172 30%, #0397ff 66%, #eef8ff 100%)";
 
@@ -71,16 +81,23 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* Vaste navigatie bovenaan, boven de site-header (Nivona: Features · Reviews · Specs) */}
-            <nav className="fixed inset-x-0 top-0 z-[60] h-16 border-b border-white/15 bg-tel-blue-700/95 text-white/80 backdrop-blur">
-                <div className="tel-wrap flex h-full items-center gap-x-8 overflow-x-auto whitespace-nowrap text-sm">
-                    <a href="#over-het-boek" className="hover:text-white">Over het boek</a>
-                    <a href="#videos" className="hover:text-white">Video&apos;s</a>
-                    <a href="#recensies" className="hover:text-white">Recensies</a>
-                    <a href="#voorbeelden" className="hover:text-white">Voorbeelden</a>
-                    <a href="#specificaties" className="hover:text-white">Specificaties</a>
-                    <a href="#bestellen" className="hover:text-white">Bestellen</a>
-                    <a href="#contact" className="hover:text-white">Contact</a>
+            {/* Vaste navigatie bovenaan, boven de site-header */}
+            <nav className="fixed inset-x-0 top-0 z-[60] h-16 border-b border-white/10 bg-tel-night/85 text-white backdrop-blur-md">
+                <div className="tel-wrap flex h-full items-center justify-between gap-6">
+                    <a href="#" className="font-heading text-2xl leading-none tracking-tight">
+                        Tel Israël
+                    </a>
+                    <div className="hidden items-center gap-7 text-sm md:flex">
+                        {navLinks.map((link) => (
+                            <a key={link.href} href={link.href} className="group relative py-2 text-white/75 transition-colors hover:text-white">
+                                {link.label}
+                                <span aria-hidden className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-tel-orange transition-transform duration-300 group-hover:scale-x-100" />
+                            </a>
+                        ))}
+                    </div>
+                    <a href="#bestellen" className="rounded-full bg-tel-orange px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-tel-orange-700">
+                        Bestel
+                    </a>
                 </div>
             </nav>
 
@@ -120,6 +137,7 @@ export default function HomePage() {
                             {
                                 kind: "vimeo",
                                 vimeoId: boek.video.vimeoId,
+                                poster: "/tel-israel/Tekening_bg3.jpg",
                                 eyebrow: "Deel 1",
                                 headline: "Van idee tot stripboek",
                                 caption: "Het begin van het verhaal, in de video.",
@@ -127,7 +145,7 @@ export default function HomePage() {
                             ...boek.parts.map((part, i) => ({
                                 kind: "link" as const,
                                 href: part.href,
-                                image: part.image,
+                                poster: part.image,
                                 eyebrow: `Deel ${i + 2}`,
                                 headline: `Het verhaal, deel ${i + 2}`,
                                 caption: "Bekijk deze video op Facebook.",
