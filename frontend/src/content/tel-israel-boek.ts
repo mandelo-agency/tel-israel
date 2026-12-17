@@ -4,7 +4,6 @@
 export const boek = {
     title: "Tel Israël",
     subtitle: "Het verhaal van de Joodse staat",
-    scholenactie: { label: "Scholenactie", price: "€ 5,65" },
 
     intro:
         "Een midweek naar Israël. Dat wil elke jongere wel. Julia, Noa, Aron en Frank hebben deze buitenkans gekregen als prijs voor hun schoolproject.",
@@ -26,7 +25,6 @@ export const boek = {
         { label: "Hardcover", value: "€ 14,95" },
         { label: "Softcover", value: "€ 9,95" },
         { label: "Verzendkosten", value: "€ 2,45" },
-        { label: "Scholenactie", value: "€ 5,65" },
     ],
 
     video: {

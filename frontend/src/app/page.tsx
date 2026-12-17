@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { boek } from "@/content/tel-israel-boek";
 import { ReviewSlider } from "@/components/tel-israel/ReviewSlider";
+import { VideoSlider } from "@/components/tel-israel/VideoSlider";
 
 export const metadata: Metadata = {
     title: "Tel Israël — Het verhaal van de Joodse staat",
@@ -28,14 +29,13 @@ export default function HomePage() {
             <section className="relative overflow-hidden bg-tel-grey">
                 <div className="container mx-auto grid min-h-[88svh] items-center gap-10 px-6 py-20 md:grid-cols-12 md:py-24">
                     <div className="flex flex-col gap-6 md:col-span-5">
-                        <span className="w-fit rounded-sm border border-tel-night/30 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-widest">
-                            Scholenactie
-                        </span>
                         <h1
                             data-on-enter
-                            data-split="lines"
+                            data-split="chars"
                             data-split-mask="true"
-                            data-duration="0.9"
+                            data-duration="0.8"
+                            data-stagger="0.045"
+                            data-ease="back.out(2)"
                             className="font-heading text-6xl font-semibold leading-[0.95] tracking-tight md:text-8xl"
                         >
                             {boek.title}
@@ -83,7 +83,7 @@ export default function HomePage() {
                     </h2>
                 </div>
                 <div className="flex flex-col gap-10 md:col-span-8">
-                    <p className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
+                    <p data-scroll-animate data-split="words" data-split-mask="true" data-duration="0.7" data-stagger="0.035" data-ease="back.out(1.6)" className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
                     <p className="leading-relaxed text-tel-grey-700">{boek.body}</p>
                     <div className="grid gap-px overflow-hidden rounded-2xl bg-tel-night/10 sm:grid-cols-2">
                         {boek.benefits.map((item) => (
@@ -96,30 +96,27 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* Video + delen — media-blok (Avenor: foto's met kaders) */}
-            <section className="bg-tel-grey py-24">
-                <div className="container mx-auto grid gap-8 px-6 md:grid-cols-12">
-                    <div className="overflow-hidden rounded-2xl bg-tel-night shadow-xl md:col-span-8">
-                        <div className="relative aspect-video w-full">
-                            <iframe
-                                className="absolute inset-0 h-full w-full"
-                                src={`https://player.vimeo.com/video/${boek.video.vimeoId}`}
-                                title={boek.video.caption}
-                                allow="autoplay; fullscreen; picture-in-picture"
-                                allowFullScreen
-                            />
-                        </div>
-                        <p className="px-5 py-3 text-sm text-white/80">{boek.video.caption}</p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-6 md:col-span-4 md:grid-cols-1">
-                        {boek.parts.map((part) => (
-                            <a key={part.href} href={part.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-3">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={part.image} alt={part.label} className="aspect-video w-full rounded-xl object-cover transition-transform group-hover:-translate-y-1" />
-                                <span className="text-sm font-semibold text-tel-blue group-hover:underline">{part.label} →</span>
-                            </a>
-                        ))}
-                    </div>
+            {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
+            <section id="videos" className="bg-tel-grey py-24">
+                <div className="container mx-auto px-6">
+                    <p className={eyebrow}>Video&apos;s</p>
+                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
+                        Zie het verhaal in beweging
+                    </h2>
+                </div>
+                <div className="mt-12">
+                    <VideoSlider
+                        slides={[
+                            { kind: "vimeo", vimeoId: boek.video.vimeoId, title: "Deel 1", caption: boek.video.caption },
+                            ...boek.parts.map((part, i) => ({
+                                kind: "link" as const,
+                                href: part.href,
+                                image: part.image,
+                                title: `Deel ${i + 2}`,
+                                caption: "Bekijk op Facebook",
+                            })),
+                        ]}
+                    />
                 </div>
             </section>
 
@@ -182,7 +179,7 @@ export default function HomePage() {
                         Kies je editie
                     </h2>
 
-                    <div className="mt-12 grid gap-6 md:grid-cols-3">
+                    <div className="mt-12 grid gap-6 md:grid-cols-2">
                         <div className="flex flex-col gap-6 rounded-2xl bg-white p-8">
                             <div className="flex items-center justify-between">
                                 <p className="font-heading text-xl font-semibold">Hardcover</p>
@@ -202,21 +199,6 @@ export default function HomePage() {
                             <p className="font-heading text-5xl font-semibold text-tel-blue">{boek.prices.softcover}</p>
                             <p className="text-sm text-tel-grey-700">{boek.prices.shipping}</p>
                             <span className="mt-auto text-sm text-tel-grey-700">Ook verkrijgbaar bij uw boekhandel</span>
-                        </div>
-                        <div className="flex flex-col gap-6 rounded-2xl bg-tel-red p-8 text-white">
-                            <div className="flex items-center justify-between">
-                                <p className="font-heading text-xl font-semibold">{boek.scholenactie.label}</p>
-                                <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">Scholen</span>
-                            </div>
-                            <p className="font-heading text-5xl font-semibold">{boek.scholenactie.price}</p>
-                            <p className="text-sm text-white/90">Voor scholen, per boek.</p>
-                            {boek.contact.email ? (
-                                <a href={mail(boek.contact.mailSubject)} className={`${btnOrange} mt-auto w-fit`}>
-                                    Stuur een e-mail
-                                </a>
-                            ) : (
-                                <span className="mt-auto text-sm text-white/90">Neem contact op voor bestelling.</span>
-                            )}
                         </div>
                     </div>
 
