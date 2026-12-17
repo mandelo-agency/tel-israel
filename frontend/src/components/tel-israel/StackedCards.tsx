@@ -158,9 +158,9 @@ export function StackedCards({ items }: { items: readonly StackItem[] }) {
                                 ref={(el) => {
                                     cardRefs.current[idx] = el;
                                 }}
-                                className="absolute inset-0 overflow-hidden border-[0.1875em] border-tel-night bg-white"
+                                className="absolute inset-0 overflow-hidden bg-white"
                                 style={{
-                                    boxShadow: active ? "0 0.5em 0 0 rgba(0,0,0,0.15)" : "0 0.5em 0 0 rgba(0,0,0,0)",
+                                    boxShadow: active ? "0 0.4em 1.2em -0.6em rgba(0,0,0,0.12)" : "0 0.4em 1.2em -0.6em rgba(0,0,0,0)",
                                     transition: "box-shadow 0.25s cubic-bezier(0.625,0.05,0,1)",
                                 }}
                             >
