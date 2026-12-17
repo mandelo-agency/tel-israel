@@ -105,28 +105,28 @@ export default function HomePage() {
             {/* Over het boek — lead-tekst + voordelen-grid (Nivona: Benefits you'll love) */}
             <section id="over-het-boek" className="scroll-mt-24 relative z-10 bg-white py-24">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
-                    <figure data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="col-span-full">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/tel-israel/personages.webp" alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-4xl" />
-                    </figure>
                 <div className="md:col-span-4">
-                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Over het boek</p>
-                    <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">
+                    <p data-scroll-animate data-scrub data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Over het boek</p>
+                    <h2 data-scroll-animate data-scrub data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">
                         Een reis door het land en door de tijd.
                     </h2>
                 </div>
                 <div className="flex flex-col gap-10 md:col-span-8">
-                    <p data-scroll-animate data-split="lines" data-split-mask="true" data-duration="0.9" data-stagger="0.12" data-ease="power3.out" className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
-                    <p data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="leading-relaxed text-tel-grey-700">{boek.body}</p>
+                    <p data-scroll-animate data-scrub data-split="lines" data-split-mask="true" data-duration="0.9" data-stagger="0.12" data-ease="power3.out" className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
+                    <p data-scroll-animate data-scrub data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="leading-relaxed text-tel-grey-700">{boek.body}</p>
                     <div className="grid gap-px overflow-hidden rounded-2xl bg-tel-night/10 sm:grid-cols-2">
                         {boek.benefits.map((item, i) => (
-                            <div key={item.title} data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 120}ms`} className="flex flex-col gap-3 bg-white p-7">
+                            <div key={item.title} data-scroll-animate data-scrub data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 120}ms`} className="flex flex-col gap-3 bg-white p-7">
                                 <h3 className="font-heading text-lg font-semibold">{item.title}</h3>
                                 <p className="text-sm leading-relaxed text-tel-grey-700">{item.text}</p>
                             </div>
                         ))}
                     </div>
                 </div>
+                <figure data-scroll-animate data-scrub data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="col-span-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/tel-israel/personages.webp" alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-4xl" />
+                </figure>
             </div>
             </section>
 
