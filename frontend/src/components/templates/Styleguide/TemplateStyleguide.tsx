@@ -360,8 +360,8 @@ export function TemplateStyleguide() {
                         <div className="rounded-xl bg-navy p-6 text-white">
                             <p className="text-caption mb-3 text-white/56">variant=&quot;subtle&quot; (footer)</p>
                             <ul className="text-body-sm flex flex-col gap-2 text-white/72">
-                                <li><AtomLink href="tel:<leeg>" variant="subtle"><leeg></AtomLink></li>
-                                <li><AtomLink href="mailto:<leeg>" variant="subtle"><leeg></AtomLink></li>
+                                <li><AtomLink href="tel:<leeg>" variant="subtle">&lt;leeg&gt;</AtomLink></li>
+                                <li><AtomLink href="mailto:<leeg>" variant="subtle">&lt;leeg&gt;</AtomLink></li>
                             </ul>
                         </div>
                     </div>
