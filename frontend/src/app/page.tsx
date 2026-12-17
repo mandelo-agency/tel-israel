@@ -27,10 +27,10 @@ export default function HomePage() {
                         <h1 data-on-enter data-split="lines" data-split-mask="true" data-duration="0.9" className="font-heading text-6xl font-bold leading-none tracking-tight md:text-8xl">{boek.title}</h1>
                         <p className="max-w-md text-xl text-white/80">{boek.subtitle}</p>
                         <div className="flex flex-wrap gap-3 pt-2">
-                            <a href="#bestellen" className="rounded-full bg-green px-6 py-3 font-semibold text-navy transition-colors hover:bg-green-700 hover:text-white">
+                            <a href="#bestellen" data-magnetic data-magnetic-strength="0.4" className="rounded-full bg-green px-6 py-3 font-semibold text-navy transition-colors hover:bg-green-700 hover:text-white">
                                 Bestel het boek
                             </a>
-                            <a href="#voorbeelden" className="rounded-full border border-white/30 px-6 py-3 font-medium text-white transition-colors hover:border-white">
+                            <a href="#voorbeelden" data-magnetic data-magnetic-strength="0.4" className="rounded-full border border-white/30 px-6 py-3 font-medium text-white transition-colors hover:border-white">
                                 Bekijk voorbeelden
                             </a>
                         </div>
