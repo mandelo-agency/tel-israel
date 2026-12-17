@@ -59,8 +59,8 @@ export default function HomePage() {
                         >
                             {boek.title}
                         </h1>
-                        <p className="max-w-sm text-lg leading-relaxed text-white/85">{boek.subtitle}. Een stripboek voor jongeren, door Danker Jan Oreel en André Diepenbroek.</p>
-                        <div className="flex flex-wrap items-center gap-4 pt-2">
+                        <p data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="250ms" className="max-w-sm text-lg leading-relaxed text-white/85">{boek.subtitle}. Een stripboek voor jongeren, door Danker Jan Oreel en André Diepenbroek.</p>
+                        <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="450ms" className="flex flex-wrap items-center gap-4 pt-2">
                             <a href="#bestellen" data-magnetic data-magnetic-strength="0.3" className={btnOrange}>
                                 Bestel het boek
                             </a>
@@ -106,17 +106,17 @@ export default function HomePage() {
             <section id="over-het-boek" className="scroll-mt-24 relative z-10 bg-white py-24">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
                 <div className="md:col-span-4">
-                    <p className={eyebrow}>Over het boek</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Over het boek</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">
                         Een reis door het land en door de tijd.
                     </h2>
                 </div>
                 <div className="flex flex-col gap-10 md:col-span-8">
-                    <p data-scroll-animate data-split="words" data-split-mask="true" data-duration="0.7" data-stagger="0.035" data-ease="back.out(1.6)" className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
-                    <p className="leading-relaxed text-tel-grey-700">{boek.body}</p>
+                    <p data-scroll-animate data-split="lines" data-split-mask="true" data-duration="0.9" data-stagger="0.12" data-ease="power3.out" className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
+                    <p data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="leading-relaxed text-tel-grey-700">{boek.body}</p>
                     <div className="grid gap-px overflow-hidden rounded-2xl bg-tel-night/10 sm:grid-cols-2">
-                        {boek.benefits.map((item) => (
-                            <div key={item.title} className="flex flex-col gap-3 bg-white p-7">
+                        {boek.benefits.map((item, i) => (
+                            <div key={item.title} data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 120}ms`} className="flex flex-col gap-3 bg-white p-7">
                                 <h3 className="font-heading text-lg font-semibold">{item.title}</h3>
                                 <p className="text-sm leading-relaxed text-tel-grey-700">{item.text}</p>
                             </div>
@@ -129,7 +129,7 @@ export default function HomePage() {
             {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
             <section id="videos" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap">
-                    <p className={eyebrow}>Video&apos;s</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Video&apos;s</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Zie het verhaal in beweging
                     </h2>
@@ -161,7 +161,7 @@ export default function HomePage() {
             {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
             <section id="recensies" className="relative z-10 scroll-mt-24 bg-tel-deep py-24 text-white">
                 <div className="tel-wrap flex flex-col gap-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Recensies</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Recensies</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
                         Wat anderen ervan vinden
                     </h2>
@@ -174,11 +174,11 @@ export default function HomePage() {
             {/* Voorbeelden — pagina's in een grid (Avenor: kaarten met foto's) */}
             <section id="voorbeelden" className="relative z-10 scroll-mt-24 bg-white py-24">
                 <div className="tel-wrap text-center">
-                    <p className={eyebrow}>Voorbeelden</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Voorbeelden</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Een kijkje in het boek
                     </h2>
-                    <div className="mt-12 flex justify-center">
+                    <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="mt-12 flex justify-center">
                         <StackedCards
                             items={boek.examples.map((ex, i) => ({
                                 id: `pagina-${i + 1}`,
@@ -194,14 +194,14 @@ export default function HomePage() {
             <section id="specificaties" className="relative z-10 scroll-mt-24 bg-tel-night py-24 text-white">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
                     <div className="md:col-span-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Alles op een rij</p>
+                        <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Alles op een rij</p>
                         <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold md:text-4xl">
                             Wat je moet weten
                         </h2>
                     </div>
                     <dl className="divide-y divide-white/15 md:col-span-8">
-                        {boek.specs.map((spec) => (
-                            <div key={spec.label} className="flex items-baseline justify-between gap-6 py-4">
+                        {boek.specs.map((spec, i) => (
+                            <div key={spec.label} data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 60}ms`} className="flex items-baseline justify-between gap-6 py-4">
                                 <dt className="text-white/70">{spec.label}</dt>
                                 <dd className="font-semibold">{spec.value}</dd>
                             </div>
@@ -213,13 +213,13 @@ export default function HomePage() {
             {/* Bestellen — productkaarten (Nivona: product met prijs en knop) */}
             <section id="bestellen" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap">
-                    <p className={eyebrow}>Bestellen</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Bestellen</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
                         Kies je editie
                     </h2>
 
                     <div className="mt-12 grid gap-6 md:grid-cols-2">
-                        <div className="flex flex-col gap-6 rounded-2xl bg-white p-8">
+                        <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="0ms" className="flex flex-col gap-6 rounded-2xl bg-white p-8">
                             <div className="flex items-center justify-between">
                                 <p className="font-heading text-xl font-semibold">Hardcover</p>
                                 <span className="rounded-full bg-tel-grey px-3 py-1 text-xs font-semibold">Vanaf</span>
@@ -230,7 +230,7 @@ export default function HomePage() {
                                 Bestel via bol.com
                             </a>
                         </div>
-                        <div className="flex flex-col gap-6 rounded-2xl bg-white p-8">
+                        <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="120ms" className="flex flex-col gap-6 rounded-2xl bg-white p-8">
                             <div className="flex items-center justify-between">
                                 <p className="font-heading text-xl font-semibold">Softcover</p>
                                 <span className="rounded-full bg-tel-grey px-3 py-1 text-xs font-semibold">Vanaf</span>
@@ -254,7 +254,7 @@ export default function HomePage() {
             <section id="contact" className="scroll-mt-24 relative z-10 bg-white py-24">
                 <div className="tel-wrap grid gap-10 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-4">
-                    <p className={eyebrow}>Contact</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Contact</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
                         Heeft u vragen? Neem contact op.
                     </h2>
@@ -278,6 +278,7 @@ export default function HomePage() {
                     href={boek.travel.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9"
                     className="group relative flex min-h-72 flex-col justify-end gap-4 overflow-hidden rounded-2xl p-8 text-white"
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
