@@ -26,13 +26,13 @@ export async function submitOrder(values: unknown): Promise<OrderResult> {
 
     // 3. Eerst opslaan in Strapi, zodat niets verloren gaat als de mail faalt.
     try {
-        const res = await fetch(`${STRAPI_URL}/api/orders`, {
+        const res = await fetch(`${STRAPI_URL}/api/submissions`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 ...(writeToken ? { Authorization: `Bearer ${writeToken}` } : {}),
             },
-            body: JSON.stringify({ data: toStrapiData(data, total) }),
+            body: JSON.stringify({ data: toSubmission(data, total) }),
         });
         if (!res.ok) return { ok: false, error: "store" };
     } catch {
@@ -49,19 +49,20 @@ export async function submitOrder(values: unknown): Promise<OrderResult> {
     return { ok: true, total: formatEuro(total) };
 }
 
-function toStrapiData(data: OrderValues, total: number) {
+// Bestellingen gaan in de bestaande submission-collectie (naam, e-mail, bericht),
+// zodat het schrijftoken van het contactformulier ook bestellingen kan opslaan.
+function toSubmission(data: OrderValues, total: number) {
     return {
-        format: data.format,
-        quantity: data.quantity,
-        first_name: data.first_name,
-        last_name: data.last_name,
+        name: `${data.first_name} ${data.last_name}`,
         email: data.email,
-        phone: data.phone,
-        street: data.street,
-        house_number: data.house_number,
-        postal_code: data.postal_code,
-        city: data.city,
-        total,
+        message: [
+            `Bestelling Tel Israël`,
+            `Editie: ${FORMAT_LABEL[data.format]}`,
+            `Aantal: ${data.quantity}`,
+            `Totaal: ${formatEuro(total)} (incl. verzendkosten)`,
+            `Telefoon: ${data.phone}`,
+            `Adres: ${data.street} ${data.house_number}, ${data.postal_code} ${data.city}`,
+        ].join("\n"),
     };
 }
 
