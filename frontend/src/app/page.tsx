@@ -260,8 +260,8 @@ export default function HomePage() {
             </section>
 
             {/* Contact — minimaal, met reis-blok (Nivona: rustige footer-zone) */}
-            <section id="contact" className="scroll-mt-24 relative z-10 bg-white py-24">
-                <div className="tel-wrap grid gap-10 md:grid-cols-2 md:items-center">
+            <section id="contact" className="scroll-mt-24 relative z-10 bg-white">
+                <div className="tel-wrap grid gap-10 py-24 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-4">
                     <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Contact</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
@@ -282,21 +282,23 @@ export default function HomePage() {
                         </div>
                     )}
                 </div>
+                </div>
 
                 <a
                     href={boek.travel.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9"
-                    className="group relative flex min-h-72 flex-col justify-end gap-4 overflow-hidden rounded-2xl p-8 text-white"
+                    className="group relative flex min-h-[28rem] w-full flex-col justify-end overflow-hidden text-white md:min-h-[34rem]"
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/tel-israel/travel.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-tel-night/90 via-tel-night/40 to-transparent" aria-hidden />
-                    <p className="relative font-heading text-2xl font-semibold">Kijk ook eens op: {boek.travel.name}</p>
-                    <span className="relative w-fit rounded-full bg-tel-orange px-5 py-2.5 text-sm font-semibold">Bezoek de website →</span>
+                    <div className="tel-wrap relative flex flex-col items-start gap-5 pb-16 pt-32">
+                        <p className="font-heading text-3xl font-semibold md:text-5xl">Kijk ook eens op: {boek.travel.name}</p>
+                        <span className="w-fit rounded-full bg-tel-orange px-5 py-2.5 text-sm font-semibold">Bezoek de website →</span>
+                    </div>
                 </a>
-            </div>
             </section>
         </main>
     );
