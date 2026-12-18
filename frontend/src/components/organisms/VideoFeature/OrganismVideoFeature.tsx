@@ -137,9 +137,6 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
                             end={external ? <AtomIcon name="external" size={12} /> : undefined}
                             className="pr-4"
                         >
-                            {/* Het thumbnail is inline en niet hoger dan de tekstregel, anders knipt de knop hem af. */}
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={item.poster} alt="" loading="lazy" className="mr-2 inline-block size-4 rounded-full object-cover align-[-3px]" />
                             {item.eyebrow}
                         </AtomButton>
                     );
