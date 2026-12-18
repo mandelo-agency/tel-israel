@@ -9,7 +9,7 @@ export const FORMAT_LABEL: Record<OrderFormat, string> = {
     softcover: "Softcover",
 };
 
-export const MAX_QUANTITY = 50;
+export const MAX_QUANTITY = 1000;
 
 // Validatie is hier de bron van waarheid; de server action draait dezelfde schema's
 // opnieuw, want de client is nooit te vertrouwen.
