@@ -22,7 +22,8 @@ const btnOrange = "inline-flex items-center gap-2 rounded-full bg-tel-orange px-
 const btnGhost = "inline-flex items-center gap-2 rounded-full border border-tel-night/20 px-6 py-3 text-sm font-semibold text-tel-night transition-colors hover:border-tel-night";
 
 const benefitStyles = ["bg-tel-orange text-white", "bg-tel-blue text-white", "bg-tel-deep text-white", "bg-tel-grey text-tel-night"];
-const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-tel-blue";
+const eyebrow = "inline-flex w-fit items-center rounded-full bg-tel-blue/10 px-4 py-1.5 text-sm font-semibold text-tel-blue";
+const labelDark = "inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-tel-orange";
 
 const navLinks = [
     { label: "Over het boek", href: "#over-het-boek" },
@@ -169,7 +170,7 @@ export default function HomePage() {
             {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
             <section id="recensies" className="relative z-10 scroll-mt-24 bg-tel-deep py-24 text-white">
                 <div className="tel-wrap flex flex-col gap-3">
-                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Recensies</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={labelDark}>Recensies</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
                         Wat anderen ervan vinden
                     </h2>
@@ -202,7 +203,7 @@ export default function HomePage() {
             <section id="specificaties" className="relative z-10 scroll-mt-24 bg-tel-night py-24 text-white">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
                     <div className="md:col-span-4">
-                        <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className="text-xs font-semibold uppercase tracking-[0.2em] text-tel-orange">Alles op een rij</p>
+                        <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={labelDark}>Alles op een rij</p>
                         <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold md:text-4xl">
                             Wat je moet weten
                         </h2>
