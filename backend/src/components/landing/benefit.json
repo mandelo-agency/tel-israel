@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_landing_benefits",
+  "info": {
+    "displayName": "Benefit",
+    "icon": "star",
+    "description": "Een gekleurde kaart in 'Over het boek'. Het nummer (01, 02, ...) komt automatisch."
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "text": { "type": "text" }
+  }
+}

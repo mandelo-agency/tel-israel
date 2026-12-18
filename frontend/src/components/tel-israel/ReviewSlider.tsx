@@ -44,7 +44,7 @@ function ReviewTabs({ reviews }: { reviews: readonly Review[] }) {
 
 // Recensies als slider op de donkerblauwe band: links het boek, rechts de quote in een blauwe kaart.
 // Eén recensie per keer; de volgende slide loopt door tot de rand van de sectie.
-export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
+export function ReviewSlider({ reviews, image }: { reviews: readonly Review[]; image: string }) {
     return (
         <SliderProvider options={{ align: "start", containScroll: "trimSnaps" }}>
           <div className="tel-wrap">
@@ -58,7 +58,7 @@ export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
                     >
                         <div className="relative min-h-80 overflow-hidden bg-white md:min-h-[28rem]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/tel-israel/Tel-Israel_stripboek.png" alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full select-none object-contain p-10" />
+                            <img src={image} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full select-none object-contain p-10" />
                             <figcaption className="absolute inset-x-6 bottom-6 flex items-center gap-4 bg-white p-4 text-tel-night">
                                 <span className={cn("flex size-12 shrink-0 items-center justify-center rounded-full font-heading text-xl", badgeColors[i % badgeColors.length])}>
                                     {review.by.charAt(0)}

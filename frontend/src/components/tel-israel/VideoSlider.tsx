@@ -38,12 +38,14 @@ function VideoThumbs({ slides }: { slides: readonly VideoSlide[] }) {
                         aria-label={`Ga naar ${slide.headline}`}
                         aria-current={active ? "true" : undefined}
                         className={cn(
-                            "size-9 cursor-pointer overflow-hidden rounded-full border-2 transition-opacity duration-300 md:size-10",
+                            "size-9 cursor-pointer overflow-hidden rounded-full border-2 bg-tel-night transition-opacity duration-300 md:size-10",
                             active ? "border-tel-orange opacity-100" : "border-white opacity-60 hover:opacity-100",
                         )}
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={slide.poster} alt="" draggable={false} className="h-full w-full object-cover" />
+                        {slide.poster && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={slide.poster} alt="" draggable={false} className="h-full w-full object-cover" />
+                        )}
                     </button>
                 );
             })}
@@ -76,8 +78,10 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
                                 />
                             ) : (
                                 <>
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={slide.poster} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" />
+                                    {slide.poster && (
+                                        // eslint-disable-next-line @next/next/no-img-element
+                                        <img src={slide.poster} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" />
+                                    )}
                                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-tel-night via-tel-night/50 to-tel-night/10" />
 
                                     <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 pb-14 text-white md:p-10 md:pb-16">

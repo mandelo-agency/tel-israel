@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_landing_section_headings",
+  "info": {
+    "displayName": "Section heading",
+    "icon": "align-left",
+    "description": "Kleine label (pil) boven een sectie, met de kop van die sectie eronder."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "heading": { "type": "string", "required": true }
+  }
+}

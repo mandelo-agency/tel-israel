@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { boek } from "@/content/tel-israel-boek";
+import type { LandingPrices } from "@/content/tel-israel-boek";
 
 export const FORMATS = ["hardcover", "softcover"] as const;
 export type OrderFormat = (typeof FORMATS)[number];
@@ -34,9 +34,9 @@ export const orderSchema = z.object({
 export type OrderValues = z.infer<typeof orderSchema>;
 
 /** Totaalbedrag in euro: exemplaren x prijs + één keer verzendkosten. Rekent in centen. */
-export function orderTotal(format: OrderFormat, quantity: number): number {
-    const unitCents = Math.round(boek.amounts[format] * 100);
-    const shippingCents = Math.round(boek.amounts.shipping * 100);
+export function orderTotal(format: OrderFormat, quantity: number, prices: LandingPrices): number {
+    const unitCents = Math.round(prices[format] * 100);
+    const shippingCents = Math.round(prices.shipping * 100);
     return (unitCents * quantity + shippingCents) / 100;
 }
 

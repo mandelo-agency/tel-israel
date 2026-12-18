@@ -1,0 +1,58 @@
+{
+  "kind": "singleType",
+  "collectionName": "tel_israel_landings",
+  "info": {
+    "singularName": "tel-israel-landing",
+    "pluralName": "tel-israel-landings",
+    "displayName": "Tel Israël landing",
+    "description": "Alle tekst, afbeeldingen, video's, recensies, specificaties en prijzen van de Tel Israël-landingspagina op /."
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "metaDescription": { "type": "text", "maxLength": 160 },
+
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "string" },
+    "heroText": { "type": "text" },
+    "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "heroButtonLabel": { "type": "string" },
+
+    "intro": { "type": "text", "required": true },
+    "body": { "type": "text" },
+    "overviewHeading": { "type": "component", "repeatable": false, "component": "landing.section-heading" },
+    "benefits": { "type": "component", "repeatable": true, "component": "landing.benefit" },
+    "figureImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+
+    "videosHeading": { "type": "component", "repeatable": false, "component": "landing.section-heading" },
+    "videos": { "type": "component", "repeatable": true, "component": "landing.video" },
+
+    "reviewsHeading": { "type": "component", "repeatable": false, "component": "landing.section-heading" },
+    "reviews": { "type": "component", "repeatable": true, "component": "landing.review" },
+
+    "examplesHeading": { "type": "component", "repeatable": false, "component": "landing.section-heading" },
+    "examples": { "type": "component", "repeatable": true, "component": "landing.example" },
+
+    "specsHeading": { "type": "component", "repeatable": false, "component": "landing.section-heading" },
+    "specs": { "type": "component", "repeatable": true, "component": "landing.spec" },
+
+    "hardcoverPrice": { "type": "decimal", "required": true, "min": 0 },
+    "softcoverPrice": { "type": "decimal", "required": true, "min": 0 },
+    "shippingCost": { "type": "decimal", "required": true, "min": 0 },
+
+    "orderHeading": { "type": "component", "repeatable": false, "component": "landing.section-heading" },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+
+    "ctaEyebrow": { "type": "string" },
+    "ctaTitle": { "type": "string" },
+    "ctaTitleHighlight": { "type": "string" },
+    "ctaText": { "type": "text" },
+    "ctaButtonLabel": { "type": "string" },
+
+    "travelLabel": { "type": "string" },
+    "travelUrl": { "type": "string" },
+
+    "contactHeading": { "type": "component", "repeatable": false, "component": "landing.section-heading" },
+    "contactEmail": { "type": "email" },
+    "contactPhone": { "type": "string" }
+  }
+}

@@ -67,6 +67,87 @@ export interface HerosHeroImage extends Struct.ComponentSchema {
   };
 }
 
+export interface LandingBenefit extends Struct.ComponentSchema {
+  collectionName: 'components_landing_benefits';
+  info: {
+    description: "Een gekleurde kaart in 'Over het boek'. Het nummer (01, 02, ...) komt automatisch.";
+    displayName: 'Benefit';
+    icon: 'star';
+  };
+  attributes: {
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface LandingExample extends Struct.ComponentSchema {
+  collectionName: 'components_landing_examples';
+  info: {
+    description: "Een pagina uit het boek, als kaart in de stapel onder 'Voorbeelden'.";
+    displayName: 'Example page';
+    icon: 'picture';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface LandingReview extends Struct.ComponentSchema {
+  collectionName: 'components_landing_reviews';
+  info: {
+    description: 'Een recensie in de slider, met de bron eronder.';
+    displayName: 'Review';
+    icon: 'information';
+  };
+  attributes: {
+    by: Schema.Attribute.String & Schema.Attribute.Required;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface LandingSectionHeading extends Struct.ComponentSchema {
+  collectionName: 'components_landing_section_headings';
+  info: {
+    description: 'Kleine label (pil) boven een sectie, met de kop van die sectie eronder.';
+    displayName: 'Section heading';
+    icon: 'align-left';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface LandingSpec extends Struct.ComponentSchema {
+  collectionName: 'components_landing_specs';
+  info: {
+    description: "Een regel in de tabel 'Wat je moet weten'. De prijzen staan niet hier, maar bij de bestelprijzen.";
+    displayName: 'Spec';
+    icon: 'bulletList';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface LandingVideo extends Struct.ComponentSchema {
+  collectionName: 'components_landing_videos';
+  info: {
+    description: 'Een slide in de video-slider. Vul een Vimeo-ID of een Facebook-link in.';
+    displayName: 'Video';
+    icon: 'play';
+  };
+  attributes: {
+    caption: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    facebookUrl: Schema.Attribute.String;
+    headline: Schema.Attribute.String & Schema.Attribute.Required;
+    poster: Schema.Attribute.Media<'images'>;
+    vimeoId: Schema.Attribute.String;
+  };
+}
+
 export interface NavigationDropdown extends Struct.ComponentSchema {
   collectionName: 'components_navigation_dropdowns';
   info: {
@@ -368,6 +449,12 @@ declare module '@strapi/strapi' {
       'footer.social-link': FooterSocialLink;
       'footer.vacancy-card': FooterVacancyCard;
       'heros.hero-image': HerosHeroImage;
+      'landing.benefit': LandingBenefit;
+      'landing.example': LandingExample;
+      'landing.review': LandingReview;
+      'landing.section-heading': LandingSectionHeading;
+      'landing.spec': LandingSpec;
+      'landing.video': LandingVideo;
       'navigation.dropdown': NavigationDropdown;
       'navigation.dropdown-card': NavigationDropdownCard;
       'sections.accordion-image': SectionsAccordionImage;

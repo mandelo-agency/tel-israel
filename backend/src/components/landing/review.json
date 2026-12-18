@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_landing_reviews",
+  "info": {
+    "displayName": "Review",
+    "icon": "information",
+    "description": "Een recensie in de slider, met de bron eronder."
+  },
+  "options": {},
+  "attributes": {
+    "quote": { "type": "text", "required": true },
+    "by": { "type": "string", "required": true }
+  }
+}

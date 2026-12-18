@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_landing_examples",
+  "info": {
+    "displayName": "Example page",
+    "icon": "picture",
+    "description": "Een pagina uit het boek, als kaart in de stapel onder 'Voorbeelden'."
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "required": false
+    }
+  }
+}

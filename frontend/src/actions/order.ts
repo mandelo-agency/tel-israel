@@ -1,6 +1,8 @@
 "use server";
 
 import nodemailer from "nodemailer";
+import { landingFallback } from "@/content/tel-israel-boek";
+import { getLanding } from "@/lib/tel-israel-landing";
 import { FORMAT_LABEL, formatEuro, orderSchema, orderTotal, type OrderValues } from "@/lib/order-schema";
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? "http://localhost:1337";
@@ -19,7 +21,9 @@ export async function submitOrder(values: unknown): Promise<OrderResult> {
     const parsed = orderSchema.safeParse(values);
     if (!parsed.success) return { ok: false, error: "validation" };
     const data = parsed.data;
-    const total = orderTotal(data.format, data.quantity);
+    // De prijs komt uit Strapi, dezelfde bron als op de pagina. Bij een storing de repo-prijs.
+    const prices = (await getLanding())?.prices ?? landingFallback.prices;
+    const total = orderTotal(data.format, data.quantity, prices);
 
     // 2. Honeypot: een echte klant vult dit verborgen veld niet in. Stil negeren.
     if (data.fax_number) return { ok: true, total: formatEuro(total) };

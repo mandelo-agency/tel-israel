@@ -1,0 +1,68 @@
+import type { EditorHints } from "../../utils/editor-hints";
+
+/** Nederlandse hints onder de velden van de Tel Israël landingspagina. */
+export const telIsraelLandingHints: EditorHints = {
+    "api::tel-israel-landing.tel-israel-landing": {
+        metaDescription: "Korte zoektekst voor Google en delen, max. 160 tekens.",
+        title: "Grote kop boven de pagina, bv. \"Tel Israël\".",
+        subtitle: "Ondertitel zonder punt, bv. \"Het verhaal van de Joodse staat\". Het punt komt er automatisch achter.",
+        heroText: "Zin onder de ondertitel, bv. over de auteurs.",
+        heroImage: "Voorkant van het boek, rechts in de hero. Liggend of staand PNG met transparantie werkt het best.",
+        heroButtonLabel: "Tekst op de knop bovenin, bv. \"Bestel het boek\".",
+        intro: "Inleidende zin in grote letters onder \"Over het boek\".",
+        body: "Lopende tekst onder de inleiding.",
+        overviewHeading: "Label en kop van de sectie \"Over het boek\".",
+        benefits: "De vier gekleurde kaarten. De nummers 01 t/m 04 komen automatisch. Houd het bij vier.",
+        figureImage: "Foto van de vier jongeren met hun gids, onder de kaarten. Liggend, PNG of WebP.",
+        videosHeading: "Label en kop van de videosectie.",
+        videos: "Slides van de video-slider. Vul bij een Vimeo-video het Vimeo-ID in, bij een Facebook-video de link. Het beeld op de slide is de poster.",
+        reviewsHeading: "Label en kop van de recensies.",
+        reviews: "Recensies in de slider. Bron (bv. een krant of website) komt onder de quote.",
+        examplesHeading: "Label en kop van de voorbeeldensectie.",
+        examples: "Pagina's uit het boek voor de kaartenstapel. Upload per pagina een afbeelding. Zonder upload wordt de pagina uit de repo getoond.",
+        specsHeading: "Label en kop van de tabel \"Wat je moet weten\".",
+        specs: "Extra regels in de tabel, bv. Scenario of Doelgroep. De bestelprijzen komen automatisch uit de prijsvelden hieronder.",
+        hardcoverPrice: "Prijs van de hardcover in euro, bv. 14.95. Gebruikt op de site en bij het berekenen van de bestelling.",
+        softcoverPrice: "Prijs van de softcover in euro, bv. 9.95.",
+        shippingCost: "Verzendkosten per bestelling in euro, bv. 2.45. Worden één keer per bestelling gerekend.",
+        orderHeading: "Label en kop boven het bestelformulier.",
+        coverImage: "Omslag naast het bestelformulier. Staand, bv. 848×1200 px.",
+        ctaEyebrow: "Klein label in de donkere band onderaan, bv. \"Bestel nu\".",
+        ctaTitle: "Eerste deel van de grote kop in de band.",
+        ctaTitleHighlight: "Tweede deel van de kop, in oranje, bv. \"mee naar huis.\"",
+        ctaText: "Tekst onder de kop in de band.",
+        ctaButtonLabel: "Tekst op de oranje knop in de band.",
+        travelLabel: "Kleine link onderaan de band, bv. \"Kijk ook eens op: Tel Israël Travel\".",
+        travelUrl: "Waar die link naartoe gaat. Volledige URL, bv. https://www.telisraeltravel.nl.",
+        contactHeading: "Label en kop van de contactsectie.",
+        contactEmail: "E-mailadres voor vragen. Leeg laten om de knop te verbergen.",
+        contactPhone: "Telefoonnummer. Leeg laten om het te verbergen.",
+    },
+    "landing.section-heading": {
+        eyebrow: "Klein label (pil) boven de kop. Leeg laten om het te verbergen.",
+        heading: "De kop van de sectie.",
+    },
+    "landing.benefit": {
+        title: "Titel van de kaart.",
+        text: "Korte tekst op de kaart.",
+    },
+    "landing.video": {
+        eyebrow: "Klein label op de slide, bv. \"Deel 1\".",
+        headline: "Grote titel op de slide.",
+        caption: "Korte zin onder de titel.",
+        poster: "Beeld dat op de slide staat tot de video speelt.",
+        vimeoId: "Alleen het nummer, bv. 312742072. Laat leeg bij een Facebook-video.",
+        facebookUrl: "Volledige link naar de Facebook-video. Opent in een nieuw tabblad.",
+    },
+    "landing.review": {
+        quote: "De recensie, zonder aanhalingstekens.",
+        by: "Bron van de recensie, bv. \"Reformatorisch Dagblad\".",
+    },
+    "landing.example": {
+        image: "Pagina uit het boek. Staand.",
+    },
+    "landing.spec": {
+        label: "Naam van de regel, bv. \"Doelgroep\".",
+        value: "Waarde van de regel, bv. \"Middelbare scholieren\".",
+    },
+};

@@ -1,21 +1,35 @@
 import type { Metadata } from "next";
 import { OrderForm } from "@/components/tel-israel/OrderForm";
-import { boek } from "@/content/tel-israel-boek";
+import { landingFallback, type LandingVideo } from "@/content/tel-israel-boek";
 import { ReviewSlider } from "@/components/tel-israel/ReviewSlider";
-import { VideoSlider } from "@/components/tel-israel/VideoSlider";
+import { VideoSlider, type VideoSlide } from "@/components/tel-israel/VideoSlider";
 import { StackedCards } from "@/components/tel-israel/StackedCards";
+import { formatEuro } from "@/lib/order-schema";
+import { getLanding } from "@/lib/tel-israel-landing";
 
-export const metadata: Metadata = {
-    title: "Tel Israël — Het verhaal van de Joodse staat",
-    description: boek.intro,
-    openGraph: {
-        title: "Tel Israël — Het verhaal van de Joodse staat",
-        description: boek.intro,
-        images: ["/tel-israel/Tel-Israel_stripboek.png"],
-    },
-};
+// Titel, beschrijving en beeld komen uit Strapi; zonder Strapi de repo-tekst.
+export async function generateMetadata(): Promise<Metadata> {
+    const content = (await getLanding()) ?? landingFallback;
+    const title = `${content.title} — ${content.subtitle}`;
+    const description = content.metaDescription || content.intro;
+    return {
+        title,
+        description,
+        openGraph: {
+            title,
+            description,
+            images: [content.heroImage],
+        },
+    };
+}
 
-const mail = (subject: string) => `mailto:${boek.contact.email}?subject=${encodeURIComponent(subject)}`;
+const mail = (to: string, subject: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
+
+// Video uit Strapi naar een slide: met een Vimeo-ID speelt hij in de pagina, anders is het een Facebook-link.
+const toSlide = (video: LandingVideo): VideoSlide =>
+    video.vimeoId
+        ? { kind: "vimeo", vimeoId: video.vimeoId, poster: video.poster, eyebrow: video.eyebrow, headline: video.headline, caption: video.caption }
+        : { kind: "link", href: video.facebookUrl ?? "", poster: video.poster, eyebrow: video.eyebrow, headline: video.headline, caption: video.caption };
 
 // Button styles: pill, black-on-light (Nivona), orange accent (telisrael).
 const btnDark = "inline-flex items-center gap-2 rounded-full bg-tel-night px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-tel-deep";
@@ -41,7 +55,14 @@ const heroGradient = "linear-gradient(115deg, #152541 0%, #254172 30%, #0397ff 6
 // Korrel als SVG-ruis, ingebed als data-URI.
 const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")";
 
-export default function HomePage() {
+export default async function HomePage() {
+    const content = (await getLanding()) ?? landingFallback;
+    const priceRows = [
+        { label: "Hardcover", value: formatEuro(content.prices.hardcover) },
+        { label: "Softcover", value: formatEuro(content.prices.softcover) },
+        { label: "Verzendkosten", value: formatEuro(content.prices.shipping) },
+    ];
+
     return (
         <main data-bg="#ffffff" data-landing className="bg-white text-tel-night">
             {/* Hero — blauwe header met witte tekst, grote typografie, product in beeld */}
@@ -59,15 +80,15 @@ export default function HomePage() {
                             data-ease="back.out(2)"
                             className="font-heading text-6xl font-semibold leading-[0.95] tracking-tight text-white md:text-8xl"
                         >
-                            {boek.title}
+                            {content.title}
                         </h1>
-                        <p data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="250ms" className="max-w-sm text-lg leading-relaxed text-white/85">{boek.subtitle}. Een stripboek voor jongeren, door Danker Jan Oreel en André Diepenbroek.</p>
+                        <p data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="250ms" className="max-w-sm text-lg leading-relaxed text-white/85">{content.subtitle}. {content.heroText}</p>
                         <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="450ms" className="flex flex-wrap items-center gap-4 pt-2">
                             <a href="#bestellen" data-magnetic data-magnetic-strength="0.3" className={btnOrange}>
-                                Bestel het boek
+                                {content.heroButtonLabel}
                             </a>
                             <span className="text-sm text-white/85">
-                                vanaf <span className="font-semibold text-white">{boek.prices.softcover}</span>
+                                vanaf <span className="font-semibold text-white">{formatEuro(content.prices.softcover)}</span>
                             </span>
                         </div>
                     </div>
@@ -75,7 +96,7 @@ export default function HomePage() {
                     <div className="relative md:col-span-7">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                            src="/tel-israel/Tel-Israel_stripboek.png"
+                            src={content.heroImage}
                             alt="Voorkant van het stripboek Tel Israël"
                             data-pointer-parallax data-parallax-depth="0.02" data-parallax-channel="slow" data-parallax-tilt="1"
                             className="relative mx-auto w-full max-w-xl drop-shadow-2xl"
@@ -108,16 +129,16 @@ export default function HomePage() {
             <section id="over-het-boek" className="scroll-mt-24 relative z-20 bg-white pt-24 pb-0">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
                 <div className="md:col-span-4">
-                    <p data-scroll-animate data-toggle-actions="play none none none" data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Over het boek</p>
+                    <p data-scroll-animate data-toggle-actions="play none none none" data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>{content.overviewHeading.eyebrow}</p>
                     <h2 data-scroll-animate data-toggle-actions="play none none none" data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">
-                        Een reis door het land en door de tijd.
+                        {content.overviewHeading.heading}
                     </h2>
                 </div>
                 <div className="flex flex-col gap-10 md:col-span-8">
-                    <p data-scroll-animate data-toggle-actions="play none none none" data-split="lines" data-split-mask="true" data-duration="0.9" data-stagger="0.12" data-ease="power3.out" className="text-xl leading-relaxed text-tel-night">{boek.intro}</p>
-                    <p data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="leading-relaxed text-tel-grey-700">{boek.body}</p>
+                    <p data-scroll-animate data-toggle-actions="play none none none" data-split="lines" data-split-mask="true" data-duration="0.9" data-stagger="0.12" data-ease="power3.out" className="text-xl leading-relaxed text-tel-night">{content.intro}</p>
+                    <p data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="leading-relaxed text-tel-grey-700">{content.body}</p>
                     <div className="grid gap-5 sm:grid-cols-2">
-                        {boek.benefits.map((item, i) => (
+                        {content.benefits.map((item, i) => (
                             <div key={item.title} data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 120}ms`}>
                                 <div className={`flex h-full min-h-60 flex-col items-center gap-3 rounded-3xl p-7 text-center transition duration-300 hover:-translate-y-1 hover:-rotate-1 ${benefitStyles[i % benefitStyles.length]}`}>
                                     <span className="font-heading text-6xl leading-none opacity-80">{String(i + 1).padStart(2, "0")}</span>
@@ -130,7 +151,7 @@ export default function HomePage() {
                 </div>
                 <figure data-scroll-animate data-toggle-actions="play none none none" data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="-mb-[1vw] col-span-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/tel-israel/personages.webp" alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-4xl" style={{ filter: "drop-shadow(11px 16px 10px var(--color-tel-grey))" }} />
+                    <img src={content.figureImage} alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-4xl" style={{ filter: "drop-shadow(11px 16px 10px var(--color-tel-grey))" }} />
                 </figure>
             </div>
             </section>
@@ -138,60 +159,41 @@ export default function HomePage() {
             {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
             <section id="videos" className="overflow-x-clip relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap">
-                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Video&apos;s</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>{content.videosHeading.eyebrow}</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
-                        Zie het verhaal in beweging
+                        {content.videosHeading.heading}
                     </h2>
                 </div>
                 <div className="mt-12">
-                    <VideoSlider
-                        slides={[
-                            {
-                                kind: "vimeo",
-                                vimeoId: boek.video.vimeoId,
-                                poster: "/tel-israel/Tekening_bg3.jpg",
-                                eyebrow: "Deel 1",
-                                headline: "Van idee tot stripboek",
-                                caption: "Het begin van het verhaal, in de video.",
-                            },
-                            ...boek.parts.map((part, i) => ({
-                                kind: "link" as const,
-                                href: part.href,
-                                poster: part.image,
-                                eyebrow: `Deel ${i + 2}`,
-                                headline: `Het verhaal, deel ${i + 2}`,
-                                caption: "Bekijk deze video op Facebook.",
-                            })),
-                        ]}
-                    />
+                    <VideoSlider slides={content.videos.map(toSlide)} />
                 </div>
             </section>
 
             {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
             <section id="recensies" className="overflow-x-clip relative z-10 scroll-mt-24 bg-tel-deep py-24 text-white">
                 <div className="tel-wrap flex flex-col gap-3">
-                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={labelDark}>Recensies</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={labelDark}>{content.reviewsHeading.eyebrow}</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
-                        Wat anderen ervan vinden
+                        {content.reviewsHeading.heading}
                     </h2>
                 </div>
                 <div className="mt-12">
-                    <ReviewSlider reviews={boek.reviews} />
+                    <ReviewSlider reviews={content.reviews} image={content.heroImage} />
                 </div>
             </section>
 
             {/* Voorbeelden — pagina's in een grid (Avenor: kaarten met foto's) */}
             <section id="voorbeelden" className="relative z-10 scroll-mt-24 bg-white py-24">
                 <div className="tel-wrap text-center">
-                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Voorbeelden</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>{content.examplesHeading.eyebrow}</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
-                        Een kijkje in het boek
+                        {content.examplesHeading.heading}
                     </h2>
                     <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" className="mt-12 flex justify-center">
                         <StackedCards
-                            items={boek.examples.map((ex, i) => ({
+                            items={content.examples.map((ex, i) => ({
                                 id: `pagina-${i + 1}`,
-                                src: ex.full,
+                                src: ex.image,
                                 alt: `Pagina ${i + 1} uit Tel Israël`,
                             }))}
                         />
@@ -203,13 +205,13 @@ export default function HomePage() {
             <section id="specificaties" className="relative z-10 scroll-mt-24 bg-tel-night py-24 text-white">
                 <div className="tel-wrap grid gap-12 md:grid-cols-12">
                     <div className="md:col-span-4">
-                        <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={labelDark}>Alles op een rij</p>
+                        <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={labelDark}>{content.specsHeading.eyebrow}</p>
                         <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-4 font-heading text-3xl font-semibold md:text-4xl">
-                            Wat je moet weten
+                            {content.specsHeading.heading}
                         </h2>
                     </div>
                     <dl className="divide-y divide-white/15 md:col-span-8">
-                        {boek.specs.map((spec, i) => (
+                        {[...content.specs, ...priceRows].map((spec, i) => (
                             <div key={spec.label} data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay={`${i * 60}ms`} className="flex items-baseline justify-between gap-6 py-4">
                                 <dt className="text-white/70">{spec.label}</dt>
                                 <dd className="font-semibold">{spec.value}</dd>
@@ -222,13 +224,13 @@ export default function HomePage() {
             {/* Bestellen — productkaarten (Nivona: product met prijs en knop) */}
             <section id="bestellen" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap">
-                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Bestellen</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>{content.orderHeading.eyebrow}</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
-                        Kies je editie
+                        {content.orderHeading.heading}
                     </h2>
 
                     <div className="mt-12">
-                        <OrderForm />
+                        <OrderForm prices={content.prices} coverImage={content.coverImage} />
                     </div>
                 </div>
             </section>
@@ -237,20 +239,20 @@ export default function HomePage() {
             <section id="contact" className="scroll-mt-24 relative z-10 bg-white">
                 <div className="tel-wrap grid gap-10 py-24 md:grid-cols-2 md:items-center">
                 <div className="flex flex-col gap-4">
-                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Contact</p>
+                    <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>{content.contact.heading.eyebrow}</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">
-                        Heeft u vragen? Neem contact op.
+                        {content.contact.heading.heading}
                     </h2>
-                    {(boek.contact.email || boek.contact.phone) && (
+                    {(content.contact.email || content.contact.phone) && (
                         <div className="flex flex-wrap items-center gap-4 pt-2">
-                            {boek.contact.email && (
-                                <a href={mail(boek.contact.mailSubject)} className={btnDark}>
+                            {content.contact.email && (
+                                <a href={mail(content.contact.email, "Tel Israel Stripboek")} className={btnDark}>
                                     Stuur een e-mail
                                 </a>
                             )}
-                            {boek.contact.phone && (
-                                <a href={boek.contact.phoneHref} className="font-semibold text-tel-blue hover:underline">
-                                    {boek.contact.phone}
+                            {content.contact.phone && (
+                                <a href={`tel:${content.contact.phone.replace(/\s+/g, "")}`} className="font-semibold text-tel-blue hover:underline">
+                                    {content.contact.phone}
                                 </a>
                             )}
                         </div>
@@ -265,19 +267,19 @@ export default function HomePage() {
                     <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
                     <div className="tel-wrap relative flex flex-col gap-12 py-24 md:flex-row md:items-end md:justify-between">
                         <div className="flex flex-col gap-6">
-                            <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-tel-orange">Bestel nu</span>
+                            <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-tel-orange">{content.cta.eyebrow}</span>
                             <h2 className="font-heading text-5xl font-semibold leading-[0.95] md:text-8xl">
-                                Neem het verhaal <span className="text-tel-orange">mee naar huis.</span>
+                                {content.cta.title} <span className="text-tel-orange">{content.cta.highlight}</span>
                             </h2>
-                            <p className="max-w-xl text-lg leading-relaxed text-white/80">Kies hardcover of softcover, vul je gegevens in en bestel in een paar stappen.</p>
+                            <p className="max-w-xl text-lg leading-relaxed text-white/80">{content.cta.text}</p>
                         </div>
                         <div className="flex flex-col items-start gap-5">
                             <a href="#bestellen" className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-tel-orange px-9 py-5 text-lg font-semibold text-white transition hover:bg-tel-orange-700">
-                                Bestel het boek
+                                {content.cta.buttonLabel}
                                 <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                             </a>
-                            <a href={boek.travel.href} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline">
-                                Kijk ook eens op: {boek.travel.name}
+                            <a href={content.travel.href} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline">
+                                {content.travel.label}
                             </a>
                         </div>
                     </div>

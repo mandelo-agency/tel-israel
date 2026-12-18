@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from "react";
 import { submitOrder, type OrderResult } from "@/actions/order";
-import { boek } from "@/content/tel-israel-boek";
+import type { LandingPrices } from "@/content/tel-israel-boek";
 import { FORMAT_LABEL, FORMATS, MAX_QUANTITY, formatEuro, orderTotal, type OrderFormat } from "@/lib/order-schema";
 import { cn } from "@/lib/utils";
 
@@ -15,19 +15,14 @@ const errorText: Record<"validation" | "store", string> = {
     store: "Er ging iets mis bij het versturen. Probeer het over een paar minuten nog eens.",
 };
 
-const prices: Record<OrderFormat, string> = {
-    hardcover: boek.prices.hardcover,
-    softcover: boek.prices.softcover,
-};
-
-export function OrderForm() {
+export function OrderForm({ prices, coverImage }: { prices: LandingPrices; coverImage: string }) {
     const [format, setFormat] = useState<OrderFormat>("hardcover");
     const [quantity, setQuantity] = useState(1);
     const [result, setResult] = useState<OrderResult | null>(null);
     const [pending, startTransition] = useTransition();
 
     const safeQuantity = Number.isFinite(quantity) && quantity >= 1 ? Math.min(quantity, MAX_QUANTITY) : 1;
-    const total = orderTotal(format, safeQuantity);
+    const total = orderTotal(format, safeQuantity, prices);
 
     function onSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -63,7 +58,7 @@ export function OrderForm() {
             {/* Editie + aantal + totaal */}
             <div className="flex flex-col gap-8 md:col-span-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/tel-israel/omslag.jpg" alt="Omslag van Tel Israël, Het verhaal van de Joodse staat" loading="lazy" className="w-44 self-start" />
+                <img src={coverImage} alt="Omslag van Tel Israël, Het verhaal van de Joodse staat" loading="lazy" className="w-44 self-start" />
 
                 <fieldset className="flex flex-col gap-3">
                     <legend className="mb-2 font-heading text-2xl font-semibold text-tel-night">Kies je editie</legend>
@@ -87,7 +82,7 @@ export function OrderForm() {
                                         className="sr-only"
                                     />
                                     {FORMAT_LABEL[value]}
-                                    <span className="ml-2 font-normal text-tel-grey-700">{prices[value]}</span>
+                                    <span className="ml-2 font-normal text-tel-grey-700">{formatEuro(prices[value])}</span>
                                 </label>
                             );
                         })}
@@ -110,7 +105,7 @@ export function OrderForm() {
 
                 <div className="flex items-end justify-between gap-4 border-t border-tel-night/10 pt-6">
                     <div className="flex flex-col gap-1">
-                        <span className="text-sm text-tel-grey-700">Totaal incl. {boek.prices.shipping.replace("+ ", "")}</span>
+                        <span className="text-sm text-tel-grey-700">Totaal incl. {formatEuro(prices.shipping)}</span>
                         <span className="font-heading text-4xl font-semibold text-tel-night">{formatEuro(total)}</span>
                     </div>
                 </div>

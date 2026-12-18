@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_landing_videos",
+  "info": {
+    "displayName": "Video",
+    "icon": "play",
+    "description": "Een slide in de video-slider. Vul een Vimeo-ID of een Facebook-link in."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "headline": { "type": "string", "required": true },
+    "caption": { "type": "text" },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "vimeoId": { "type": "string" },
+    "facebookUrl": { "type": "string" }
+  }
+}

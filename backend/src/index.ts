@@ -8,6 +8,8 @@ import { pageHints } from './api/page/editor-hints';
 import { globalHints } from './api/global/editor-hints';
 import { brandHints } from './api/brand/editor-hints';
 import { projectHints } from './api/project/editor-hints';
+import { telIsraelLandingHints } from './api/tel-israel-landing/editor-hints';
+import { seedTelIsraelLanding } from './api/tel-israel-landing/seed';
 
 export default {
   /**
@@ -34,5 +36,7 @@ export default {
     await setEditorHints(strapi, globalHints);
     await setEditorHints(strapi, brandHints);
     await setEditorHints(strapi, projectHints);
+    await setEditorHints(strapi, telIsraelLandingHints);
+    await seedTelIsraelLanding(strapi);
   },
 };

@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_landing_specs",
+  "info": {
+    "displayName": "Spec",
+    "icon": "bulletList",
+    "description": "Een regel in de tabel 'Wat je moet weten'. De prijzen staan niet hier, maar bij de bestelprijzen."
+  },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "value": { "type": "string", "required": true }
+  }
+}

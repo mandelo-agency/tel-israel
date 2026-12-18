@@ -621,6 +621,50 @@ export interface ApiNavigationNavigation extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
+  collectionName: 'orders';
+  info: {
+    description: 'Bestellingen van Tel Isra\u00EBl geplaatst via het bestelformulier op de site.';
+    displayName: 'Order';
+    pluralName: 'orders';
+    singularName: 'order';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    city: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    first_name: Schema.Attribute.String & Schema.Attribute.Required;
+    format: Schema.Attribute.Enumeration<['hardcover', 'softcover']> &
+      Schema.Attribute.Required;
+    house_number: Schema.Attribute.String & Schema.Attribute.Required;
+    last_name: Schema.Attribute.String & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::order.order'> &
+      Schema.Attribute.Private;
+    phone: Schema.Attribute.String & Schema.Attribute.Required;
+    postal_code: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    quantity: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    street: Schema.Attribute.String & Schema.Attribute.Required;
+    total: Schema.Attribute.Decimal & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
@@ -778,6 +822,105 @@ export interface ApiSubmissionSubmission extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTelIsraelLandingTelIsraelLanding
+  extends Struct.SingleTypeSchema {
+  collectionName: 'tel_israel_landings';
+  info: {
+    description: "Alle tekst, afbeeldingen, video's, recensies, specificaties en prijzen van de Tel Isra\u00EBl-landingspagina op /.";
+    displayName: 'Tel Isra\u00EBl landing';
+    pluralName: 'tel-israel-landings';
+    singularName: 'tel-israel-landing';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    benefits: Schema.Attribute.Component<'landing.benefit', true>;
+    body: Schema.Attribute.Text;
+    contactEmail: Schema.Attribute.Email;
+    contactHeading: Schema.Attribute.Component<
+      'landing.section-heading',
+      false
+    >;
+    contactPhone: Schema.Attribute.String;
+    coverImage: Schema.Attribute.Media<'images'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaButtonLabel: Schema.Attribute.String;
+    ctaEyebrow: Schema.Attribute.String;
+    ctaText: Schema.Attribute.Text;
+    ctaTitle: Schema.Attribute.String;
+    ctaTitleHighlight: Schema.Attribute.String;
+    examples: Schema.Attribute.Component<'landing.example', true>;
+    examplesHeading: Schema.Attribute.Component<
+      'landing.section-heading',
+      false
+    >;
+    figureImage: Schema.Attribute.Media<'images'>;
+    hardcoverPrice: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    heroButtonLabel: Schema.Attribute.String;
+    heroImage: Schema.Attribute.Media<'images'>;
+    heroText: Schema.Attribute.Text;
+    intro: Schema.Attribute.Text & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::tel-israel-landing.tel-israel-landing'
+    > &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    orderHeading: Schema.Attribute.Component<'landing.section-heading', false>;
+    overviewHeading: Schema.Attribute.Component<
+      'landing.section-heading',
+      false
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    reviews: Schema.Attribute.Component<'landing.review', true>;
+    reviewsHeading: Schema.Attribute.Component<
+      'landing.section-heading',
+      false
+    >;
+    shippingCost: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    softcoverPrice: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    specs: Schema.Attribute.Component<'landing.spec', true>;
+    specsHeading: Schema.Attribute.Component<'landing.section-heading', false>;
+    subtitle: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    travelLabel: Schema.Attribute.String;
+    travelUrl: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    videos: Schema.Attribute.Component<'landing.video', true>;
+    videosHeading: Schema.Attribute.Component<'landing.section-heading', false>;
   };
 }
 
@@ -1297,10 +1440,12 @@ declare module '@strapi/strapi' {
       'api::footer.footer': ApiFooterFooter;
       'api::global.global': ApiGlobalGlobal;
       'api::navigation.navigation': ApiNavigationNavigation;
+      'api::order.order': ApiOrderOrder;
       'api::page.page': ApiPagePage;
       'api::project.project': ApiProjectProject;
       'api::redirect.redirect': ApiRedirectRedirect;
       'api::submission.submission': ApiSubmissionSubmission;
+      'api::tel-israel-landing.tel-israel-landing': ApiTelIsraelLandingTelIsraelLanding;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
