@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { MoleculeReveal } from "@/components/molecules/Reveal/MoleculeReveal";
+import { MoleculeSplitHeading } from "@/components/molecules/SplitHeading/MoleculeSplitHeading";
+import { AtomButton } from "@/components/atoms/Button/AtomButton";
+import { gsap } from "@/lib/gsap-config";
+import { prefersReducedMotion } from "@/lib/motion";
+import type { OrganismTelHeroProps } from "./propTypes";
+
+// Korrel als SVG-ruis, ingebed als data-URI.
+const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")";
+
+/**
+ * Hero: het verloop en de korrel schuiven langzaam mee met de scroll (parallax), het boek zweeft en gaat
+ * de andere kant op. De titel komt regel voor regel binnen en de prijs schuift in als pil.
+ */
+export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref, priceLabel, image, imageAlt }: OrganismTelHeroProps) {
+    const sectionRef = useRef<HTMLElement>(null);
+    const bgRef = useRef<HTMLDivElement>(null);
+    const bookRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (prefersReducedMotion() || !sectionRef.current) return;
+        const scrollTrigger = { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true };
+        const bg = gsap.to(bgRef.current, { yPercent: 18, ease: "none", scrollTrigger });
+        const book = gsap.to(bookRef.current, { yPercent: -10, ease: "none", scrollTrigger });
+        return () => {
+            bg.kill();
+            book.kill();
+        };
+    }, []);
+
+    return (
+        <section
+            ref={sectionRef}
+            className="sticky top-0 z-0 h-screen overflow-hidden text-white"
+            style={{ background: "linear-gradient(115deg, #152541 0%, #254172 30%, #0397ff 66%, #eef8ff 100%)" }}
+        >
+            <div ref={bgRef} aria-hidden className="pointer-events-none absolute -inset-y-[10%] inset-x-0">
+                <div className="absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
+            </div>
+
+            <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">
+                <div className="flex flex-col gap-6 md:col-span-5">
+                    <MoleculeSplitHeading as="h1" text={title} className="font-heading text-6xl font-semibold leading-[1.02] tracking-tight text-white md:text-8xl" />
+                    <MoleculeReveal delay={0.25}>
+                        <p className="max-w-sm text-lg leading-relaxed text-white/85">
+                            {subtitle}. {text}
+                        </p>
+                    </MoleculeReveal>
+                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                        <MoleculeReveal delay={0.45}>
+                            <AtomButton href={buttonHref} variant="primary" size="lg">
+                                {buttonLabel}
+                            </AtomButton>
+                        </MoleculeReveal>
+                        <MoleculeReveal from="left" delay={0.6}>
+                            <span className="inline-flex items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-tel-night shadow-lg">{priceLabel}</span>
+                        </MoleculeReveal>
+                    </div>
+                </div>
+
+                <div className="relative md:col-span-7">
+                    <div ref={bookRef} className="tel-float mx-auto w-full max-w-xl">
+                        {/* Priority-beeld: de hero is het eerste wat je ziet, dus niet lazy. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={image}
+                            alt={imageAlt}
+                            data-pointer-parallax
+                            data-parallax-depth="0.02"
+                            data-parallax-channel="slow"
+                            data-parallax-tilt="1"
+                            className="relative w-full drop-shadow-2xl"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}

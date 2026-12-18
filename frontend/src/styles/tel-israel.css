@@ -1,0 +1,90 @@
+/*
+ * Tel Israël-landing. Motion en componenten die alleen op deze pagina gelden.
+ * Tokens (kleuren, easings, duur) staan in app/globals.css; hier geen nieuwe curves.
+ */
+
+/* Op de landing is de primaire knop oranje in plaats van groen, via de bestaande CSS-variabelen van .btn. */
+.tel-landing {
+    --color-green: var(--color-tel-orange);
+    --color-green-700: var(--color-tel-orange-700);
+}
+
+/* Masker per regel: extra ruimte boven en onder, zodat een schuivende regel nooit half afgesneden wordt. */
+.tel-mask {
+    display: block;
+    overflow: hidden;
+    padding: 0.12em 0 0.16em;
+    margin: -0.12em 0 -0.16em;
+}
+
+.tel-heading {
+    text-wrap: balance;
+}
+
+/* Het boek in de hero zweeft; de pointer-tilt op de afbeelding zelf blijft apart. */
+.tel-float {
+    animation: tel-float 7s var(--ease-signature) infinite;
+}
+
+@keyframes tel-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Doorlopende tekstband: de track schuift precies één kopie op, zodat de lus naadloos is. */
+.tel-marquee__track {
+    animation: tel-marquee 32s linear infinite;
+}
+
+@keyframes tel-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tel-float,
+    .tel-marquee__track {
+        animation: none !important;
+    }
+
+    /* Stappen: geen pin, alle stappen onder elkaar, geen voortgangsbalk. */
+    .tel-steps__sticky {
+        position: static !important;
+        height: auto !important;
+    }
+    .tel-steps__frame {
+        aspect-ratio: auto !important;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .tel-steps__slide {
+        position: relative !important;
+        clip-path: none !important;
+        aspect-ratio: 4 / 5;
+    }
+    .tel-steps__progress {
+        display: none;
+    }
+    .tel-step {
+        color: var(--color-tel-night) !important;
+    }
+
+    /* Voorbeelden: geen pin; de pagina's scrollen horizontaal in hun eigen venster. */
+    .tel-pages__sticky {
+        min-height: auto !important;
+        overflow: visible !important;
+    }
+    .tel-pages__scroller {
+        overflow-x: auto !important;
+    }
+}
