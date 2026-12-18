@@ -41,9 +41,11 @@ export function OrganismTelNav({ brand, links, ctaLabel, ctaHref }: OrganismTelN
         const target = document.getElementById(href.slice(1));
         if (!target) return;
         event.preventDefault();
-        const offset = -(navRef.current?.offsetHeight ?? 64);
-        if (lenis) lenis.scrollTo(target, { ...getAnchorScroll(), offset });
-        else target.scrollIntoView({ behavior: "smooth" });
+        // Doelpositie zelf berekenen: de bovenkant van de sectie komt precies onder de balk te staan.
+        const navHeight = navRef.current?.offsetHeight ?? 64;
+        const y = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        if (lenis) lenis.scrollTo(y, { ...getAnchorScroll(), offset: 0 });
+        else window.scrollTo({ top: y, behavior: "smooth" });
         window.history.replaceState(null, "", href);
     }
 

@@ -56,29 +56,6 @@
         animation: none !important;
     }
 
-    /* Stappen: geen pin, alle stappen onder elkaar, geen voortgangsbalk. */
-    .tel-steps__sticky {
-        position: static !important;
-        height: auto !important;
-    }
-    .tel-steps__frame {
-        aspect-ratio: auto !important;
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-    }
-    .tel-steps__slide {
-        position: relative !important;
-        clip-path: none !important;
-        aspect-ratio: 4 / 5;
-    }
-    .tel-steps__progress {
-        display: none;
-    }
-    .tel-step {
-        color: var(--color-tel-night) !important;
-    }
-
     /* Voorbeelden: geen pin; de pagina's scrollen horizontaal in hun eigen venster. */
     .tel-pages__sticky {
         min-height: auto !important;

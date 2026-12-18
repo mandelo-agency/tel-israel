@@ -131,7 +131,7 @@ export function OrganismTestimonials({ reviews, image, imageAlt }: OrganismTesti
                             size="md"
                             aria-pressed={selected}
                             onClick={() => go(i)}
-                            className="shrink-0 overflow-hidden"
+                            className="shrink-0"
                             style={selected ? ({ "--btn-fill": "#ffffff", "--btn-text": "#152541" } as CSSProperties) : undefined}
                         >
                             <span
@@ -139,7 +139,7 @@ export function OrganismTestimonials({ reviews, image, imageAlt }: OrganismTesti
                                     fillRefs.current[i] = el;
                                 }}
                                 aria-hidden
-                                className="pointer-events-none absolute inset-0 origin-left bg-tel-blue/35"
+                                className="pointer-events-none absolute inset-0 origin-left rounded-[inherit] bg-tel-blue/35"
                                 style={{ transform: "scaleX(0)" }}
                             />
                             <span className="relative flex items-center gap-3">

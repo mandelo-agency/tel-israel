@@ -6,6 +6,6 @@ export type StepItem = {
     alt: string;
 };
 
-export type OrganismStepsPinnedProps = {
+export type OrganismStepsSequenceProps = {
     steps: readonly StepItem[];
 };

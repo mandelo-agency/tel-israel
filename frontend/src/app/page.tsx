@@ -6,7 +6,7 @@ import { formatEuro } from "@/lib/order-schema";
 import { OrganismTelNav } from "@/components/organisms/TelNav/OrganismTelNav";
 import { OrganismTelHero } from "@/components/organisms/TelHero/OrganismTelHero";
 import { OrganismIntroText } from "@/components/organisms/IntroText/OrganismIntroText";
-import { OrganismStepsPinned } from "@/components/organisms/StepsPinned/OrganismStepsPinned";
+import { OrganismStepsSequence } from "@/components/organisms/StepsSequence/OrganismStepsSequence";
 import { OrganismVideoFeature } from "@/components/organisms/VideoFeature/OrganismVideoFeature";
 import { OrganismTestimonials } from "@/components/organisms/Testimonials/OrganismTestimonials";
 import { OrganismPagesTrack } from "@/components/organisms/PagesTrack/OrganismPagesTrack";
@@ -95,8 +95,8 @@ export default async function HomePage() {
                     </div>
                 </div>
 
-                <div className="mt-20">
-                    <OrganismStepsPinned steps={stepsFrom(content)} />
+                <div className="tel-wrap mt-20">
+                    <OrganismStepsSequence steps={stepsFrom(content)} />
                 </div>
 
                 <MoleculeReveal as="figure" className="tel-wrap -mb-[1vw] mt-10 md:mt-0">
