@@ -12,7 +12,12 @@ const badgeColors = ["bg-tel-orange text-white", "bg-tel-blue text-white", "bg-t
 function ReviewTabs({ reviews }: { reviews: readonly Review[] }) {
     const { selectedIndex, scrollTo } = useSliderContext();
     return (
-        <div className="mb-10 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        // Van de linkerkant van de container tot de rand van het scherm: de negatieve marge is de ruimte
+        // rechts van de tel-wrap (max 1312px, gecentreerd) plus de rechter padding.
+        <div
+            className="mb-10 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            style={{ marginRight: "calc(-1 * (max(0px, (100vw - 1312px) / 2) + clamp(24px, 4vw, 160px)))" }}
+        >
             {reviews.map((review, i) => {
                 const active = i === selectedIndex;
                 return (
