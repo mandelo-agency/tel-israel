@@ -58,9 +58,8 @@ export const boek = {
         softcover: "€ 9,95",
         shipping: "+ € 2,45 verzendkosten",
     },
-    orderChannels: {
-        bol: "https://www.bol.com/nl/p/tel-israel-brochure/9200000095619593/",
-    },
+    // Bedragen in euro voor het bestelformulier (server en client rekenen hiermee).
+    amounts: { hardcover: 14.95, softcover: 9.95, shipping: 2.45 },
 
     // Leave email/phone empty to hide those buttons on the page.
     contact: {

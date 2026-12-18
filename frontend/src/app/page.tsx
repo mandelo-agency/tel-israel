@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OrderForm } from "@/components/tel-israel/OrderForm";
 import { boek } from "@/content/tel-israel-boek";
 import { ReviewSlider } from "@/components/tel-israel/ReviewSlider";
 import { VideoSlider } from "@/components/tel-israel/VideoSlider";
@@ -19,7 +20,6 @@ const mail = (subject: string) => `mailto:${boek.contact.email}?subject=${encode
 // Button styles: pill, black-on-light (Nivona), orange accent (telisrael).
 const btnDark = "inline-flex items-center gap-2 rounded-full bg-tel-night px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-tel-deep";
 const btnOrange = "inline-flex items-center gap-2 rounded-full bg-tel-orange px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-tel-orange-700";
-const btnGhost = "inline-flex items-center gap-2 rounded-full border border-tel-night/20 px-6 py-3 text-sm font-semibold text-tel-night transition-colors hover:border-tel-night";
 
 const benefitStyles = ["bg-tel-orange text-white", "bg-tel-blue text-white", "bg-tel-deep text-white", "bg-tel-grey text-tel-night"];
 const eyebrow = "inline-flex w-fit items-center rounded-full bg-tel-blue/10 px-4 py-1.5 text-sm font-semibold text-tel-blue";
@@ -227,34 +227,8 @@ export default function HomePage() {
                         Kies je editie
                     </h2>
 
-                    <div className="mt-12 grid gap-6 md:grid-cols-2">
-                        <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="0ms" className="flex flex-col gap-6 rounded-2xl bg-white p-8">
-                            <div className="flex items-center justify-between">
-                                <p className="font-heading text-xl font-semibold">Hardcover</p>
-                                <span className="rounded-full bg-tel-grey px-3 py-1 text-xs font-semibold">Vanaf</span>
-                            </div>
-                            <p className="font-heading text-5xl font-semibold text-tel-blue">{boek.prices.hardcover}</p>
-                            <p className="text-sm text-tel-grey-700">{boek.prices.shipping}</p>
-                            <a href={boek.orderChannels.bol} target="_blank" rel="noopener noreferrer" className={`${btnDark} mt-auto w-fit`}>
-                                Bestel via bol.com
-                            </a>
-                        </div>
-                        <div data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9" data-delay="120ms" className="flex flex-col gap-6 rounded-2xl bg-white p-8">
-                            <div className="flex items-center justify-between">
-                                <p className="font-heading text-xl font-semibold">Softcover</p>
-                                <span className="rounded-full bg-tel-grey px-3 py-1 text-xs font-semibold">Vanaf</span>
-                            </div>
-                            <p className="font-heading text-5xl font-semibold text-tel-blue">{boek.prices.softcover}</p>
-                            <p className="text-sm text-tel-grey-700">{boek.prices.shipping}</p>
-                            <span className="mt-auto text-sm text-tel-grey-700">Ook verkrijgbaar bij uw boekhandel</span>
-                        </div>
-                    </div>
-
-                    <div className="mt-8 flex flex-wrap gap-3">
-                        <a href={boek.orderChannels.bol} target="_blank" rel="noopener noreferrer" className={btnOrange}>
-                            Bol.com
-                        </a>
-                        <span className={btnGhost}>Bij uw boekhandel</span>
+                    <div className="mt-12">
+                        <OrderForm />
                     </div>
                 </div>
             </section>
@@ -284,21 +258,30 @@ export default function HomePage() {
                 </div>
                 </div>
 
-                <a
-                    href={boek.travel.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div
                     data-scroll-animate data-blur-from="6px" data-translate-y="24px" data-duration="0.9"
-                    className="group relative flex min-h-[28rem] w-full flex-col justify-end overflow-hidden text-white md:min-h-[34rem]"
+                    className="relative isolate w-full overflow-hidden bg-gradient-to-r from-tel-night via-tel-deep to-tel-blue-700 text-white"
                 >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/tel-israel/travel.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tel-night/90 via-tel-night/40 to-transparent" aria-hidden />
-                    <div className="tel-wrap relative flex flex-col items-start gap-5 pb-16 pt-32">
-                        <p className="font-heading text-3xl font-semibold md:text-5xl">Kijk ook eens op: {boek.travel.name}</p>
-                        <span className="w-fit rounded-full bg-tel-orange px-5 py-2.5 text-sm font-semibold">Bezoek de website →</span>
+                    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
+                    <div className="tel-wrap relative flex flex-col gap-12 py-24 md:flex-row md:items-end md:justify-between">
+                        <div className="flex flex-col gap-6">
+                            <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-tel-orange">Bestel nu</span>
+                            <h2 className="font-heading text-5xl font-semibold leading-[0.95] md:text-8xl">
+                                Neem het verhaal <span className="text-tel-orange">mee naar huis.</span>
+                            </h2>
+                            <p className="max-w-xl text-lg leading-relaxed text-white/80">Kies hardcover of softcover, vul je gegevens in en bestel in een paar stappen.</p>
+                        </div>
+                        <div className="flex flex-col items-start gap-5">
+                            <a href="#bestellen" className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-tel-orange px-9 py-5 text-lg font-semibold text-white transition hover:bg-tel-orange-700">
+                                Bestel het boek
+                                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            </a>
+                            <a href={boek.travel.href} target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline">
+                                Kijk ook eens op: {boek.travel.name}
+                            </a>
+                        </div>
                     </div>
-                </a>
+                </div>
             </section>
         </main>
     );
