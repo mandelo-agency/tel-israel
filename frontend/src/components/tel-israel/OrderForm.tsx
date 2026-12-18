@@ -62,33 +62,36 @@ export function OrderForm() {
         <form onSubmit={onSubmit} className="grid gap-10 rounded-3xl bg-white p-6 md:grid-cols-12 md:p-12">
             {/* Editie + aantal + totaal */}
             <div className="flex flex-col gap-8 md:col-span-5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/tel-israel/omslag.jpg" alt="Omslag van Tel Israël, Het verhaal van de Joodse staat" loading="lazy" className="w-44 self-start" />
+
                 <fieldset className="flex flex-col gap-3">
-                    <legend className="mb-3 font-heading text-2xl font-semibold text-tel-night">Kies je editie</legend>
-                    {FORMATS.map((value) => {
-                        const active = format === value;
-                        return (
-                            <label
-                                key={value}
-                                className={cn(
-                                    "flex cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 p-5 transition",
-                                    active ? "border-tel-blue bg-tel-blue/5" : "border-tel-night/10 hover:border-tel-night/30",
-                                )}
-                            >
-                                <span className="flex items-center gap-3">
+                    <legend className="mb-2 font-heading text-2xl font-semibold text-tel-night">Kies je editie</legend>
+                    <div className="inline-flex w-fit rounded-full bg-tel-night/5 p-1">
+                        {FORMATS.map((value) => {
+                            const active = format === value;
+                            return (
+                                <label
+                                    key={value}
+                                    className={cn(
+                                        "cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition-colors",
+                                        active ? "bg-white text-tel-night ring-1 ring-tel-night/10" : "text-tel-grey-700 hover:text-tel-night",
+                                    )}
+                                >
                                     <input
                                         type="radio"
                                         name="format"
                                         value={value}
                                         checked={active}
                                         onChange={() => setFormat(value)}
-                                        className="size-4 accent-tel-blue"
+                                        className="sr-only"
                                     />
-                                    <span className="font-heading text-xl font-semibold">{FORMAT_LABEL[value]}</span>
-                                </span>
-                                <span className="font-semibold text-tel-blue">{prices[value]}</span>
-                            </label>
-                        );
-                    })}
+                                    {FORMAT_LABEL[value]}
+                                    <span className="ml-2 font-normal text-tel-grey-700">{prices[value]}</span>
+                                </label>
+                            );
+                        })}
+                    </div>
                 </fieldset>
 
                 <label className={labelClass}>
