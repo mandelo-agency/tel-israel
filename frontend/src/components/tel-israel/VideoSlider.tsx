@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SliderProvider, SliderViewport, SliderPrev, SliderNext, SliderCounter, useSliderContext } from "@/components/slider";
 import { cn } from "@/lib/utils";
+import { sliderNavButton } from "./slider-styles";
 
 type VideoBase = { eyebrow: string; headline: string; caption: string; poster: string };
 
@@ -11,22 +12,22 @@ export type VideoSlide =
     | (VideoBase & { kind: "link"; href: string });
 
 const playIcon = (
-    <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5" fill="currentColor" aria-hidden="true">
         <path d="M8 5v14l11-7z" />
     </svg>
 );
 
-const playButton =
-    "absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-tel-orange text-white shadow-xl transition-transform duration-500 hover:scale-110";
+// Pil rechtsboven: witte pil met tekst en een oranje ronde play-knop.
+const playPill =
+    "absolute right-5 top-5 z-10 flex cursor-pointer items-center gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-5 text-sm font-semibold text-tel-night transition-transform duration-300 hover:scale-105 md:right-8 md:top-8 md:text-base";
 
-const navButton = "size-14 rounded-none border-0 bg-tel-night text-white hover:bg-tel-orange hover:text-white";
+const playCircle = "flex size-10 shrink-0 items-center justify-center rounded-full bg-tel-orange text-white md:size-11";
 
-// Thumbnails als navigatie: ronde miniaturen die over de onderrand van de slide steken.
-// De actieve krijgt een oranje ring.
+// Kleine, subtiele thumbnails als navigatie onder de slide. De actieve krijgt een oranje rand.
 function VideoThumbs({ slides }: { slides: readonly VideoSlide[] }) {
     const { selectedIndex, scrollTo } = useSliderContext();
     return (
-        <div className="absolute bottom-0 left-6 z-10 flex translate-y-1/2 gap-3 md:left-10">
+        <div className="absolute bottom-0 left-5 z-10 flex translate-y-1/2 gap-2 md:left-8">
             {slides.map((slide, i) => {
                 const active = i === selectedIndex;
                 return (
@@ -37,8 +38,8 @@ function VideoThumbs({ slides }: { slides: readonly VideoSlide[] }) {
                         aria-label={`Ga naar ${slide.headline}`}
                         aria-current={active ? "true" : undefined}
                         className={cn(
-                            "size-16 cursor-pointer overflow-hidden rounded-full ring-4 transition duration-300 md:size-20",
-                            active ? "scale-105 ring-tel-orange" : "opacity-80 ring-white hover:opacity-100",
+                            "size-9 cursor-pointer overflow-hidden rounded-full border-2 transition-opacity duration-300 md:size-10",
+                            active ? "border-tel-orange opacity-100" : "border-white opacity-60 hover:opacity-100",
                         )}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,13 +59,8 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
     return (
         <SliderProvider options={{ align: "start", containScroll: "trimSnaps" }}>
           <div className="tel-wrap">
-            <div className="mb-6 flex justify-end gap-px">
-                <SliderPrev className={navButton} />
-                <SliderNext className={navButton} />
-            </div>
-
             <div className="relative">
-                <SliderViewport className="overflow-clip" trackClassName="gap-6">
+                <SliderViewport className="overflow-visible" trackClassName="gap-6">
                     {slides.map((slide, i) => (
                         <article
                             key={slide.headline}
@@ -91,13 +87,9 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
                                     </div>
 
                                     {slide.kind === "vimeo" ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => setPlaying(i)}
-                                            aria-label={`Speel ${slide.headline} af`}
-                                            className={cn(playButton, "cursor-pointer")}
-                                        >
-                                            {playIcon}
+                                        <button type="button" onClick={() => setPlaying(i)} aria-label={`Speel ${slide.headline} af`} className={playPill}>
+                                            <span className={playCircle}>{playIcon}</span>
+                                            Speel video af
                                         </button>
                                     ) : (
                                         <a
@@ -105,9 +97,10 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label={`${slide.headline} bekijken op Facebook`}
-                                            className={playButton}
+                                            className={playPill}
                                         >
-                                            {playIcon}
+                                            <span className={playCircle}>{playIcon}</span>
+                                            Bekijk op Facebook
                                         </a>
                                     )}
                                 </>
@@ -118,8 +111,12 @@ export function VideoSlider({ slides }: { slides: readonly VideoSlide[] }) {
                 <VideoThumbs slides={slides} />
             </div>
 
-            <div className="mt-20 flex justify-end">
+            <div className="mt-20 flex items-center justify-between gap-6">
                 <SliderCounter className="font-mono text-sm text-tel-grey-700" />
+                <div className="flex gap-px">
+                    <SliderPrev className={sliderNavButton} />
+                    <SliderNext className={sliderNavButton} />
+                </div>
             </div>
           </div>
         </SliderProvider>

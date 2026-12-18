@@ -85,7 +85,7 @@ export default function HomePage() {
             </section>
 
             {/* Vaste navigatie bovenaan, boven de site-header */}
-            <nav className="fixed inset-x-0 top-0 z-[60] h-16 border-b border-white/10 bg-tel-night/85 text-white backdrop-blur-md">
+            <nav className="fixed inset-x-0 top-0 z-[60] h-16 border-b border-white/10 bg-tel-night text-white">
                 <div className="tel-wrap flex h-full items-center justify-between gap-6">
                     <a href="#" className="font-heading text-2xl leading-none tracking-tight">
                         Tel Israël
@@ -136,7 +136,7 @@ export default function HomePage() {
             </section>
 
             {/* Video's — slider met de video en de delen (Companial-stijl: slider met pijlen) */}
-            <section id="videos" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
+            <section id="videos" className="overflow-x-clip relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap">
                     <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={eyebrow}>Video&apos;s</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="mt-3 font-heading text-3xl font-semibold md:text-4xl">
@@ -168,7 +168,7 @@ export default function HomePage() {
             </section>
 
             {/* Recensies — titel en slider in dezelfde donkerblauwe band */}
-            <section id="recensies" className="relative z-10 scroll-mt-24 bg-tel-deep py-24 text-white">
+            <section id="recensies" className="overflow-x-clip relative z-10 scroll-mt-24 bg-tel-deep py-24 text-white">
                 <div className="tel-wrap flex flex-col gap-3">
                     <p data-scroll-animate data-blur-from="4px" data-translate-y="12px" data-duration="0.7" className={labelDark}>Recensies</p>
                     <h2 data-scroll-animate data-split="words" data-split-mask="true" className="font-heading text-3xl font-semibold md:text-4xl">

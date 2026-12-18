@@ -2,12 +2,11 @@
 
 import { SliderProvider, SliderViewport, SliderPrev, SliderNext, SliderCounter, useSliderContext } from "@/components/slider";
 import { cn } from "@/lib/utils";
+import { sliderNavButton } from "./slider-styles";
 
 type Review = { quote: string; by: string };
 
 const badgeColors = ["bg-tel-orange text-white", "bg-tel-blue text-white", "bg-tel-red text-white", "bg-tel-grey text-tel-night"];
-
-const navButton = "size-14 rounded-none border-0 bg-white/10 text-white hover:bg-tel-orange hover:text-white";
 
 // Bovenaan: een pil per bron. De actieve pil is wit, de rest is transparant met een dunne rand.
 function ReviewTabs({ reviews }: { reviews: readonly Review[] }) {
@@ -39,14 +38,14 @@ function ReviewTabs({ reviews }: { reviews: readonly Review[] }) {
 }
 
 // Recensies als slider op de donkerblauwe band: links het boek, rechts de quote in een blauwe kaart.
-// Eén recensie per keer; de viewport knipt de volgende slide af binnen de tel-wrap.
+// Eén recensie per keer; de volgende slide loopt door tot de rand van de sectie.
 export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
     return (
         <SliderProvider options={{ align: "start", containScroll: "trimSnaps" }}>
           <div className="tel-wrap">
             <ReviewTabs reviews={reviews} />
 
-            <SliderViewport className="overflow-clip" trackClassName="gap-6">
+            <SliderViewport className="overflow-visible" trackClassName="gap-6">
                 {reviews.map((review, i) => (
                     <figure
                         key={review.by}
@@ -74,8 +73,8 @@ export function ReviewSlider({ reviews }: { reviews: readonly Review[] }) {
             <div className="mt-10 flex items-center justify-between gap-6">
                 <SliderCounter className="font-mono text-sm text-white/70" />
                 <div className="flex gap-px">
-                    <SliderPrev className={navButton} />
-                    <SliderNext className={navButton} />
+                    <SliderPrev className={sliderNavButton} />
+                    <SliderNext className={sliderNavButton} />
                 </div>
             </div>
           </div>
