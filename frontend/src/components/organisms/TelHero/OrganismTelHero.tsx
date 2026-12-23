@@ -47,7 +47,7 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
             </div>
 
             {/* Stripfiguren: achter de tekst, voor het boek. Geen schaduw; de parallax zit op de wrapper. */}
-            <div ref={figureRef} aria-hidden={false} className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center">
+            <div ref={figureRef} aria-hidden={false} className="pointer-events-none absolute inset-x-0 z-20 flex justify-center" style={{ bottom: "-8vh" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={figureImage} alt={figureAlt} className="h-auto w-[min(72vw,560px)] max-w-none md:w-[min(40vw,560px)]" />
             </div>
