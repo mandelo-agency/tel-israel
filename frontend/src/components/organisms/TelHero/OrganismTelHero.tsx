@@ -15,19 +15,23 @@ const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
  * Hero: het verloop en de korrel schuiven langzaam mee met de scroll (parallax), het boek zweeft en gaat
  * de andere kant op. De titel komt regel voor regel binnen en de prijs schuift in als pil.
  */
-export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref, priceLabel, image, imageAlt }: OrganismTelHeroProps) {
+export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref, priceLabel, image, imageAlt, figureImage, figureAlt }: OrganismTelHeroProps) {
     const sectionRef = useRef<HTMLElement>(null);
     const bgRef = useRef<HTMLDivElement>(null);
     const bookRef = useRef<HTMLDivElement>(null);
+    const figureRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (prefersReducedMotion() || !sectionRef.current) return;
         const scrollTrigger = { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true };
         const bg = gsap.to(bgRef.current, { yPercent: 18, ease: "none", scrollTrigger });
         const book = gsap.to(bookRef.current, { yPercent: -10, ease: "none", scrollTrigger });
+        // De figuren schuiven sneller dan het boek en de achtergrond: zo ontstaat de gelaagdheid.
+        const figure = gsap.to(figureRef.current, { yPercent: -16, ease: "none", scrollTrigger });
         return () => {
             bg.kill();
             book.kill();
+            figure.kill();
         };
     }, []);
 
@@ -42,8 +46,14 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
                 <div className="absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
             </div>
 
+            {/* Stripfiguren: achter de tekst, voor het boek. Geen schaduw; de parallax zit op de wrapper. */}
+            <div ref={figureRef} aria-hidden={false} className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={figureImage} alt={figureAlt} className="h-auto w-[min(72vw,560px)] max-w-none md:w-[min(40vw,560px)]" />
+            </div>
+
             <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">
-                <div className="flex flex-col items-center gap-6 text-center md:col-span-5">
+                <div className="relative z-30 flex flex-col items-center gap-6 text-center md:col-span-5">
                     <MoleculeSplitHeading as="h1" text={title} className="tel-title-ink font-heading text-6xl font-semibold leading-[1.02] tracking-tight text-white md:text-8xl xl:text-[7.5rem]" />
                     <MoleculeReveal delay={0.25}>
                         <p className="mx-auto max-w-sm text-lg leading-relaxed text-white/85">

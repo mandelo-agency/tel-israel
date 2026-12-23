@@ -76,6 +76,8 @@ export default async function HomePage() {
                 priceLabel={`vanaf ${formatEuro(content.prices.softcover)}`}
                 image={content.heroImage}
                 imageAlt="Voorkant van het stripboek Tel Israël"
+                figureImage={content.figureImage}
+                figureAlt="Julia, Noa, Aron en Frank met hun gids David Horowitz"
             />
 
             <OrganismTelNav brand="Tel Israël" links={navLinks} ctaLabel="Bestel" ctaHref="#bestellen" />
@@ -87,10 +89,6 @@ export default async function HomePage() {
                         <span className={eyebrow}>{content.overviewHeading.eyebrow}</span>
                         <MoleculeSplitHeading text={content.overviewHeading.heading} accent={["door de tijd."]} className="font-heading text-3xl font-semibold leading-tight md:text-4xl" />
                     </div>
-                    <MoleculeReveal as="figure" className="flex w-full justify-center">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={content.figureImage} alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" loading="lazy" className="mx-auto w-full max-w-3xl" style={{ filter: "drop-shadow(11px 16px 10px var(--color-tel-grey))" }} />
-                    </MoleculeReveal>
                     <div className="flex max-w-2xl flex-col items-center">
                         <OrganismIntroText text={content.intro} className="font-medium text-tel-night" />
                     </div>
