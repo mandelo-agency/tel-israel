@@ -56,13 +56,16 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
                                 {buttonLabel}
                             </AtomButton>
                         </MoleculeReveal>
-                        <MoleculeReveal from="left" delay={0.6}>
-                            <span className="tel-bubble text-sm">{priceLabel}</span>
-                        </MoleculeReveal>
                     </div>
                 </div>
 
                 <div className="relative md:col-span-7">
+                    {/* De prijs als tekstballon op de hoek van het boek, licht gekanteld zoals een balloon in een strip. */}
+                    <div className="absolute -left-2 top-6 z-10 md:-left-8 md:top-12" style={{ transform: "rotate(-6deg)" }}>
+                        <MoleculeReveal delay={0.6}>
+                            <span className="tel-bubble text-lg">{priceLabel}</span>
+                        </MoleculeReveal>
+                    </div>
                     <div ref={bookRef} className="tel-float mx-auto w-full max-w-xl">
                         {/* Priority-beeld: de hero is het eerste wat je ziet, dus niet lazy. */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}

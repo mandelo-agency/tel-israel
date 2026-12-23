@@ -2,7 +2,6 @@
 
 import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { AtomButton } from "@/components/atoms/Button/AtomButton";
-import { AtomIcon } from "@/components/atoms/Icon/AtomIcon";
 import { MoleculeModal } from "@/components/molecules/Modal/MoleculeModal";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { gsap } from "@/lib/gsap-config";
@@ -12,8 +11,8 @@ import type { OrganismVideoFeatureProps } from "./propTypes";
 
 /**
  * Eén uitgelichte video tegelijk. Vimeo speelt in een modal af (met Lenis die de pagina stilzet).
- * De delen eronder zijn pillen: die wisselen de uitgelichte video met een clip-reveal. Facebook-delen blijven een
- * pil met een externe-link-icoon; ze openen op Facebook en krijgen geen ingebed frame.
+ * De delen eronder zijn pillen: die wisselen de uitgelichte video met een clip-reveal. Facebook-delen openen op hun
+ * ingevulde link in een nieuw tabblad en krijgen geen ingebed frame.
  * Boven de video volgt een "Speel af"-label de muis, alleen op apparaten met een muis.
  */
 export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
@@ -52,7 +51,7 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
         if (onControl !== overControl) setOverControl(onControl);
     }
 
-    const showCursor = hovering && canHover && isVimeo && !overControl && !modalOpen;
+    const showCursor = hovering && canHover && !overControl && !modalOpen;
 
     return (
         <div className="flex flex-col items-center gap-8">
@@ -65,11 +64,14 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
                 }}
                 onPointerMove={moveCursor}
                 onClick={(event) => {
-                    // Klik op het beeld speelt Vimeo af; knoppen en links daarbinnen doen hun eigen ding.
+                    // Klik op het beeld speelt de video af: Vimeo in de modal, Facebook op de ingevulde link.
+                    // Knoppen en links daarbinnen doen hun eigen ding.
                     const onControl = (event.target as HTMLElement).closest("a, button");
-                    if (isVimeo && !onControl) setModalOpen(true);
+                    if (onControl) return;
+                    if (isVimeo) setModalOpen(true);
+                    else if (video.facebookUrl) window.open(video.facebookUrl, "_blank", "noopener,noreferrer");
                 }}
-                className={cn("tel-panel tel-panel--orange relative aspect-video w-full overflow-hidden bg-tel-night text-white", isVimeo && "cursor-pointer")}
+                className="tel-panel tel-panel--orange relative aspect-video w-full cursor-pointer overflow-hidden bg-tel-night text-white"
             >
                 <div key={active} ref={layerRef} className="absolute inset-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,7 +103,6 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
                             variant="primary"
                             size="md"
                             aria-label={`${video.headline} bekijken op Facebook`}
-                            end={<AtomIcon name="external" size={12} />}
                         >
                             Bekijk op Facebook
                         </AtomButton>

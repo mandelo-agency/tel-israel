@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useLenis } from "@/components/providers/LenisProvider";
-import { MoleculeScrollProgress } from "@/components/molecules/ScrollProgress/MoleculeScrollProgress";
 import { getAnchorScroll } from "@/lib/anchor-scroll";
 import { cn } from "@/lib/utils";
 import type { OrganismTelNavProps } from "./propTypes";
@@ -86,7 +85,6 @@ export function OrganismTelNav({ brand, links, ctaLabel, ctaHref }: OrganismTelN
                     {ctaLabel}
                 </a>
             </div>
-            <MoleculeScrollProgress />
         </nav>
     );
 }

@@ -11,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 // Hoeveel een plaat per stapniveau kleiner wordt, en hoeveel procent van zijn hoogte hij omhoog schuift.
 const STACK_SHRINK = 0.05;
-const STACK_LIFT = 4;
+const STACK_LIFT = 6;
 
 /**
  * Vier stappen door het verhaal, elk met een stripplaat.
@@ -51,14 +51,18 @@ export function OrganismStepsSequence({ steps }: OrganismStepsSequenceProps) {
             },
         });
 
-        // Elke nieuwe plaat schuift in één tijdseenheid over de stapel heen. Tegelijk worden de platen eronder kleiner
-        // en schuiven ze omhoog, zodat de stapel in diepte oploopt: hoe verder terug, hoe kleiner.
+        // Elke volgende plaat staat eerst onder het beeld, in de rij, en schuift in één tijdseenheid helemaal omhoog over
+        // de stapel heen. Hij wordt niet afgesneden: de plaat is steeds volledig zichtbaar. Tegelijk worden de platen
+        // eronder kleiner en schuiven ze omhoog, zodat de stapel in diepte oploopt: hoe verder terug, hoe kleiner.
+        // De stapel staat gecentreerd: yPercent -50 is het midden van de stage. Alles beweegt via GSAP, zodat er maar
+        // één transformatie per plaat is.
+        panels.forEach((panel) => gsap.set(panel, { yPercent: -50 }));
         panels.slice(1).forEach((panel, k0) => {
             const k = k0 + 1;
-            tl.fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "none" }, k0);
+            tl.fromTo(panel, { yPercent: 160 }, { yPercent: -50, duration: 1, ease: "none" }, k0);
             for (let j = 0; j < k; j++) {
                 const depth = k - j;
-                tl.to(panels[j], { scale: 1 - STACK_SHRINK * depth, yPercent: -STACK_LIFT * depth, duration: 1, ease: "none" }, k0);
+                tl.to(panels[j], { scale: 1 - STACK_SHRINK * depth, yPercent: -50 - STACK_LIFT * depth, duration: 1, ease: "none" }, k0);
             }
         });
 
@@ -78,7 +82,7 @@ export function OrganismStepsSequence({ steps }: OrganismStepsSequenceProps) {
                         ref={(el) => {
                             panelRefs.current[i] = el;
                         }}
-                        className="tel-panel absolute left-1/2 top-[12svh] h-[60svh] w-auto origin-top -translate-x-1/2 overflow-hidden bg-tel-grey"
+                        className="tel-panel absolute left-1/2 top-1/2 h-[60svh] w-auto origin-center -translate-x-1/2 overflow-hidden bg-tel-grey"
                         style={{ aspectRatio: "4 / 5", zIndex: i + 1 }}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
