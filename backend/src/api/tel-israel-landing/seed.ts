@@ -15,10 +15,9 @@ export const telIsraelLandingSeed = {
   heroText: "Een stripboek voor jongeren, door Danker Jan Oreel en André Diepenbroek.",
   heroButtonLabel: "Bestel het boek",
 
-  intro:
-    "Een midweek naar Israël. Dat wil elke jongere wel. Julia, Noa, Aron en Frank hebben deze buitenkans gekregen als prijs voor hun schoolproject.",
+  intro: "Een midweek naar Israël, als prijs voor hun schoolproject. Dat wil elke jongere wel.",
   body:
-    "In Israël ontmoeten ze de archeoloog David Horowitz. Hij is hun gids op een bijzondere reis; een tocht door het land en door de tijd. De vier jongeren maken kennis met koningen als David en Hizkia. Ze ontmoeten politieke leiders als Theodor Herzl en David Ben-Goerion, maar vooral ook gewone mensen. De belevenissen tijdens de reis worden verteld aan de hand van prachtige striptekeningen die Danker Jan Oreel maakte. André Diepenbroek schreef een boeiend scenario. Fraai ontworpen tijdlijnen geven een goed historisch overzicht.",
+    "Archeoloog David Horowitz neemt Julia, Noa, Aron en Frank mee door het land en door de tijd. Ze ontmoeten koningen, politieke leiders en gewone mensen. Danker Jan Oreel tekende de belevenissen; André Diepenbroek schreef het scenario.",
   overviewHeading: { eyebrow: "Over het boek", heading: "Een reis door het land en door de tijd." },
   benefits: [
     { title: "Vier jongeren, één reis", text: "Julia, Noa, Aron en Frank winnen een midweek naar Israël als prijs voor hun schoolproject." },
