@@ -162,7 +162,7 @@ export function OrganismOrderForm({ prices, coverImage, coverAlt }: OrganismOrde
                             required
                             value={quantity}
                             onChange={(e) => setQuantity(Number(e.target.value))}
-                            className={cn(inputClass, "w-24 text-center")}
+                            className={cn(inputClass, "h-[52px] w-24 text-center")}
                         />
                         <AtomIconButton icon="plus" label="Een exemplaar meer" variant="grey" size="md" onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))} />
                     </div>

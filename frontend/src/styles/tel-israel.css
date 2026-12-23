@@ -151,3 +151,17 @@
 .tel-landing .tel-title-ink {
     text-shadow: 5px 5px 0 var(--color-tel-night);
 }
+
+/* Eén knopmaat op de landing: elke knop en icoonknop is even hoog, ook de primaire CTA's, de pills en de pijltjes. */
+.tel-landing .btn {
+    height: 52px;
+}
+
+.tel-landing .btn--lg {
+    min-width: 184px;
+    padding: 0 28px;
+}
+
+.tel-landing .icon-btn {
+    --ib-size: 52px;
+}
