@@ -21,6 +21,17 @@
     text-wrap: balance;
 }
 
+/* Bronpillen: rijen even vol (3+4 i.p.v. 5+2). Oudere browsers houden gewoon wrap. */
+.tel-landing .tel-pill-row {
+    flex-wrap: wrap;
+}
+
+@supports (flex-wrap: balance) {
+    .tel-landing .tel-pill-row {
+        flex-wrap: balance;
+    }
+}
+
 /* Alinea's en quotes op de landing: even lange regels, geen losse woorden aan het eind. */
 .tel-landing :is(p, blockquote) {
     text-wrap: balance;

@@ -115,7 +115,7 @@ export function OrganismTestimonials({ reviews }: OrganismTestimonialsProps) {
             onFocusCapture={() => setPaused(true)}
             onBlurCapture={() => setPaused(false)}
         >
-            <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Kies een bron">
+            <div className="tel-pill-row flex justify-center gap-3" role="group" aria-label="Kies een bron">
                 {reviews.map((item, i) => {
                     const selected = i === index;
                     return (
