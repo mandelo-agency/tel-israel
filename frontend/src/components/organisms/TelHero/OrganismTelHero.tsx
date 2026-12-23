@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { MoleculeReveal } from "@/components/molecules/Reveal/MoleculeReveal";
 import { MoleculeSplitHeading } from "@/components/molecules/SplitHeading/MoleculeSplitHeading";
 import { AtomButton } from "@/components/atoms/Button/AtomButton";
+import { OrganismStripFigures } from "@/components/organisms/StripFigures/OrganismStripFigures";
 import { gsap } from "@/lib/gsap-config";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { OrganismTelHeroProps } from "./propTypes";
@@ -14,9 +15,9 @@ const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 /**
  * Hero: het verloop en de korrel schuiven langzaam mee met de scroll (parallax), het boek zweeft en gaat
  * de andere kant op. De titel komt regel voor regel binnen en de prijs schuift in als pil.
- * De stripfiguren staan niet meer hier: die horen bij de sectie eronder (OrganismStripFigures).
+ * De stripfiguren onderin liggen achter de sectie eronder, die er overheen schuift.
  */
-export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref, priceLabel, image, imageAlt }: OrganismTelHeroProps) {
+export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref, priceLabel, image, imageAlt, figureImage, figureAlt }: OrganismTelHeroProps) {
     const sectionRef = useRef<HTMLElement>(null);
     const bgRef = useRef<HTMLDivElement>(null);
     const bookRef = useRef<HTMLDivElement>(null);
@@ -42,6 +43,8 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
                 <div className="tel-halftone--light absolute inset-0 opacity-60" />
                 <div className="absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
             </div>
+
+            <OrganismStripFigures image={figureImage} alt={figureAlt} />
 
             <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">
                 <div className="relative z-30 flex flex-col items-center gap-6 text-center md:col-span-5">

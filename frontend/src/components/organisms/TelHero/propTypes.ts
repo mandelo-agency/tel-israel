@@ -7,4 +7,7 @@ export type OrganismTelHeroProps = {
     priceLabel: string;
     image: string;
     imageAlt: string;
+    /** De stripfiguren, onderin de hero achter de sectie eronder. */
+    figureImage: string;
+    figureAlt: string;
 };

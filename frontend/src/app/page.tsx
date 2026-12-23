@@ -6,7 +6,6 @@ import { formatEuro } from "@/lib/order-schema";
 import { OrganismTelNav } from "@/components/organisms/TelNav/OrganismTelNav";
 import { OrganismTelHero } from "@/components/organisms/TelHero/OrganismTelHero";
 import { OrganismIntroText } from "@/components/organisms/IntroText/OrganismIntroText";
-import { OrganismStripFigures } from "@/components/organisms/StripFigures/OrganismStripFigures";
 import { OrganismStepsSequence } from "@/components/organisms/StepsSequence/OrganismStepsSequence";
 import { OrganismVideoFeature } from "@/components/organisms/VideoFeature/OrganismVideoFeature";
 import { OrganismTestimonials } from "@/components/organisms/Testimonials/OrganismTestimonials";
@@ -77,14 +76,14 @@ export default async function HomePage() {
                 priceLabel={`vanaf ${formatEuro(content.prices.softcover)}`}
                 image={content.heroImage}
                 imageAlt="Voorkant van het stripboek Tel Israël"
+                figureImage={content.figureImage}
+                figureAlt="Julia, Noa, Aron en Frank met hun gids David Horowitz"
             />
 
             <OrganismTelNav brand="Tel Israël" links={navLinks} ctaLabel="Bestel" ctaHref="#bestellen" />
 
             {/* Over het boek: de intro kleurt in terwijl je scrolt, daarna de vier stappen door het verhaal. */}
             <section id="over-het-boek" className="relative z-20 scroll-mt-24 bg-white pt-24">
-                {/* De stripfiguren staan op de bovenrand van deze sectie en schuiven met de parallax uit beeld. */}
-                <OrganismStripFigures image={content.figureImage} alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" />
                 <div className="tel-wrap flex flex-col items-center gap-10 text-center">
                     <div className="flex flex-col items-center gap-4">
                         <span className={eyebrow}>{content.overviewHeading.eyebrow}</span>
@@ -144,7 +143,7 @@ export default async function HomePage() {
                 </div>
             )}
 
-            <section id="specificaties" className="relative z-10 scroll-mt-24 bg-tel-night py-24 text-white">
+            <section id="specificaties" className="tel-stage relative z-10 scroll-mt-24 py-24">
                 <OrganismSpecTable
                     header={
                         <div className="flex flex-col items-center gap-4 text-center">
@@ -160,7 +159,7 @@ export default async function HomePage() {
                 />
             </section>
 
-            <section id="bestellen" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
+            <section id="bestellen" className="tel-stage relative z-10 scroll-mt-24 py-24">
                 <div className="tel-wrap flex flex-col items-center gap-3 text-center">
                     <span className={eyebrow}>{content.orderHeading.eyebrow}</span>
                     <MoleculeSplitHeading text={content.orderHeading.heading} className="font-heading text-3xl font-semibold md:text-4xl" />
@@ -170,7 +169,7 @@ export default async function HomePage() {
                 </div>
             </section>
 
-            <section className="relative z-10 bg-white">
+            <div className="relative z-10">
                 <OrganismCta
                     eyebrow={content.cta.eyebrow}
                     title={content.cta.title}
@@ -181,9 +180,9 @@ export default async function HomePage() {
                     coverImage={content.coverImage}
                     coverAlt="Omslag van Tel Israël, Het verhaal van de Joodse staat"
                 />
-            </section>
+            </div>
 
-            <section id="contact" className="relative z-10 scroll-mt-24 bg-white py-24">
+            <section id="contact" className="tel-stage relative z-10 scroll-mt-24 py-24">
                 <OrganismContactCta
                     eyebrow={content.contact.heading.eyebrow}
                     heading={content.contact.heading.heading}
