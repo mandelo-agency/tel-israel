@@ -20,7 +20,7 @@ export function OrganismStripFigures({ image, alt }: OrganismStripFiguresProps) 
         const tween = gsap.fromTo(
             figure,
             { yPercent: 0 },
-            { yPercent: -100, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true } },
+            { yPercent: -20, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true } },
         );
         return () => {
             tween.scrollTrigger?.kill();
