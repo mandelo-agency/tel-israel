@@ -14,24 +14,21 @@ const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 /**
  * Hero: het verloop en de korrel schuiven langzaam mee met de scroll (parallax), het boek zweeft en gaat
  * de andere kant op. De titel komt regel voor regel binnen en de prijs schuift in als pil.
+ * De stripfiguren staan niet meer hier: die horen bij de sectie eronder (OrganismStripFigures).
  */
-export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref, priceLabel, image, imageAlt, figureImage, figureAlt }: OrganismTelHeroProps) {
+export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref, priceLabel, image, imageAlt }: OrganismTelHeroProps) {
     const sectionRef = useRef<HTMLElement>(null);
     const bgRef = useRef<HTMLDivElement>(null);
     const bookRef = useRef<HTMLDivElement>(null);
-    const figureRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (prefersReducedMotion() || !sectionRef.current) return;
         const scrollTrigger = { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true };
         const bg = gsap.to(bgRef.current, { yPercent: 18, ease: "none", scrollTrigger });
         const book = gsap.to(bookRef.current, { yPercent: -10, ease: "none", scrollTrigger });
-        // De figuren schuiven sneller dan het boek en de achtergrond: zo ontstaat de gelaagdheid.
-        const figure = gsap.to(figureRef.current, { yPercent: -16, ease: "none", scrollTrigger });
         return () => {
             bg.kill();
             book.kill();
-            figure.kill();
         };
     }, []);
 
@@ -44,12 +41,6 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
             <div ref={bgRef} aria-hidden className="pointer-events-none absolute -inset-y-[10%] inset-x-0">
                 <div className="tel-halftone--light absolute inset-0 opacity-60" />
                 <div className="absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
-            </div>
-
-            {/* Stripfiguren: achter de tekst, voor het boek. Geen schaduw; de parallax zit op de wrapper. */}
-            <div ref={figureRef} aria-hidden={false} className="pointer-events-none absolute inset-x-0 z-20 flex justify-center" style={{ bottom: "-8vh" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={figureImage} alt={figureAlt} className="h-auto w-[min(72vw,560px)] max-w-none md:w-[min(40vw,560px)]" />
             </div>
 
             <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">

@@ -7,7 +7,4 @@ export type OrganismTelHeroProps = {
     priceLabel: string;
     image: string;
     imageAlt: string;
-    /** De stripfiguren, onderin de hero. Schuiven met een eigen parallax-snelheid. */
-    figureImage: string;
-    figureAlt: string;
 };

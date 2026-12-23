@@ -6,6 +6,7 @@ import { formatEuro } from "@/lib/order-schema";
 import { OrganismTelNav } from "@/components/organisms/TelNav/OrganismTelNav";
 import { OrganismTelHero } from "@/components/organisms/TelHero/OrganismTelHero";
 import { OrganismIntroText } from "@/components/organisms/IntroText/OrganismIntroText";
+import { OrganismStripFigures } from "@/components/organisms/StripFigures/OrganismStripFigures";
 import { OrganismStepsSequence } from "@/components/organisms/StepsSequence/OrganismStepsSequence";
 import { OrganismVideoFeature } from "@/components/organisms/VideoFeature/OrganismVideoFeature";
 import { OrganismTestimonials } from "@/components/organisms/Testimonials/OrganismTestimonials";
@@ -76,14 +77,14 @@ export default async function HomePage() {
                 priceLabel={`vanaf ${formatEuro(content.prices.softcover)}`}
                 image={content.heroImage}
                 imageAlt="Voorkant van het stripboek Tel Israël"
-                figureImage={content.figureImage}
-                figureAlt="Julia, Noa, Aron en Frank met hun gids David Horowitz"
             />
 
             <OrganismTelNav brand="Tel Israël" links={navLinks} ctaLabel="Bestel" ctaHref="#bestellen" />
 
             {/* Over het boek: de intro kleurt in terwijl je scrolt, daarna de vier stappen door het verhaal. */}
             <section id="over-het-boek" className="relative z-20 scroll-mt-24 bg-white pt-24">
+                {/* De stripfiguren staan op de bovenrand van deze sectie en schuiven met de parallax uit beeld. */}
+                <OrganismStripFigures image={content.figureImage} alt="Julia, Noa, Aron en Frank met hun gids David Horowitz" />
                 <div className="tel-wrap flex flex-col items-center gap-10 text-center">
                     <div className="flex flex-col items-center gap-4">
                         <span className={eyebrow}>{content.overviewHeading.eyebrow}</span>
