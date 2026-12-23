@@ -60,7 +60,7 @@ export function OrganismStepsSequence({ steps }: OrganismStepsSequenceProps) {
                 <ol className="flex flex-col gap-24 md:col-span-7">
                     {steps.map((step, i) => (
                         <li key={step.title} data-index={i} ref={(el) => void (panelRefs.current[i] = el)}>
-                            <MoleculeReveal className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-tel-grey">
+                            <MoleculeReveal className="tel-panel relative aspect-[4/5] w-full overflow-hidden bg-tel-grey">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={step.image} alt={step.alt} loading={i === 0 ? "eager" : "lazy"} className="h-full w-full object-cover" />
                             </MoleculeReveal>
@@ -79,7 +79,7 @@ export function OrganismStepsSequence({ steps }: OrganismStepsSequenceProps) {
                     <li key={step.title} className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
                         <MoleculeReveal
                             className={cn(
-                                "relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-tel-grey md:col-span-6 md:aspect-[4/4.6]",
+                                "tel-panel relative aspect-[4/5] w-full overflow-hidden bg-tel-grey md:col-span-6 md:aspect-[4/4.6]",
                                 imageRight && "md:order-2",
                             )}
                         >

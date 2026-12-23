@@ -38,12 +38,13 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
             style={{ background: "linear-gradient(115deg, #152541 0%, #254172 30%, #0397ff 66%, #eef8ff 100%)" }}
         >
             <div ref={bgRef} aria-hidden className="pointer-events-none absolute -inset-y-[10%] inset-x-0">
+                <div className="tel-halftone--light absolute inset-0 opacity-60" />
                 <div className="absolute inset-0 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
             </div>
 
             <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">
                 <div className="flex flex-col gap-6 md:col-span-5">
-                    <MoleculeSplitHeading as="h1" text={title} className="font-heading text-6xl font-semibold leading-[1.02] tracking-tight text-white md:text-8xl xl:text-[7.5rem]" />
+                    <MoleculeSplitHeading as="h1" text={title} className="tel-title-ink font-heading text-6xl font-semibold leading-[1.02] tracking-tight text-white md:text-8xl xl:text-[7.5rem]" />
                     <MoleculeReveal delay={0.25}>
                         <p className="max-w-sm text-lg leading-relaxed text-white/85">
                             {subtitle}. {text}
@@ -56,7 +57,7 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
                             </AtomButton>
                         </MoleculeReveal>
                         <MoleculeReveal from="left" delay={0.6}>
-                            <span className="inline-flex items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-tel-night shadow-lg">{priceLabel}</span>
+                            <span className="tel-bubble text-sm">{priceLabel}</span>
                         </MoleculeReveal>
                     </div>
                 </div>

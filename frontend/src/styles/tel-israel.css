@@ -65,3 +65,89 @@
         overflow-x: auto !important;
     }
 }
+
+/*
+ * Stripvorm: de pagina is een stripblad. Vierkante panelen met een inktlijn, een harde schaduw in plaats van een zachte,
+ * rasterpunten in plaats van vlakken, en bijschriften en tekstballonnen. Alleen bestaande kleurtokens; geen nieuwe.
+ */
+.tel-landing .tel-halftone {
+    background-image: radial-gradient(circle, rgb(21 37 65 / 0.14) 1.1px, transparent 1.7px);
+    background-size: 10px 10px;
+}
+
+.tel-landing .tel-halftone--light {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.14) 1.1px, transparent 1.7px);
+    background-size: 10px 10px;
+}
+
+/* Paneel: vierkant, met inktlijn en een harde schaduw. */
+.tel-landing .tel-panel {
+    border: 3px solid var(--color-tel-night);
+    box-shadow: 10px 10px 0 var(--color-tel-night);
+}
+
+.tel-landing .tel-panel--orange {
+    box-shadow: 10px 10px 0 var(--color-tel-orange);
+}
+
+/* Bijschrift van de verteller: een klein vakje boven de koppen. */
+.tel-landing .tel-caption {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    padding: 0.3rem 0.9rem;
+    border: 3px solid var(--color-tel-night);
+    background-color: #fff;
+    color: var(--color-tel-night);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    line-height: 1.2;
+    box-shadow: 5px 5px 0 var(--color-tel-orange);
+}
+
+.tel-landing .tel-caption--dark {
+    border-color: #fff;
+    background-color: var(--color-tel-night);
+    color: #fff;
+    box-shadow: 5px 5px 0 var(--color-tel-orange);
+}
+
+/* Tekstballon: afgeronde vorm met een staart naar onder. */
+.tel-landing .tel-bubble {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.2rem;
+    border: 3px solid var(--color-tel-night);
+    border-radius: 28px;
+    background-color: #fff;
+    color: var(--color-tel-night);
+    font-weight: 700;
+    box-shadow: 6px 6px 0 var(--color-tel-night);
+}
+
+.tel-landing .tel-bubble::after {
+    content: "";
+    position: absolute;
+    left: 30px;
+    top: 100%;
+    border: 14px solid transparent;
+    border-top: 16px solid var(--color-tel-night);
+    border-bottom: 0;
+}
+
+.tel-landing .tel-bubble::before {
+    content: "";
+    position: absolute;
+    left: 33px;
+    top: calc(100% - 3px);
+    z-index: 1;
+    border: 11px solid transparent;
+    border-top: 13px solid #fff;
+    border-bottom: 0;
+}
+
+/* Titel met een harde, donkere schaduw zoals in de titelbalk van een strip. */
+.tel-landing .tel-title-ink {
+    text-shadow: 5px 5px 0 var(--color-tel-night);
+}

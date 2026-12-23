@@ -68,7 +68,7 @@ export function OrganismPagesTrack({ pages, header }: OrganismPagesTrackProps) {
                                 type="button"
                                 onClick={() => setOpenIndex(i)}
                                 aria-label={`Bekijk pagina ${i + 1} groot`}
-                                className="group relative shrink-0 cursor-zoom-in overflow-hidden rounded-2xl bg-tel-grey shadow-xl"
+                                className="tel-panel group relative shrink-0 cursor-zoom-in overflow-hidden bg-tel-grey"
                             >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img

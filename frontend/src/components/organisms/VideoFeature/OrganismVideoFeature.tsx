@@ -71,7 +71,7 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
                     const onControl = (event.target as HTMLElement).closest("a, button");
                     if (isVimeo && !onControl) setModalOpen(true);
                 }}
-                className={cn("relative aspect-video overflow-hidden rounded-3xl bg-tel-night text-white", isVimeo && "cursor-pointer")}
+                className={cn("tel-panel tel-panel--orange relative aspect-video overflow-hidden bg-tel-night text-white", isVimeo && "cursor-pointer")}
             >
                 <div key={active} ref={layerRef} className="absolute inset-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

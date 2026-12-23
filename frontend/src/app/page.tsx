@@ -37,8 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Gedeelde stijlen van de koppen: de pil boven een sectie, licht of donker.
-const eyebrow = "inline-flex w-fit items-center rounded-full bg-tel-blue/10 px-4 py-1.5 text-sm font-semibold text-tel-blue";
-const eyebrowDark = "inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-tel-orange";
+const eyebrow = "tel-caption";
+const eyebrowDark = "tel-caption tel-caption--dark";
 
 const navLinks = [
     { label: "Over het boek", href: "#over-het-boek" },
@@ -105,7 +105,7 @@ export default async function HomePage() {
                 </MoleculeReveal>
             </section>
 
-            <section id="videos" className="relative z-10 scroll-mt-24 overflow-x-clip bg-tel-grey py-24">
+            <section id="videos" className="tel-halftone relative z-10 scroll-mt-24 overflow-x-clip bg-tel-grey py-24">
                 <div className="tel-wrap flex flex-col gap-3">
                     <span className={eyebrow}>{content.videosHeading.eyebrow}</span>
                     <MoleculeSplitHeading text={content.videosHeading.heading} accent={["in beweging"]} className="font-heading text-3xl font-semibold md:text-4xl" />
@@ -115,7 +115,7 @@ export default async function HomePage() {
                 </div>
             </section>
 
-            <section id="recensies" className="relative z-10 scroll-mt-24 overflow-x-clip bg-tel-deep py-24 text-white">
+            <section id="recensies" className="tel-halftone--light relative z-10 scroll-mt-24 overflow-x-clip bg-tel-deep py-24 text-white">
                 <div className="tel-wrap flex flex-col gap-3">
                     <span className={eyebrowDark}>{content.reviewsHeading.eyebrow}</span>
                     <MoleculeSplitHeading text={content.reviewsHeading.heading} className="font-heading text-3xl font-semibold md:text-4xl" />

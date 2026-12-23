@@ -153,7 +153,7 @@ export function OrganismTestimonials({ reviews, image, imageAlt }: OrganismTesti
                 })}
             </div>
 
-            <div className="grid min-h-[30rem] overflow-hidden rounded-3xl md:grid-cols-[5fr_7fr]">
+            <div className="tel-panel tel-panel--orange grid min-h-[30rem] overflow-hidden md:grid-cols-[5fr_7fr]">
                 <MoleculeReveal as="figure" from="left" className="relative m-0 min-h-80 bg-white md:min-h-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={image} alt={imageAlt} loading="lazy" draggable={false} className="absolute inset-0 h-full w-full select-none object-contain p-10" />
