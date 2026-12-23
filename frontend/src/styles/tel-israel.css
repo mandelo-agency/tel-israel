@@ -21,6 +21,11 @@
     text-wrap: balance;
 }
 
+/* Alinea's en quotes op de landing: even lange regels, geen losse woorden aan het eind. */
+.tel-landing :is(p, blockquote) {
+    text-wrap: balance;
+}
+
 /* Het boek in de hero zweeft; de pointer-tilt op de afbeelding zelf blijft apart. */
 .tel-float {
     animation: tel-float 7s var(--ease-signature) infinite;

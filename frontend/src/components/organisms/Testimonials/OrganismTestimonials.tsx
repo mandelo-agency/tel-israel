@@ -139,7 +139,8 @@ export function OrganismTestimonials({ reviews }: OrganismTestimonialsProps) {
                                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-tel-orange font-heading text-sm text-white">
                                     {item.by.charAt(0)}
                                 </span>
-                                <span className="max-w-44 truncate">{item.by}</span>
+                                {/* Geen truncate: de tekst-roll van de knop wordt door overflow in het label geknipt. */}
+                                <span className="whitespace-nowrap">{item.by}</span>
                             </span>
                         </AtomButton>
                     );
