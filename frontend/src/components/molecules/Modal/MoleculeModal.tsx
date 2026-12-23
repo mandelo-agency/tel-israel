@@ -59,8 +59,9 @@ export function MoleculeModal({ open, onClose, label, children, className }: Mol
             )}
         >
             {open && children}
-            <div className="absolute right-4 top-4 z-10 md:-right-5 md:-top-5">
-                <AtomIconButton icon="close" label="Sluit" variant="light" size="md" onClick={() => dialogRef.current?.close()} />
+            {/* Binnen de rand van het venster, zodat de knop niet half in de achtergrond hangt. */}
+            <div className="absolute right-3 top-3 z-10 md:right-4 md:top-4">
+                <AtomIconButton icon="close" label="Sluit" variant="green" size="md" onClick={() => dialogRef.current?.close()} />
             </div>
         </dialog>
     );

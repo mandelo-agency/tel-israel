@@ -9,6 +9,10 @@ import type { OrganismStepsSequenceProps } from "./propTypes";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+// Hoeveel een plaat per stapniveau kleiner wordt, en hoeveel procent van zijn hoogte hij omhoog schuift.
+const STACK_SHRINK = 0.05;
+const STACK_LIFT = 4;
+
 /**
  * Vier stappen door het verhaal, elk met een stripplaat.
  *
@@ -47,9 +51,15 @@ export function OrganismStepsSequence({ steps }: OrganismStepsSequenceProps) {
             },
         });
 
-        // Elke plaat na de eerste schuift in één tijdseenheid over de vorige heen.
-        panels.slice(1).forEach((panel, i) => {
-            tl.fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "none" }, i);
+        // Elke nieuwe plaat schuift in één tijdseenheid over de stapel heen. Tegelijk worden de platen eronder kleiner
+        // en schuiven ze omhoog, zodat de stapel in diepte oploopt: hoe verder terug, hoe kleiner.
+        panels.slice(1).forEach((panel, k0) => {
+            const k = k0 + 1;
+            tl.fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "none" }, k0);
+            for (let j = 0; j < k; j++) {
+                const depth = k - j;
+                tl.to(panels[j], { scale: 1 - STACK_SHRINK * depth, yPercent: -STACK_LIFT * depth, duration: 1, ease: "none" }, k0);
+            }
         });
 
         return () => {
@@ -68,7 +78,7 @@ export function OrganismStepsSequence({ steps }: OrganismStepsSequenceProps) {
                         ref={(el) => {
                             panelRefs.current[i] = el;
                         }}
-                        className="tel-panel absolute left-1/2 top-[8svh] h-[72svh] w-auto -translate-x-1/2 overflow-hidden bg-tel-grey"
+                        className="tel-panel absolute left-1/2 top-[12svh] h-[60svh] w-auto origin-top -translate-x-1/2 overflow-hidden bg-tel-grey"
                         style={{ aspectRatio: "4 / 5", zIndex: i + 1 }}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}

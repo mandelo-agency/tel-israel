@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AtomIconButton } from "@/components/atoms/IconButton/AtomIconButton";
 import { MoleculeModal } from "@/components/molecules/Modal/MoleculeModal";
-import { gsap, ScrollTrigger } from "@/lib/gsap-config";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { OrganismPagesTrackProps } from "./propTypes";
 
@@ -25,20 +24,36 @@ export function OrganismPagesTrack({ pages, header }: OrganismPagesTrackProps) {
         const track = trackRef.current;
         if (!wrap || !sticky || !track || prefersReducedMotion()) return;
 
+        // Vaste stage zonder ScrollTrigger-pin: de sectie krijgt de hoogte van de scroll-afstand (vensterhoogte + de
+        // breedte die de strip buiten beeld heeft), de stage blijft met CSS `sticky` vast staan. Bij elke scroll wordt
+        // de voortgang uit de positie van de sectie gelezen. De strip begint links uitgeschoven en eindigt op 0, dus
+        // de pagina's schuiven van links naar rechts.
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-        const tween = gsap.to(track, { x: () => -distance(), ease: "none" });
-        const trigger = ScrollTrigger.create({
-            trigger: wrap,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: sticky,
-            animation: tween,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-        });
+        let frame = 0;
+        const update = () => {
+            const travel = distance();
+            wrap.style.height = `${window.innerHeight + travel}px`;
+            const top = wrap.getBoundingClientRect().top;
+            const progress = travel === 0 ? 1 : Math.min(1, Math.max(0, -top / travel));
+            track.style.transform = `translate3d(${-travel * (1 - progress)}px, 0, 0)`;
+        };
+        const schedule = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule);
+        // Beelden laden lui en lettertypen wisselen van hoogte: na elk van die momenten opnieuw meten.
+        document.addEventListener("load", schedule, true);
+        void document.fonts?.ready.then(schedule);
         return () => {
-            trigger.kill();
-            tween.kill();
+            window.removeEventListener("scroll", schedule);
+            window.removeEventListener("resize", schedule);
+            document.removeEventListener("load", schedule, true);
+            cancelAnimationFrame(frame);
+            wrap.style.height = "";
+            track.style.transform = "";
         };
     }, []);
 
@@ -57,7 +72,7 @@ export function OrganismPagesTrack({ pages, header }: OrganismPagesTrackProps) {
 
     return (
         <div ref={wrapRef} className="tel-pages relative">
-            <div ref={stickyRef} className="tel-pages__sticky flex min-h-svh flex-col justify-center gap-10 overflow-hidden py-20">
+            <div ref={stickyRef} className="tel-pages__sticky sticky top-0 flex min-h-svh flex-col justify-center gap-10 overflow-hidden py-20">
                 {header}
 
                 <div className="tel-pages__scroller overflow-x-auto md:overflow-visible">

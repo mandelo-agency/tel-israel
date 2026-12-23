@@ -176,15 +176,35 @@
     min-width: 12.5rem;
 }
 
-/* Pills: de voortgangsvulling en de achtergrond blijven binnen de ronde rand. Geen schaalveer bij hover. */
+/*
+ * Pills (de 1/2/3-keuze onder de video's). Drie staten, die elkaar niet bijten:
+ * - niet-actief: wit vlak met een navy inktrand;
+ * - actief (aria-pressed): navy vlak met witte tekst;
+ * - hover of focus: het vlak wordt oranje, de tekst navy, ook op een actieve pil.
+ * De vulling blijft binnen de ronde rand en er is geen schaalveer.
+ */
 .tel-landing .tel-pill {
     overflow: hidden;
     --btn-scale-hover: 1;
-    --btn-fill-hover: rgb(255 255 255 / 0.14);
+    --btn-fill: #fff;
+    --btn-fill-hover: var(--color-tel-orange);
+    --btn-text: var(--color-tel-night);
+    --btn-text-hover: var(--color-tel-night);
+    --btn-border: var(--color-tel-night);
+}
+
+.tel-landing .tel-pill[aria-pressed="true"] {
+    --btn-fill: var(--color-tel-night);
+    --btn-text: #fff;
 }
 
 .tel-landing .tel-pill::before {
     inset: 0;
+    border-width: 3px;
+}
+
+.tel-landing .tel-pill:is(:hover, :focus-visible)::before {
+    border-color: var(--color-tel-night);
 }
 
 /* Labels: rustig. Een dun vakje zonder schaduw, geen grote tekst. */

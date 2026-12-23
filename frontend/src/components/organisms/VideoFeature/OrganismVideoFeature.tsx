@@ -20,6 +20,7 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
     const [active, setActive] = useState(0);
     const [modalOpen, setModalOpen] = useState(false);
     const [hovering, setHovering] = useState(false);
+    const [overControl, setOverControl] = useState(false);
     // Het "Speel af"-label past alleen bij een muis; op touch is het overbodig.
     const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
     const stageRef = useRef<HTMLDivElement>(null);
@@ -40,22 +41,28 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
     }, [active]);
 
     // Het label volgt de muis zonder vertraging: de positie wordt direct gezet, niet uitgesmeerd.
+    // Boven een knop of link op het beeld verdwijnt het: die knop heeft zijn eigen actie.
     function moveCursor(event: PointerEvent<HTMLDivElement>) {
         const stage = stageRef.current;
         const label = cursorRef.current;
         if (!stage || !label) return;
         const rect = stage.getBoundingClientRect();
         label.style.transform = `translate(${event.clientX - rect.left}px, ${event.clientY - rect.top}px)`;
+        const onControl = Boolean((event.target as HTMLElement).closest("a, button"));
+        if (onControl !== overControl) setOverControl(onControl);
     }
 
-    const showCursor = hovering && canHover && isVimeo;
+    const showCursor = hovering && canHover && isVimeo && !overControl && !modalOpen;
 
     return (
         <div className="flex flex-col items-center gap-8">
             <div
                 ref={stageRef}
                 onPointerEnter={() => setHovering(true)}
-                onPointerLeave={() => setHovering(false)}
+                onPointerLeave={() => {
+                    setHovering(false);
+                    setOverControl(false);
+                }}
                 onPointerMove={moveCursor}
                 onClick={(event) => {
                     // Klik op het beeld speelt Vimeo af; knoppen en links daarbinnen doen hun eigen ding.
