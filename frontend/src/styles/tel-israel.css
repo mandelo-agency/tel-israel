@@ -165,3 +165,41 @@
 .tel-landing .icon-btn {
     --ib-size: 52px;
 }
+
+/* Eén knopmaat op de landing: alle knoppen even hoog en even breed (behalve de pills, die passen zich aan). */
+.tel-landing .btn {
+    height: 3.25rem;
+    font-size: 0.95rem;
+}
+
+.tel-landing .btn:not(.tel-pill) {
+    min-width: 12.5rem;
+}
+
+/* Pills: de voortgangsvulling en de achtergrond blijven binnen de ronde rand. Geen schaalveer bij hover. */
+.tel-landing .tel-pill {
+    overflow: hidden;
+    --btn-scale-hover: 1;
+    --btn-fill-hover: rgb(255 255 255 / 0.14);
+}
+
+.tel-landing .tel-pill::before {
+    inset: 0;
+}
+
+/* Labels: rustig. Een dun vakje zonder schaduw, geen grote tekst. */
+.tel-landing .tel-caption {
+    padding: 0.2rem 0.7rem;
+    border-width: 2px;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.tel-landing .tel-caption--dark {
+    box-shadow: none;
+}
+
+/* Titel-schaduw een tikje zachter, zodat de kop niet schreeuwt. */
+.tel-landing .tel-title-ink {
+    text-shadow: 3px 3px 0 var(--color-tel-night);
+}

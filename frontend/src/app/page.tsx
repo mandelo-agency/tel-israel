@@ -82,12 +82,12 @@ export default async function HomePage() {
 
             {/* Over het boek: de intro kleurt in terwijl je scrolt, daarna de vier stappen door het verhaal. */}
             <section id="over-het-boek" className="relative z-20 scroll-mt-24 bg-white pt-24">
-                <div className="tel-wrap grid gap-12 md:grid-cols-12">
-                    <div className="flex flex-col gap-4 md:col-span-4">
+                <div className="tel-wrap flex flex-col items-center gap-10 text-center">
+                    <div className="flex flex-col items-center gap-4">
                         <span className={eyebrow}>{content.overviewHeading.eyebrow}</span>
                         <MoleculeSplitHeading text={content.overviewHeading.heading} accent={["door de tijd."]} className="font-heading text-3xl font-semibold leading-tight md:text-4xl" />
                     </div>
-                    <div className="flex flex-col gap-8 md:col-span-8">
+                    <div className="flex max-w-3xl flex-col items-center gap-8">
                         <OrganismIntroText text={content.intro} className="font-medium text-tel-night" />
                         <MoleculeReveal delay={0.1}>
                             <p className="leading-relaxed text-tel-grey-700">{content.body}</p>
@@ -106,7 +106,7 @@ export default async function HomePage() {
             </section>
 
             <section id="videos" className="tel-halftone relative z-10 scroll-mt-24 overflow-x-clip bg-tel-grey py-24">
-                <div className="tel-wrap flex flex-col gap-3">
+                <div className="tel-wrap flex flex-col items-center gap-3 text-center">
                     <span className={eyebrow}>{content.videosHeading.eyebrow}</span>
                     <MoleculeSplitHeading text={content.videosHeading.heading} accent={["in beweging"]} className="font-heading text-3xl font-semibold md:text-4xl" />
                 </div>
@@ -116,12 +116,12 @@ export default async function HomePage() {
             </section>
 
             <section id="recensies" className="tel-halftone--light relative z-10 scroll-mt-24 overflow-x-clip bg-tel-deep py-24 text-white">
-                <div className="tel-wrap flex flex-col gap-3">
+                <div className="tel-wrap flex flex-col items-center gap-3 text-center">
                     <span className={eyebrowDark}>{content.reviewsHeading.eyebrow}</span>
                     <MoleculeSplitHeading text={content.reviewsHeading.heading} className="font-heading text-3xl font-semibold md:text-4xl" />
                 </div>
                 <div className="mt-12">
-                    <OrganismTestimonials reviews={content.reviews} image={content.heroImage} imageAlt="Voorkant van het stripboek Tel Israël" />
+                    <OrganismTestimonials reviews={content.reviews} />
                 </div>
             </section>
 
@@ -146,7 +146,7 @@ export default async function HomePage() {
             <section id="specificaties" className="relative z-10 scroll-mt-24 bg-tel-night py-24 text-white">
                 <OrganismSpecTable
                     header={
-                        <div className="flex flex-col gap-4">
+                        <div className="flex flex-col items-center gap-4 text-center">
                             <span className={eyebrowDark}>{content.specsHeading.eyebrow}</span>
                             <MoleculeSplitHeading text={content.specsHeading.heading} className="font-heading text-3xl font-semibold md:text-4xl" />
                         </div>
@@ -160,7 +160,7 @@ export default async function HomePage() {
             </section>
 
             <section id="bestellen" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
-                <div className="tel-wrap flex flex-col gap-3">
+                <div className="tel-wrap flex flex-col items-center gap-3 text-center">
                     <span className={eyebrow}>{content.orderHeading.eyebrow}</span>
                     <MoleculeSplitHeading text={content.orderHeading.heading} className="font-heading text-3xl font-semibold md:text-4xl" />
                 </div>

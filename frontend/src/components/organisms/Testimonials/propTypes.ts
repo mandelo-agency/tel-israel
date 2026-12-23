@@ -6,7 +6,4 @@ export type TestimonialItem = {
 
 export type OrganismTestimonialsProps = {
     reviews: readonly TestimonialItem[];
-    /** Beeld links in het blok, het boek. */
-    image: string;
-    imageAlt: string;
 };

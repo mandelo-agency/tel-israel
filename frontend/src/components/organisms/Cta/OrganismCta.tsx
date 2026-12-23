@@ -13,7 +13,7 @@ export function OrganismCta({ eyebrow, title, accent, text, buttonLabel, buttonH
             <div aria-hidden className="tel-halftone--light pointer-events-none absolute inset-0 -z-10 opacity-60" />
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.22] mix-blend-soft-light" style={{ backgroundImage: grain }} />
             <div className="tel-wrap grid gap-12 py-24 md:grid-cols-12 md:items-center">
-                <div className="flex flex-col gap-6 md:col-span-7">
+                <div className="flex flex-col items-center gap-6 text-center md:col-span-7">
                     <span className="tel-caption tel-caption--dark">{eyebrow}</span>
                     <MoleculeSplitHeading
                         as="h2"
@@ -22,7 +22,7 @@ export function OrganismCta({ eyebrow, title, accent, text, buttonLabel, buttonH
                         className="tel-title-ink font-heading text-5xl font-semibold leading-[1.02] md:text-8xl"
                     />
                     <MoleculeReveal delay={0.15}>
-                        <p className="max-w-xl text-lg leading-relaxed text-white/80">{text}</p>
+                        <p className="mx-auto max-w-xl text-lg leading-relaxed text-white/80">{text}</p>
                     </MoleculeReveal>
                     <div>
                         <AtomButton href={buttonHref} variant="primary" size="lg" end={<AtomIcon name="arrow-right" size={10} />}>

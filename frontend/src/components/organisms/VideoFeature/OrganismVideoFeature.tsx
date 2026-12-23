@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { AtomButton } from "@/components/atoms/Button/AtomButton";
 import { AtomIcon } from "@/components/atoms/Icon/AtomIcon";
 import { MoleculeModal } from "@/components/molecules/Modal/MoleculeModal";
@@ -25,19 +25,9 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
     const stageRef = useRef<HTMLDivElement>(null);
     const layerRef = useRef<HTMLDivElement>(null);
     const cursorRef = useRef<HTMLDivElement>(null);
-    const quick = useRef<{ x: gsap.QuickToFunc; y: gsap.QuickToFunc } | null>(null);
 
     const video = videos[active];
     const isVimeo = Boolean(video.vimeoId);
-
-    useEffect(() => {
-        const el = cursorRef.current;
-        if (!el || prefersReducedMotion()) return;
-        quick.current = {
-            x: gsap.quickTo(el, "x", { duration: DURATION.button, ease: EASE.move }),
-            y: gsap.quickTo(el, "y", { duration: DURATION.button, ease: EASE.move }),
-        };
-    }, []);
 
     // Nieuwe uitgelichte video: het beeld schuift naar binnen via een clip-path.
     useLayoutEffect(() => {
@@ -49,18 +39,19 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
         };
     }, [active]);
 
+    // Het label volgt de muis zonder vertraging: de positie wordt direct gezet, niet uitgesmeerd.
     function moveCursor(event: PointerEvent<HTMLDivElement>) {
         const stage = stageRef.current;
-        if (!stage || !quick.current) return;
+        const label = cursorRef.current;
+        if (!stage || !label) return;
         const rect = stage.getBoundingClientRect();
-        quick.current.x(event.clientX - rect.left);
-        quick.current.y(event.clientY - rect.top);
+        label.style.transform = `translate(${event.clientX - rect.left}px, ${event.clientY - rect.top}px)`;
     }
 
     const showCursor = hovering && canHover && isVimeo;
 
     return (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col items-center gap-8">
             <div
                 ref={stageRef}
                 onPointerEnter={() => setHovering(true)}
@@ -71,7 +62,7 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
                     const onControl = (event.target as HTMLElement).closest("a, button");
                     if (isVimeo && !onControl) setModalOpen(true);
                 }}
-                className={cn("tel-panel tel-panel--orange relative aspect-video overflow-hidden bg-tel-night text-white", isVimeo && "cursor-pointer")}
+                className={cn("tel-panel tel-panel--orange relative aspect-video w-full overflow-hidden bg-tel-night text-white", isVimeo && "cursor-pointer")}
             >
                 <div key={active} ref={layerRef} className="absolute inset-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -114,7 +105,7 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
                 <div ref={cursorRef} aria-hidden className="pointer-events-none absolute left-0 top-0 z-20">
                     <div
                         className={cn(
-                            "-translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-white px-5 py-3 text-sm font-semibold text-tel-night transition-[scale] duration-500 ease-[var(--ease-action)]",
+                            "-translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-white px-5 py-3 text-sm font-semibold text-tel-night transition-[scale] duration-150 ease-out",
                             showCursor && "scale-100",
                         )}
                     >
@@ -123,21 +114,20 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
                 </div>
             </div>
 
-            <div role="group" aria-label="Kies een deel" className="flex flex-wrap gap-3">
+            <div role="group" aria-label="Kies een video" className="flex flex-wrap justify-center gap-3">
                 {videos.map((item, i) => {
                     const selected = i === active;
-                    const external = !item.vimeoId;
                     return (
                         <AtomButton
                             key={item.headline}
                             variant={selected ? "primary" : "secondary"}
                             size="md"
                             aria-pressed={selected}
+                            aria-label={`Video ${i + 1}: ${item.headline}`}
                             onClick={() => setActive(i)}
-                            end={external ? <AtomIcon name="external" size={12} /> : undefined}
-                            className="pr-4"
+                            className="tel-pill min-w-14 justify-center"
                         >
-                            {item.eyebrow}
+                            {i + 1}
                         </AtomButton>
                     );
                 })}
