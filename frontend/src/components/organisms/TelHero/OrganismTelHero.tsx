@@ -43,7 +43,7 @@ export function OrganismTelHero({ title, subtitle, text, buttonLabel, buttonHref
 
             <div className="tel-wrap relative grid h-full items-center gap-10 pt-16 md:grid-cols-12">
                 <div className="flex flex-col gap-6 md:col-span-5">
-                    <MoleculeSplitHeading as="h1" text={title} className="font-heading text-6xl font-semibold leading-[1.02] tracking-tight text-white md:text-8xl" />
+                    <MoleculeSplitHeading as="h1" text={title} className="font-heading text-6xl font-semibold leading-[1.02] tracking-tight text-white md:text-8xl xl:text-[7.5rem]" />
                     <MoleculeReveal delay={0.25}>
                         <p className="max-w-sm text-lg leading-relaxed text-white/85">
                             {subtitle}. {text}
