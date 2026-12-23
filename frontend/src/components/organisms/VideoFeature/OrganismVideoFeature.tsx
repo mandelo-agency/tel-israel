@@ -145,7 +145,8 @@ export function OrganismVideoFeature({ videos }: OrganismVideoFeatureProps) {
 
             <MoleculeModal open={modalOpen} onClose={() => setModalOpen(false)} label={video.headline}>
                 <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black">
-                    {video.vimeoId && (
+                    {/* Facade: het Vimeo-frame bestaat pas als de modal open is, zodat de pagina niets van Vimeo laadt. */}
+                    {modalOpen && video.vimeoId && (
                         <iframe
                             className="h-full w-full"
                             src={`https://player.vimeo.com/video/${video.vimeoId}?autoplay=1`}

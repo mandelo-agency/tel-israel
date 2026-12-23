@@ -10,7 +10,20 @@ import { markPreloaderComplete } from "@/lib/intro-gates";
 // So the intro plays once per genuine page load — never on a soft in-app nav.
 let hasPlayed = false;
 
-export function Preloader() {
+type PreloaderProps = {
+    /** Tekst in het midden tijdens de intro. */
+    label?: string;
+    /** Achtergrond- en tekstkleur van de overlay. */
+    className?: string;
+    /** Typografie van het label. */
+    textClassName?: string;
+};
+
+export function Preloader({
+    label = "Strapi + Next",
+    className = "bg-black text-white",
+    textClassName = "block font-mono text-sm uppercase tracking-widest",
+}: PreloaderProps = {}) {
     const root = useRef<HTMLDivElement>(null);
     const [done, setDone] = useState(() => hasPlayed);
 
@@ -52,10 +65,10 @@ export function Preloader() {
     if (done) return null;
 
     return (
-        <div ref={root} data-motion-only className="fixed inset-0 z-[100] flex items-center justify-center bg-black text-white">
+        <div ref={root} data-motion-only className={`fixed inset-0 z-[100] flex items-center justify-center ${className}`}>
             <div className="overflow-hidden">
-                <span data-preloader-text className="block font-mono text-sm uppercase tracking-widest" style={{ opacity: 0 }}>
-                    Strapi + Next
+                <span data-preloader-text className={textClassName} style={{ opacity: 0 }}>
+                    {label}
                 </span>
             </div>
         </div>

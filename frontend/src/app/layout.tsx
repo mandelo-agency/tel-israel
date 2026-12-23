@@ -64,7 +64,7 @@ export default function RootLayout({
                     React 19 / Next 16.2 warn about any <script> rendered inside a
                     component and re-warn on every layout re-render. See ScrollRestorationGuard.tsx. */}
                 <ScrollRestorationGuard />
-                    <Preloader />
+                    <Preloader label="Tel Israël" className="bg-tel-night text-white" textClassName="block font-heading text-5xl" />
                     <LenisProvider>
                         <ScrollLockWatcher />
                     <PageTransition>
