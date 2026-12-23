@@ -15,7 +15,7 @@ import type { OrganismOrderFormProps } from "./propTypes";
 const labelClass = "flex flex-col gap-2 text-sm font-semibold text-tel-night";
 // Focus: een blauwe ring die in dezelfde tijd groeit als de knoppen. Velden hebben geen eigen kleuren.
 const inputClass =
-    "w-full rounded-xl border border-tel-night/15 bg-white px-4 py-3 text-base font-normal text-tel-night outline-none transition-[border-color,box-shadow] duration-300 ease-[var(--ease-signature)] focus:border-tel-blue focus:ring-4 focus:ring-tel-blue/15 aria-invalid:border-tel-red";
+    "w-full rounded-none border-[3px] border-tel-night bg-white px-4 py-3 text-base font-normal text-tel-night shadow-[4px_4px_0_0_var(--color-tel-night)] outline-none transition-[border-color,box-shadow] duration-300 ease-[var(--ease-signature)] focus:border-tel-blue focus:shadow-[4px_4px_0_0_var(--color-tel-blue)] aria-invalid:border-tel-red";
 
 const errorText: Record<"validation" | "store", string> = {
     validation: "Controleer de velden hierboven en probeer het opnieuw.",
@@ -114,13 +114,13 @@ export function OrganismOrderForm({ prices, coverImage, coverAlt }: OrganismOrde
     }
 
     return (
-        <form onSubmit={onSubmit} className="grid gap-10 rounded-3xl bg-white p-6 md:grid-cols-12 md:p-12">
+        <form onSubmit={onSubmit} className="tel-panel tel-panel--orange grid gap-10 bg-white p-6 md:grid-cols-12 md:p-12">
             {/* Editie, aantal en totaal: blijven in beeld terwijl je de gegevens invult. */}
             <aside className="flex flex-col gap-8 md:sticky md:top-28 md:col-span-5 md:self-start">
                 <div
                     key={format}
                     ref={previewRef}
-                    className={cn("relative mx-auto aspect-[3/4] w-full max-w-56 overflow-hidden rounded-2xl md:mx-0", format === "hardcover" ? "bg-tel-deep" : "bg-tel-grey")}
+                    className={cn("relative mx-auto aspect-[3/4] w-full max-w-56 overflow-hidden rounded-none md:mx-0", format === "hardcover" ? "bg-tel-deep" : "bg-tel-grey")}
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={coverImage} alt={coverAlt} className="h-full w-full object-cover" />
@@ -135,8 +135,8 @@ export function OrganismOrderForm({ prices, coverImage, coverAlt }: OrganismOrde
                                 <label
                                     key={value}
                                     className={cn(
-                                        "flex cursor-pointer flex-col gap-1 rounded-2xl border-2 p-4 transition-[border-color,background-color] duration-500 ease-[var(--ease-signature)]",
-                                        active ? "border-tel-orange bg-tel-orange/5" : "border-tel-night/10 hover:border-tel-night/30",
+                                        "flex cursor-pointer flex-col gap-1 rounded-none border-[3px] p-4 transition-[border-color,background-color] duration-500 ease-[var(--ease-signature)]",
+                                        active ? "border-tel-orange bg-tel-orange/5" : "border-tel-night/20 hover:border-tel-night",
                                     )}
                                 >
                                     <input type="radio" name="format" value={value} checked={active} onChange={() => setFormat(value)} className="sr-only" />

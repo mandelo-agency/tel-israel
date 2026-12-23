@@ -2,13 +2,13 @@ import { cn } from "@/lib/utils";
 import type { MoleculeLinkCardProps } from "./propTypes";
 
 /** Kaart met een beeld dat bij hover langzaam inzoomt. Opent in een nieuw tabblad. */
-export function MoleculeLinkCard({ href, image, eyebrow, title, label }: MoleculeLinkCardProps) {
+export function MoleculeLinkCard({ href, image, eyebrow, title, label, className }: MoleculeLinkCardProps) {
     return (
         <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn("group relative isolate flex min-h-72 overflow-hidden rounded-3xl bg-tel-night text-white")}
+            className={cn("group relative isolate flex min-h-72 overflow-hidden rounded-none bg-tel-night text-white", className)}
         >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

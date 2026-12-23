@@ -77,7 +77,7 @@ export function OrganismSpecTable({ header, specs, prices, coverImage, coverAlt,
                             <div key={row.label} className="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
                                 <span aria-hidden className="tel-spec-line absolute inset-x-0 top-0 h-px origin-left bg-white/20" />
                                 <dt className="text-white/70">{row.label}</dt>
-                                <dd className="tel-spec-value min-w-0 text-right font-semibold">
+                                <dd className={cn("tel-spec-value min-w-0 text-right font-semibold", row.amount !== null && "text-tel-orange")}>
                                     {row.amount === null ? (
                                         row.text
                                     ) : (
@@ -96,11 +96,11 @@ export function OrganismSpecTable({ header, specs, prices, coverImage, coverAlt,
                         <article
                             key={edition.format}
                             className={cn(
-                                "group flex flex-1 basis-0 flex-col gap-5 overflow-hidden rounded-3xl p-5 transition-[flex-grow] duration-500 ease-[var(--ease-signature)] hover:grow-[1.5]",
+                                "group flex flex-col gap-5 sm:flex-1 sm:basis-0 overflow-hidden rounded-none border-[3px] border-white p-5 shadow-[8px_8px_0_0_var(--color-tel-orange)] transition-[flex-grow] duration-500 ease-[var(--ease-signature)] hover:grow-[1.5]",
                                 edition.format === "hardcover" ? "bg-tel-deep" : "bg-white text-tel-night",
                             )}
                         >
-                            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+                            <div className="relative aspect-[3/4] overflow-hidden rounded-none">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={coverImage} alt={coverAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-signature)] group-hover:scale-105" />
                             </div>

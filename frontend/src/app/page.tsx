@@ -143,7 +143,7 @@ export default async function HomePage() {
                 </div>
             )}
 
-            <section id="specificaties" className="tel-stage relative z-10 scroll-mt-24 py-24">
+            <section id="specificaties" className="relative z-10 scroll-mt-24 bg-tel-night py-24 text-white">
                 <OrganismSpecTable
                     header={
                         <div className="flex flex-col items-center gap-4 text-center">
@@ -159,7 +159,7 @@ export default async function HomePage() {
                 />
             </section>
 
-            <section id="bestellen" className="tel-stage relative z-10 scroll-mt-24 py-24">
+            <section id="bestellen" className="relative z-10 scroll-mt-24 bg-tel-grey py-24">
                 <div className="tel-wrap flex flex-col items-center gap-3 text-center">
                     <span className={eyebrow}>{content.orderHeading.eyebrow}</span>
                     <MoleculeSplitHeading text={content.orderHeading.heading} className="font-heading text-3xl font-semibold md:text-4xl" />
@@ -182,7 +182,7 @@ export default async function HomePage() {
                 />
             </div>
 
-            <section id="contact" className="tel-stage relative z-10 scroll-mt-24 py-24">
+            <section id="contact" className="relative z-10 scroll-mt-24 bg-white py-24">
                 <OrganismContactCta
                     eyebrow={content.contact.heading.eyebrow}
                     heading={content.contact.heading.heading}
@@ -197,6 +197,7 @@ export default async function HomePage() {
                         eyebrow="Kijk ook eens op"
                         title={content.travel.label.replace("Kijk ook eens op: ", "")}
                         label="Bekijk de site"
+                        className="tel-panel tel-panel--orange"
                     />
                 </div>
             </section>
